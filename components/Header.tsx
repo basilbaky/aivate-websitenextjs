@@ -1,4 +1,6 @@
+import BrandLogo from "./BrandLogo";
 import MainNav from "./MainNav";
+import { SOCIAL_LINKS, SocialIcon, socialLabel } from "./SocialIcons";
 
 function ArrowIcon() {
   return (
@@ -29,8 +31,7 @@ function Logo() {
     <div className="col-auto logo">
       <div className="header-logo">
         <a href="/">
-          <img alt="logo" src="/assets/images/logo/logo.png" />{" "}
-          <img alt="logo" src="/assets/images/logo/logo.png" />
+          <BrandLogo /> <BrandLogo />
         </a>
       </div>
     </div>
@@ -67,21 +68,13 @@ export default function Header() {
                 <li>
                   <span className="menu-follow_title">Follow Us On :</span>
                 </li>
-                <li>
-                  <a href="#" aria-label="Facebook">
-                    <i className="fa-brands fa-facebook-f"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" aria-label="LinkedIn">
-                    <i className="fa-brands fa-linkedin-in"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" aria-label="Instagram">
-                    <i className="fa-brands fa-instagram" aria-hidden="true"></i>
-                  </a>
-                </li>
+                {SOCIAL_LINKS.map(({ network, href }) => (
+                  <li key={network}>
+                    <a href={href} aria-label={socialLabel(network)}>
+                      <SocialIcon network={network} />
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -126,7 +119,7 @@ export default function Header() {
           </button>
           <div className="mobile-logo">
             <a href="/">
-              <img alt="Aivate" src="/assets/images/logo/logo.png" />
+              <BrandLogo lazy />
             </a>
           </div>
           <div className="mobile-menu">
@@ -147,26 +140,13 @@ export default function Header() {
             </li>
           </ul>
           <ul className="social-links">
-            <li>
-              <a href="#" aria-label="Twitter">
-                <i className="fab fa-twitter"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="Facebook">
-                <i className="fab fa-facebook-f"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="Pinterest">
-                <i className="fab fa-pinterest"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="Instagram">
-                <i className="fab fa-instagram"></i>
-              </a>
-            </li>
+            {SOCIAL_LINKS.map(({ network, href }) => (
+              <li key={network}>
+                <a href={href} aria-label={socialLabel(network)}>
+                  <SocialIcon network={network} />
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

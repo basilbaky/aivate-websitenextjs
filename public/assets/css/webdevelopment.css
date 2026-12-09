@@ -11,7 +11,7 @@
 .wd h3 {
   margin: 0;
   color: #061153;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-weight: 700;
   letter-spacing: -0.034em;
   line-height: 1.12;
@@ -477,7 +477,7 @@
 .wd-studio-lead strong {
   display: block;
   color: #fff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.15;
@@ -587,7 +587,7 @@
 .wd-studio-nav b {
   margin-right: auto;
   color: #fff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -797,7 +797,7 @@
 
 .wd-specs strong {
   color: #fff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 14px;
   font-weight: 700;
 }
@@ -903,7 +903,7 @@
 
 .wd-metrics strong {
   color: #061153;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 22px;
   letter-spacing: -0.03em;
 }
@@ -957,7 +957,7 @@
 .wd-promises strong {
   margin-top: 16px;
   color: #061153;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -1173,7 +1173,7 @@
 
 .wd-offer-no {
   color: #1053f3;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1259,7 +1259,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.95);
   color: #061153;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -1436,7 +1436,7 @@
 .wd-no {
   display: block;
   color: #3ec8ff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1547,7 +1547,7 @@
 .wd-platforms .wd-checks li {
   align-items: center;
   color: #1c2742;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 15px;
   font-weight: 700;
 }
@@ -1654,7 +1654,7 @@
   border-radius: 999px;
   background: #e7f0ff;
   color: #2f6bff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
@@ -1684,7 +1684,7 @@
   border-radius: 14px;
   background: #7b49f5;
   color: #fff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -1712,7 +1712,7 @@
   display: block;
   margin: 0;
   color: #061153;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -1937,7 +1937,7 @@
   display: block;
   margin-bottom: 22px;
   color: #1053f3;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -2231,7 +2231,7 @@
 .wd-pledge-no {
   grid-column: 2;
   color: #1053f3;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -2240,7 +2240,7 @@
 .wd-pledge-grid strong {
   grid-column: 2;
   color: #061153;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -4103,7 +4103,7 @@
     0 0 28px rgba(50, 150, 255, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
   color: #edf7ff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.14em;
@@ -4122,7 +4122,7 @@
   margin: 0;
   max-width: none;
   color: #fff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: clamp(36px, 3.8vw, 56px);
   font-weight: 750;
   line-height: 1.12;
@@ -4278,7 +4278,7 @@
   top: 16px;
   right: 22px;
   color: rgba(150, 200, 255, 0.35);
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -4338,7 +4338,7 @@
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: clamp(30px, 3.4vw, 30px);
   font-weight: 750;
   letter-spacing: -0.055em;
@@ -4542,7 +4542,7 @@
 
 .wd-dx-start-stats strong {
   color: #061153;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -4629,7 +4629,7 @@
   border: 1px solid #c8dcff;
   box-shadow: 0 6px 16px rgba(47, 107, 255, 0.07);
   color: #0b1b4d;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -4866,7 +4866,7 @@
 .wd-orbit-stage-visual .wd-orbit-card h3 {
   margin: 0;
   color: #0b1b4d;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 15px;
   font-weight: 800;
   line-height: 1.25;
@@ -4876,7 +4876,7 @@
 .wd-orbit-stage-visual .wd-orbit-card p {
   margin: 4px 0 0;
   color: #6b7a94;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.45;
@@ -5066,7 +5066,7 @@
   border: 0;
   background: transparent;
   color: #0b1b4d;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
@@ -5211,7 +5211,7 @@
   flex: 1;
   min-width: 0;
   text-align: left;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -5317,7 +5317,7 @@
   border: 0;
   background: transparent;
   color: #8a96b0;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 15px;
   font-weight: 700;
   text-align: center;
@@ -5669,7 +5669,7 @@
   border-radius: 999px;
   border: 1.5px solid rgba(150, 190, 255, 0.7);
   color: #fff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
@@ -5723,7 +5723,7 @@
   list-style: none;
   cursor: pointer;
   color: #fff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -6344,7 +6344,7 @@
   padding: 8px 16px;
   border-radius: 999px;
   color: #d7e8ff;
-  font-family: Manrope, sans-serif;
+  font-family: var(--title-font);
   font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.01em;

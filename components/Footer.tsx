@@ -1,5 +1,7 @@
 import { Fragment } from "react";
 import { footerInfoLinks, services } from "@/lib/navigation";
+import BrandLogo from "./BrandLogo";
+import { SOCIAL_LINKS, SocialIcon, socialLabel } from "./SocialIcons";
 
 export type FooterSpacing = "top" | "bottom";
 
@@ -81,13 +83,16 @@ export default function Footer({ spacing = "top" }: { spacing?: FooterSpacing })
       className={`footer-section z-1 br-30 xxl-br-0 pt-25 bg-dark position-relative mx-30 ${SPACING[spacing]} overflow-hidden`}
     >
       <div className="bg image mbm-screen">
-        <img src="/assets/images/footer/hm1-bg01.webp" alt="" />
+        <img src="/assets/images/footer/hm1-bg01.webp" alt="" loading="lazy" decoding="async" />
       </div>
       <div className="footer-top space">
         <div className="container">
           <div className="row">
             <div className="col-lg-4 col-md-4 col-sm-6 footer-brand">
               <div className="brand-info wow fadeInUp" data-wow-delay=".2s">
+                <a href="/" className="footer-logo d-inline-block mb-20" aria-label="Aivate Technologies home">
+                  <BrandLogo light lazy alt="" />
+                </a>
                 <div className="contact-info">
                   <div className="contact-item">
                     <h3 className="title">FREE CONVERSATION</h3>
@@ -103,15 +108,14 @@ export default function Footer({ spacing = "top" }: { spacing?: FooterSpacing })
                   </div>
                 </div>
                 <div className="social-links">
-                  <a href="#" className="social-icon" aria-label="Facebook">
-                    <i className="fab fa-facebook-f"></i>
-                  </a>{" "}
-                  <a href="#" className="social-icon" aria-label="LinkedIn">
-                    <i className="fab fa-linkedin-in"></i>
-                  </a>{" "}
-                  <a href="#" className="social-icon" aria-label="Instagram">
-                    <i className="fab fa-instagram"></i>
-                  </a>
+                  {SOCIAL_LINKS.map(({ network, href }, i) => (
+                    <Fragment key={network}>
+                      {i > 0 && " "}
+                      <a href={href} className="social-icon" aria-label={socialLabel(network)}>
+                        <SocialIcon network={network} />
+                      </a>
+                    </Fragment>
+                  ))}
                 </div>
               </div>
             </div>

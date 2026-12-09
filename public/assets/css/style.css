@@ -13081,7 +13081,7 @@ a.text-theme:hover,
   line-height: 24px;
   color: #fff;
   font-weight: 500;
-  font-family: "Manrope";
+  font-family: var(--title-font);
   margin: 0;
 }
 .tv-hero-section.style-9 .hero-middle-content .hero-shape1 {

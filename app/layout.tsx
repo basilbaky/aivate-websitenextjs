@@ -1,4 +1,20 @@
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
+
+// Self-hosted by next/font: preloaded, no render-blocking request to Google Fonts,
+// and size-matched fallbacks so the swap causes no layout shift.
+// Plus Jakarta Sans (headings) echoes the geometric Aivate wordmark; DM Sans reads
+// cleanly at body sizes.
+const headingFont = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+const bodyFont = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+
+// The theme CSS reads these two variables everywhere; an inline style on <html>
+// overrides its :root defaults (Manrope / Noto Sans).
+const FONT_VARS = {
+  "--title-font": "var(--font-heading), sans-serif",
+  "--body-font": "var(--font-body), sans-serif",
+} as CSSProperties;
 
 export const metadata: Metadata = {
   title: {
@@ -7,7 +23,12 @@ export const metadata: Metadata = {
   },
   description: "Aivate Technologies: web development, digital marketing, cloud, ERP and AI products.",
   robots: { index: true, follow: true },
-  icons: { icon: { url: "/assets/images/favicons/favicon.png", sizes: "32x32", type: "image/png" } },
+  // favicon.ico, icon.png, apple-icon.png and opengraph-image.jpg in app/ are picked
+  // up by Next's metadata file conventions; set NEXT_PUBLIC_SITE_URL so share images
+  // resolve to absolute URLs in production.
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+  openGraph: { type: "website", siteName: "Aivate Technologies" },
+  twitter: { card: "summary_large_image" },
   other: { "msapplication-TileColor": "#ffffff" },
 };
 
@@ -20,7 +41,6 @@ export const viewport: Viewport = {
 // Theme stylesheets, in the original cascade order. They are served as-is from
 // /public so their relative url() references (fonts, images) keep working.
 const THEME_CSS = [
-  "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap",
   "/assets/css/bootstrap.min.css",
   "/assets/fontawesome/css/fontawesome.min.css",
   "/assets/css/flaticon.min.css",
@@ -35,11 +55,12 @@ const THEME_CSS = [
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="no-js" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      </head>
+    <html
+      lang="en"
+      className={`no-js ${headingFont.variable} ${bodyFont.variable}`}
+      style={FONT_VARS}
+      suppressHydrationWarning
+    >
       <body id="body" suppressHydrationWarning>
         {THEME_CSS.map((href) => (
           <link key={href} rel="stylesheet" href={href} precedence="theme" />

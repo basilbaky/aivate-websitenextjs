@@ -1,5 +1,6 @@
 import SiteShell from "@/components/SiteShell";
 import BackButton from "@/components/BackButton";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function NotFound() {
   return (
@@ -40,7 +41,7 @@ export default function NotFound() {
           <div className="sidebar-content">
             <div className="sidebar-logo">
               <a className="dark-logo" href="/">
-                <img src="/assets/images/logo/logo.png" alt="logo" />
+                <BrandLogo lazy />
               </a>
             </div>
             <div className="sidebar-menu-wrap"></div>

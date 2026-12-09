@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import BrandLogo from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -44,7 +45,7 @@ export default function FaqPage() {
           <div className="sidebar-content">
             <div className="sidebar-logo">
               <a className="dark-logo" href="/">
-                <img src="/assets/images/logo/logo.png" alt="logo" />
+                <BrandLogo lazy />
               </a>
             </div>
             <div className="sidebar-menu-wrap"></div>

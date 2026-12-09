@@ -199,7 +199,7 @@ export default function VocoPage() {
                   <svg viewBox="0 0 48 48">
                     <rect x="7" y="7" width="34" height="34" rx="6" fill="#fff" stroke="#e6e8ee"></rect>
                     <path fill="#1a73e8" d="M7 16.5V13a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v3.5z"></path>
-                    <text x="24" y="33" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="13" fontWeight="700" fill="#5f6368">31</text>
+                    <text x="24" y="33" textAnchor="middle" style={{ fontFamily: "var(--title-font)" }} fontSize="13" fontWeight="700" fill="#5f6368">31</text>
                     <path fill="#188038" d="M7 31.5V36a6 6 0 0 0 6 6h5.5z"></path>
                     <path fill="#fbbc04" d="M41 31.5V36a6 6 0 0 1-6 6h-5.5z"></path>
                   </svg>
