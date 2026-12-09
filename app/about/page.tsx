@@ -1,321 +1,232 @@
-import type { Metadata } from "next";
-import SiteShell from "@/components/SiteShell";
+import PageShell from "@/components/PageShell";
+import {
+  Button,
+  CtaBand,
+  FaqList,
+  Features,
+  Marquee,
+  PageHero,
+  ProductRows,
+  SectionHead,
+  ServiceCard,
+  SplitHead,
+  SplitPanel,
+  Stat,
+} from "@/components/ui";
+import { PLATFORMS, PRODUCTS, SERVICES } from "@/lib/catalog";
+import { GENERAL_FAQS } from "@/lib/faqs";
+import { aboutPageSchema, breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata = pageMetadata({
+  title: "About Us: Technology & Digital Growth Company",
+  description:
+    "Meet Aivate Technologies: an AI-powered growth agency in London, Ontario and Kochi, India. We use AI to deliver websites, SEO, paid ads, automation, cloud and ERP solutions that help businesses grow.",
+  path: "/about",
+  keywords: ["about Aivate Technologies", "technology company London Ontario", "IT company Kochi", "digital agency Canada India"],
+});
+
+const VALUES = [
+  {
+    title: "Clarity over jargon",
+    text: "We explain what we will build, why, what it costs and how we will measure it, in plain language, before any work starts.",
+  },
+  {
+    title: "Craft in every detail",
+    text: "Fast pages, clean code, accessible design and on-brand creative. The details customers notice and search engines reward.",
+  },
+  {
+    title: "Ownership, end to end",
+    text: "One accountable team from strategy to launch and beyond. We stay to measure, support and improve what we deliver.",
+  },
+  {
+    title: "Secure by default",
+    text: "Security, privacy and governance are designed in from day one across websites, cloud platforms, ERP and AI systems.",
+  },
+];
+
+const HOW = [
+  { title: "Strategy first", text: "Every engagement starts with your business goals, customers and numbers, not with a template or a tool." },
+  { title: "Small senior teams", text: "You work directly with the strategists, designers and engineers doing the work, with no hand-offs to juniors." },
+  { title: "Short sprints, visible progress", text: "Work ships in one-to-two-week sprints with demos, so you see progress and steer early." },
+  { title: "Measured after launch", text: "Monthly reporting on traffic, leads, rankings, uptime and cost shows exactly what changed." },
+];
+
+const COUNTRY: Record<string, string> = {
+  "London (ON)": "Canada · HQ",
+  Toronto: "Canada",
+  Dubai: "United Arab Emirates",
+  Doha: "Qatar",
+  Kochi: "India · Delivery centre",
+  Bengaluru: "India",
 };
+
+const ABOUT_FAQS = GENERAL_FAQS.filter((f) =>
+  [
+    "What does Aivate Technologies do?",
+    "Where is Aivate Technologies located?",
+    "Do you work with small businesses and startups?",
+    "Can you build a custom AI solution for my business?",
+  ].includes(f.q),
+);
 
 export default function AboutPage() {
   return (
-    <SiteShell>
-      <div className="search-popup">
-        <button className="close-search style-1">
-          <i className="fa fa-times"></i>
-        </button>
-        {" "}
-        <button className="close-search">
-          <i className="fas fa-arrow-up"></i>
-        </button>
-        <form method="post" action="#">
-          <div className="form-group">
-            <input id="search1" type="search" name="search-field" defaultValue="" placeholder="Search..." required />
-            {" "}
-            <button type="submit">
-              <i className="fa fa-search"></i>
-            </button>
+    <PageShell schema={[aboutPageSchema(), breadcrumbSchema([{ name: "About", path: "/about" }]), faqSchema(ABOUT_FAQS)]}>
+      <PageHero
+        eyebrow="About Aivate"
+        title="We help businesses grow with technology that works"
+        intro="Aivate Technologies brings creative, digital, AI and cloud expertise together in one team, so growing businesses get one partner for everything from their first website to their AI roadmap."
+        crumbs={[{ name: "About", path: "/about" }]}
+      >
+        <div className="av-actions">
+          <Button href="/contact">Work with us</Button>
+          <Button href="/project" variant="ghost">
+            See our work
+          </Button>
+        </div>
+      </PageHero>
+
+      {/* Story */}
+      <SplitPanel
+        tone="sky"
+        eyebrow="Our story"
+        title="Built to end the agency patchwork"
+        image="/images/photos/team-meeting.webp"
+        imageAlt="Aivate strategists and engineers planning a client project together"
+      >
+        <div className="av-prose">
+          <p>
+            Growing businesses were paying several vendors (a web designer, a marketing freelancer, an IT provider, a
+            cloud consultant) and still had no one who saw the whole picture. Projects stalled between them, and
+            nobody owned the result.
+          </p>
+          <p>
+            So we built one team that does it all, properly: AI automation, websites, SEO, paid ads and social media, cloud and ERP, and our own
+            AI products, all under one strategy and one point of contact. Our headquarters is in London, Ontario, and
+            our delivery centre is in Kochi, Kerala.
+          </p>
+        </div>
+      </SplitPanel>
+
+      {/* Numbers */}
+      <section className="av-section">
+        <div className="av-container">
+          <div className="av-stats">
+            <Stat value="2,000+" label="Projects delivered" />
+            <Stat value="100+" label="Cloud certifications" />
+            <Stat value="2" label="Offices: Canada and India" />
+            <Stat value="7" label="AI products built in-house" />
           </div>
-        </form>
-      </div>
-      <section className="cn-banner">
-        <div className="cn-banner-frame">
-          <div className="cn-banner-copy">
-            <h1>
-              At Aivate Technologies, we believe technology should create real opportunities, empower people and make businesses stronger.
-            </h1>
-            <div className="cn-banner-stats">
-              <div>
-                <strong>2000+</strong>
-                {" "}
-                <span>Projects Delivered</span>
-              </div>
-              <div>
-                <strong>100+</strong>
-                {" "}
-                <span>Cloud Certifications</span>
-              </div>
-              <div>
-                <strong>50+</strong>
-                {" "}
-                <span>Certified Professionals</span>
-              </div>
-            </div>
-          </div>
-          <aside className="cn-banner-brand">
-            <svg className="cn-banner-mark" viewBox="0 0 128 78" aria-hidden="true">
-              <path d="M46 66h48c14.4 0 26-11.2 26-25.2 0-12.2-8.6-22.4-20.2-24.6C95.2 8.2 86.2 2 75.4 2 61.6 2 50.2 12.2 48.2 25.4 35.2 26.6 25 37.4 25 50.4 25 59 32 66 46 66z" fill="#fff"></path>
-              <path d="M58 40.5l8.2 8.4 16.6-18.2" fill="none" stroke="#0cb0ee" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"></path>
-            </svg>
-            {" "}
-            <strong>Aivate Technologies</strong>
-            {" "}
-            <small>BUILD AUTOMATE SCALE</small>
-          </aside>
         </div>
       </section>
-      <section className="about-model">
-        <div className="container">
-          <div className="about-model-know">
-            <div className="about-model-copy">
-              <span className="about-model-pill">
-                <i className="fa-solid fa-circle-check"></i>
-                {" "}Get to Know Us
-              </span>
-              <h2>Empowering your business with cloud, AI, and solutions that ship in weeks.</h2>
-              <p>
-                Aivate Technologies is the partner behind those platforms. We design sovereign cloud foundations and intelligent products so teams move from idea to production with security, governance, and local support built in.
+
+      {/* Mission & vision */}
+      <section className="av-section av-white">
+        <div className="av-container">
+          <SectionHead eyebrow="Purpose" title="What drives us" />
+          <div className="av-grid-2" style={{ gap: 16 }}>
+            <div className="av-card tinted">
+              <p className="av-eyebrow">Our mission</p>
+              <p className="av-answer" style={{ fontSize: "clamp(1.3rem,2vw,1.7rem)" }}>
+                To make modern technology (websites, search, cloud, ERP and AI) accessible and genuinely useful for every
+                growing business, delivered with the care of a partner rather than a vendor.
+              </p>
+            </div>
+            <div className="av-card tinted aqua">
+              <p className="av-eyebrow">Our vision</p>
+              <p className="av-answer" style={{ fontSize: "clamp(1.3rem,2vw,1.7rem)" }}>
+                A world where any business, whatever its size, can compete on equal footing because it has the right
+                digital foundations and intelligent tools working for it.
               </p>
             </div>
           </div>
         </div>
       </section>
-      <section className="about-do">
-        <svg className="about-do-orbit" viewBox="0 0 420 280" aria-hidden="true">
-          <ellipse cx="250" cy="70" rx="150" ry="58" fill="none" stroke="#0cb0ee" strokeWidth="1.2" opacity="0.45"></ellipse>
-          <ellipse cx="250" cy="70" rx="110" ry="40" fill="none" stroke="#0cb0ee" strokeWidth="1" strokeDasharray="5 6" opacity="0.55"></ellipse>
-          <circle cx="250" cy="70" r="34" fill="none" stroke="#1053f3" strokeWidth="10" opacity="0.9"></circle>
-          <circle cx="250" cy="70" r="18" fill="#0cb0ee"></circle>
-          <circle cx="392" cy="48" r="5" fill="#0cb0ee"></circle>
-          <circle cx="118" cy="96" r="4" fill="#1053f3"></circle>
-          <circle cx="330" cy="108" r="3" fill="#fff"></circle>
-        </svg>
-        <div className="container">
-          <span className="about-do-pill">Future-Ready Solutions Built for Growth</span>
-          <h2>
-            Transforming Businesses Through
-            <br />
-            <span>Intelligent Technology</span>
-          </h2>
-          <div className="about-do-grid">
-            <a className="about-do-card is-active" href="/service-details">
-              <span className="about-do-no">01</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-cloud"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"Cloud Infrastructure Deployment & Migration"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">02</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-shield-halved"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"Managed Cloud & Security Services"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">03</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-database"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"Disaster Recovery & Business Continuity"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">04</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-gear"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"ERP Implementations & Enterprise Automation"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">05</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-cube"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"DevOps & Cloud Native Architecture"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">06</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-star"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"AI, Data & Digital Transformation"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">07</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-rocket"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">Startup Technology Consulting</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">08</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-chart-column"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"Enterprise IT Strategy & Optimization"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">09</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-clock"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"FinOps & Cloud Cost Governance"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card" href="/service-details">
-              <span className="about-do-no">10</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-headset"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">{"24/7 Infrastructure Monitoring & Support"}</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-          </div>
-          <div className="about-do-wide-row">
-            <a className="about-do-card about-do-wide" href="/service-details">
-              <span className="about-do-no">11</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-code"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">Web Development</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card about-do-wide" href="/service-details">
-              <span className="about-do-no">12</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-bullhorn"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">Social Media Marketing</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
-            {" "}
-            <a className="about-do-card about-do-wide" href="/service-details">
-              <span className="about-do-no">13</span>
-              {" "}
-              <span className="about-do-ico">
-                <i className="fa-solid fa-magnifying-glass"></i>
-              </span>
-              {" "}
-              <span className="about-do-title">Search Engine Optimization (SEO)</span>
-              {" "}
-              <i className="fa-solid fa-arrow-up-right about-do-arrow"></i>
-            </a>
+
+      {/* Values */}
+      <section className="av-section">
+        <div className="av-container">
+          <SplitHead
+            eyebrow="Our values"
+            title="How we show up for every client"
+            intro="Four principles guide every project, from a five-page website to a multi-country cloud migration."
+          />
+          <Features items={VALUES} />
+        </div>
+      </section>
+
+      {/* How we work */}
+      <SplitPanel
+        tone="aqua"
+        reverse
+        eyebrow="How we work"
+        title="A partnership model built around results"
+        image="/images/photos/office-laptop.webp"
+        imageAlt="Aivate specialist reviewing a client's monthly growth report"
+      >
+        <Features items={HOW} cols={2} />
+      </SplitPanel>
+
+      {/* Services */}
+      <section className="av-section">
+        <div className="av-container">
+          <SplitHead
+            eyebrow="What we do"
+            title="Six services, one team"
+            intro="Every capability shares the same strategy, data and reporting, so your website, marketing and systems work together."
+          />
+          <div className="av-grid-3">
+            {SERVICES.map((s, i) => (
+              <ServiceCard key={s.slug} service={s} index={i} />
+            ))}
           </div>
         </div>
       </section>
-      <section className="about-model">
-        <div className="container">
-          <div className="about-model-center">
-            <span className="about-model-pill">
-              <i className="fa-solid fa-circle-check"></i>
-              {" "}Global Presence
-            </span>
-            <h2>Delivering Across Borders with International Standards</h2>
-            <p>
-              Direct regional presence across Dubai, Doha, London, Toronto, Kochi, and Bengaluru ensures localized jurisdictional compliance with worldwide scale.
-            </p>
-            <a className="about-model-btn" href="/contact">
-              Get Started{" "}
-              <i className="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-          <div className="about-model-brands">
-            <h2>Collaborating with Industry-Leading Technology Providers</h2>
-            <div className="about-model-brands-slider swiper">
-              <div className="swiper-wrapper">
-                <div className="swiper-slide">
-                  <img src="/assets/images/amazon-web-services-logo-d111.png" alt="Amazon Web Services" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/Microsoft-Azure-Logo-2017.png" alt="Microsoft Azure" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/Google-Cloud-Symbol.png" alt="Google Cloud" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/HubSpot.webp" alt="HubSpot" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/NetSuite-logo-half-light.jpg" alt="NetSuite" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/Odoo_logo_rgb.svg.png" alt="Odoo" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/amazon-web-services-logo-d111.png" alt="Amazon Web Services" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/Microsoft-Azure-Logo-2017.png" alt="Microsoft Azure" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/Google-Cloud-Symbol.png" alt="Google Cloud" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/HubSpot.webp" alt="HubSpot" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/NetSuite-logo-half-light.jpg" alt="NetSuite" />
-                </div>
-                <div className="swiper-slide">
-                  <img src="/assets/images/Odoo_logo_rgb.svg.png" alt="Odoo" />
-                </div>
-              </div>
-            </div>
-          </div>
+
+      {/* Products */}
+      <section className="av-section av-white">
+        <div className="av-container">
+          <SplitHead
+            eyebrow="What we build"
+            title="Seven AI products, made in-house"
+            intro="We build and run our own AI products, which is why our AI advice is practical rather than theoretical."
+          />
+          <ProductRows products={PRODUCTS} />
         </div>
       </section>
-    </SiteShell>
+
+      {/* Global presence */}
+      <section className="av-section av-dark">
+        <div className="av-container">
+          <SplitHead
+            eyebrow="Global presence"
+            title="Local teams. International standards"
+            intro="With offices in Canada and India and clients across the Middle East, we work in your time zone and to your market's compliance requirements."
+          />
+          <ul className="av-locations">
+            {SITE.regions.map((r) => (
+              <li key={r}>
+                <strong>{r}</strong>
+                <span>{COUNTRY[r]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="av-mt">
+          <Marquee items={PLATFORMS} label="Technology we work with" />
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="av-section">
+        <div className="av-container av-faq-layout">
+          <SectionHead eyebrow="FAQ" title="About Aivate, answered" />
+          <FaqList faqs={ABOUT_FAQS} />
+        </div>
+      </section>
+
+      <CtaBand title="Let's talk about your next stage of growth" />
+    </PageShell>
   );
 }

@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "VOLT",
-  description: "VOLT measures a load in real time so the team shares one number.",
-};
+export const metadata = pageMetadata({
+  title: "VOLT: AI Load Measurement",
+  description:
+    "VOLT by Aivate Technologies measures every load in real time with AI-powered precision, replacing manual measurement with one reliable number.",
+  path: "/volt",
+  keywords: ["AI load measurement","volume measurement AI","logistics AI"],
+});
 
 export default function VoltPage() {
   return (

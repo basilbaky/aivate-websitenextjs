@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Blog",
-};
+export const metadata = pageMetadata({
+  title: "Insights: Web, Marketing, Cloud & AI",
+  description:
+    "Insights from Aivate Technologies on AI, websites, SEO, paid ads, social media, cloud and ERP for growing businesses.",
+  path: "/blog-grid",
+  keywords: ["digital marketing blog","AI insights","SEO tips"],
+});
 
 export default function BlogGridPage() {
   return (

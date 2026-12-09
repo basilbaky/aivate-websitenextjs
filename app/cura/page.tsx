@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "CURA",
-  description: "CURA turns documents and knowledge into cited answers.",
-};
+export const metadata = pageMetadata({
+  title: "CURA: AI Knowledge Assistant with Cited Answers",
+  description:
+    "CURA by Aivate Technologies turns your documents, tools and knowledge into one AI assistant that gives accurate, cited answers in seconds.",
+  path: "/cura",
+  keywords: ["AI knowledge assistant","enterprise AI search","RAG chatbot","document AI"],
+});
 
 export default function CuraPage() {
   return (

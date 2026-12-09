@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "VOCO",
-  description: "VOCO turns speech into searchable, translatable intelligence.",
-};
+export const metadata = pageMetadata({
+  title: "VOCO: AI Speech-to-Text & Translation",
+  description:
+    "VOCO by Aivate Technologies transcribes, structures and translates speech in real time or from audio files, so conversations become searchable intelligence.",
+  path: "/voco",
+  keywords: ["AI transcription","speech to text","real-time translation","speech intelligence"],
+});
 
 export default function VocoPage() {
   return (

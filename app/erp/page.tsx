@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "ERP",
-  description: "ERP selection, implementation, and support from Aivate Technologies.",
-};
+export const metadata = pageMetadata({
+  title: "ERP Implementation: Odoo & NetSuite",
+  description:
+    "ERP selection, implementation, data migration and support with Odoo and NetSuite from Aivate Technologies, for finance, inventory, sales and operations in one system.",
+  path: "/erp",
+  keywords: ["ERP implementation","Odoo implementation partner","NetSuite implementation","ERP consulting"],
+});
 
 export default function ErpPage() {
   return (

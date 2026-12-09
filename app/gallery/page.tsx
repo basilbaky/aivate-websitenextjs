@@ -4,6 +4,8 @@ import BrandLogo from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
   title: "Gallery",
+  // Theme template page with placeholder content: kept reachable, hidden from search.
+  robots: { index: false, follow: true },
 };
 
 export default function GalleryPage() {

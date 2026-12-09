@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Cloud",
-  description: "Cloud strategy, migration, and managed platforms from Aivate Technologies.",
-};
+export const metadata = pageMetadata({
+  title: "Cloud Solutions: AWS, Azure & Google Cloud",
+  description:
+    "Cloud strategy, migration and managed services on AWS, Microsoft Azure and Google Cloud from Aivate Technologies, with security, governance and cost control built in.",
+  path: "/cloud",
+  keywords: ["cloud migration services","AWS consulting","Azure services","Google Cloud partner","managed cloud services"],
+});
 
 export default function CloudPage() {
   return (

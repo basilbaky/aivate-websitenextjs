@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "NOHO",
-  description: "NOHO turns a screen recording into guides and documentation.",
-};
+export const metadata = pageMetadata({
+  title: "NOHO: Turn Screen Recordings into Documentation",
+  description:
+    "NOHO by Aivate Technologies turns a screen recording into user guides, onboarding manuals and knowledge-base articles automatically.",
+  path: "/noho",
+  keywords: ["documentation automation","screen recording to guide","AI user guides","knowledge base generator"],
+});
 
 export default function NohoPage() {
   return (

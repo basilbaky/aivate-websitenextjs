@@ -1,15 +1,19 @@
 import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
+import JsonLd from "@/components/JsonLd";
+import { SITE } from "@/lib/site";
+import { SHARE_IMAGE, organizationSchema, websiteSchema } from "@/lib/seo";
+import "./aivate.css";
 
 // Self-hosted by next/font: preloaded, no render-blocking request to Google Fonts,
 // and size-matched fallbacks so the swap causes no layout shift.
-// Plus Jakarta Sans (headings) echoes the geometric Aivate wordmark; DM Sans reads
-// cleanly at body sizes.
-const headingFont = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
-const bodyFont = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Inter Tight (headings, used light and uppercase for display type) and Inter (body)
+// match the clean neo-grotesk typography of the superside.com reference.
+const headingFont = Inter_Tight({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+const bodyFont = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
-// The theme CSS reads these two variables everywhere; an inline style on <html>
+// The legacy theme CSS reads these two variables; an inline style on <html>
 // overrides its :root defaults (Manrope / Noto Sans).
 const FONT_VARS = {
   "--title-font": "var(--font-heading), sans-serif",
@@ -17,41 +21,42 @@ const FONT_VARS = {
 } as CSSProperties;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Aivate Technologies",
+    default: "Aivate Technologies | AI-Powered Growth Agency",
     template: "%s | Aivate Technologies",
   },
-  description: "Aivate Technologies: web development, digital marketing, cloud, ERP and AI products.",
-  robots: { index: true, follow: true },
-  // favicon.ico, icon.png, apple-icon.png and opengraph-image.jpg in app/ are picked
-  // up by Next's metadata file conventions; set NEXT_PUBLIC_SITE_URL so share images
-  // resolve to absolute URLs in production.
-  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
-  openGraph: { type: "website", siteName: "Aivate Technologies" },
-  twitter: { card: "summary_large_image" },
-  other: { "msapplication-TileColor": "#ffffff" },
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: "technology",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_CA",
+    url: "/",
+    title: "Aivate Technologies | AI-Powered Growth Agency",
+    description: SITE.description,
+    images: [SHARE_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [SHARE_IMAGE.url] },
+  formatDetection: { telephone: false },
+  other: { "msapplication-TileColor": "#020a24" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#f4f6fa",
 };
-
-// Theme stylesheets, in the original cascade order. They are served as-is from
-// /public so their relative url() references (fonts, images) keep working.
-const THEME_CSS = [
-  "/assets/css/bootstrap.min.css",
-  "/assets/fontawesome/css/fontawesome.min.css",
-  "/assets/css/flaticon.min.css",
-  "/assets/css/fancybox.min.css",
-  "/assets/css/swiper-bundle.min.css",
-  "/assets/css/animate.min.css",
-  "/assets/css/select2.min.css",
-  "/assets/css/jquery-ui.min.css",
-  "/assets/css/odometer.css",
-  "/assets/css/style.css",
-];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -62,9 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body id="body" suppressHydrationWarning>
-        {THEME_CSS.map((href) => (
-          <link key={href} rel="stylesheet" href={href} precedence="theme" />
-        ))}
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {children}
       </body>
     </html>
