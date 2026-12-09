@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "CHMP",
-  description: "CHMP keeps security testing notes, evidence, and the report together.",
-};
+export const metadata = pageMetadata({
+  title: "CHMP: Penetration Testing Notes & Reporting",
+  description:
+    "CHMP by Aivate Technologies keeps security testing notes, evidence and the final report together, cutting the copy-paste out of pentest reporting.",
+  path: "/chmp",
+  keywords: ["pentest reporting tool","security testing workspace","penetration testing notes"],
+});
 
 export default function ChmpPage() {
   return (

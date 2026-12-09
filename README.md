@@ -1,5 +1,7 @@
 # Aivate Technologies website (Next.js)
 
+> **Start with [CLAUDE.md](CLAUDE.md)**: it describes the current structure, the design system, the SEO setup and open items. Parts of this README describe the original migration only.
+
 The Aivate site, migrated from the static HTML in `../html` to Next.js 16 (App Router).
 Every page is prerendered as static HTML at build time.
 

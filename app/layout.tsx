@@ -1,49 +1,73 @@
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
+import { Inter, Inter_Tight } from "next/font/google";
+import JsonLd from "@/components/JsonLd";
+import { SITE } from "@/lib/site";
+import { SHARE_IMAGE, organizationSchema, websiteSchema } from "@/lib/seo";
+import "./aivate.css";
+
+// Self-hosted by next/font: preloaded, no render-blocking request to Google Fonts,
+// and size-matched fallbacks so the swap causes no layout shift.
+// Inter Tight (headings, used light and uppercase for display type) and Inter (body)
+// match the clean neo-grotesk typography of the superside.com reference.
+const headingFont = Inter_Tight({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+const bodyFont = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+
+// The legacy theme CSS reads these two variables; an inline style on <html>
+// overrides its :root defaults (Manrope / Noto Sans).
+const FONT_VARS = {
+  "--title-font": "var(--font-heading), sans-serif",
+  "--body-font": "var(--font-body), sans-serif",
+} as CSSProperties;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Aivate Technologies",
+    default: "Aivate Technologies | AI-Powered Growth Agency",
     template: "%s | Aivate Technologies",
   },
-  description: "Aivate Technologies: web development, digital marketing, cloud, ERP and AI products.",
-  robots: { index: true, follow: true },
-  icons: { icon: { url: "/assets/images/favicons/favicon.png", sizes: "32x32", type: "image/png" } },
-  other: { "msapplication-TileColor": "#ffffff" },
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: "technology",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_CA",
+    url: "/",
+    title: "Aivate Technologies | AI-Powered Growth Agency",
+    description: SITE.description,
+    images: [SHARE_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [SHARE_IMAGE.url] },
+  formatDetection: { telephone: false },
+  other: { "msapplication-TileColor": "#020a24" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#f4f6fa",
 };
-
-// Theme stylesheets, in the original cascade order. They are served as-is from
-// /public so their relative url() references (fonts, images) keep working.
-const THEME_CSS = [
-  "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap",
-  "/assets/css/bootstrap.min.css",
-  "/assets/fontawesome/css/fontawesome.min.css",
-  "/assets/css/flaticon.min.css",
-  "/assets/css/fancybox.min.css",
-  "/assets/css/swiper-bundle.min.css",
-  "/assets/css/animate.min.css",
-  "/assets/css/select2.min.css",
-  "/assets/css/jquery-ui.min.css",
-  "/assets/css/odometer.css",
-  "/assets/css/style.css",
-];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="no-js" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      </head>
+    <html
+      lang="en"
+      className={`no-js ${headingFont.variable} ${bodyFont.variable}`}
+      style={FONT_VARS}
+      suppressHydrationWarning
+    >
       <body id="body" suppressHydrationWarning>
-        {THEME_CSS.map((href) => (
-          <link key={href} rel="stylesheet" href={href} precedence="theme" />
-        ))}
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {children}
       </body>
     </html>

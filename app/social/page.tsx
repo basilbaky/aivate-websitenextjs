@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Social Media Marketing",
-  description: "Social media strategy, content, and community from Aivate Technologies.",
-};
+export const metadata = pageMetadata({
+  title: "Paid Ads & Social Media Marketing Agency",
+  description:
+    "Aivate Technologies is a paid ads and social media marketing agency. We manage Google Ads (PPC), Meta ads on Facebook and Instagram, LinkedIn and TikTok ads, with conversion tracking and ROAS reporting, plus content that turns followers into customers.",
+  path: "/social",
+  keywords: ["paid ads agency","PPC management","Google Ads management","Meta ads agency","Facebook ads agency","Instagram ads","LinkedIn ads","TikTok ads","performance marketing agency","social media marketing agency","ROAS"],
+});
 
 export default function SocialPage() {
   return (
@@ -18,18 +21,18 @@ export default function SocialPage() {
             <div className="wd-banner-copy">
               <p className="wd-pill">
                 <i className="fa-solid fa-circle"></i>
-                {" "}Social Media Marketing
+                {" "}Paid Ads &amp; Social Media Marketing
               </p>
               <h1>
-                Turn everyday scrolling into{" "}
-                <span>meaningful connections.</span>
+                Paid ads and social media{" "}
+                <span>that bring in customers.</span>
               </h1>
               <p>
-                Aivate helps brands show up clearly, create content that inspires, and connect with the people who matter to your business.
+                Google Ads, Meta ads on Facebook and Instagram, LinkedIn and TikTok ads, and the content behind them, managed by one team and measured on cost per lead and ROAS.
               </p>
               <div className="wd-actions">
                 <a className="wd-btn" href="/contact">
-                  Start your social strategy{" "}
+                  Get a free ads audit{" "}
                   <i className="fa-solid fa-arrow-right"></i>
                 </a>
                 {" "}
@@ -113,6 +116,10 @@ export default function SocialPage() {
               </article>
             </div>
             <ul className="wd-pledge-topics">
+              <li>Google Ads</li>
+              {" "}
+              <li>Meta Ads</li>
+              {" "}
               <li>Instagram</li>
               {" "}
               <li>Facebook</li>
@@ -234,8 +241,8 @@ export default function SocialPage() {
                     <i className="fa-solid fa-bullhorn"></i>
                   </span>
                   <div>
-                    <h3>Paid social campaigns</h3>
-                    <p>Campaigns that put the right content in front of more of the right people.</p>
+                    <h3>Paid ads &amp; PPC management</h3>
+                    <p>Google Ads, Meta, LinkedIn and TikTok campaigns with conversion tracking and ROAS reporting.</p>
                   </div>
                 </li>
                 {" "}
@@ -307,7 +314,7 @@ export default function SocialPage() {
             <div className="wd-head">
               <div>
                 <span className="wd-kicker">Organic and paid</span>
-                <h2>Organic and paid. Working towards the same goal.</h2>
+                <h2>Paid ads and organic social. Working towards the same goal.</h2>
               </div>
               <p>What earns attention for free is what we put budget behind.</p>
             </div>
@@ -343,26 +350,26 @@ export default function SocialPage() {
                 <span className="wd-ico">
                   <i className="fa-solid fa-bullseye"></i>
                 </span>
-                <h3>Paid social</h3>
+                <h3>Paid ads (PPC)</h3>
                 <ul className="wd-checks">
                   <li>
                     <i className="fa-solid fa-check"></i>
-                    {" "}Campaigns built from content that already works
+                    {" "}Google Ads: Search, Performance Max and YouTube
                   </li>
                   {" "}
                   <li>
                     <i className="fa-solid fa-check"></i>
-                    {" "}Audiences matched to the offer
+                    {" "}Meta ads on Facebook and Instagram, plus LinkedIn and TikTok
                   </li>
                   {" "}
                   <li>
                     <i className="fa-solid fa-check"></i>
-                    {" "}Creative tests, not one ad left running
+                    {" "}Conversion tracking, audiences and creative tests
                   </li>
                   {" "}
                   <li>
                     <i className="fa-solid fa-check"></i>
-                    {" "}Spend read against the result you asked for
+                    {" "}Monthly cost-per-lead and ROAS reporting
                   </li>
                 </ul>
               </article>
@@ -1002,14 +1009,14 @@ export default function SocialPage() {
                       <i className="fa-solid fa-bullhorn"></i>
                     </span>
                     {" "}
-                    <span>Can you run paid campaigns as well?</span>
+                    <span>Do you manage Google Ads and Meta ads?</span>
                     {" "}
                     <i className="fa-solid fa-chevron-down wd-faq-chevron"></i>
                   </summary>
                   <div className="wd-faq-panel">
                     <div className="wd-faq-panel-inner">
                       <p>
-                        Yes. Paid sits on top of the organic work, using creative that has already earned attention.
+                        Yes. We plan, launch and optimise Google Ads (Search, Performance Max, Display and YouTube), Meta ads on Facebook and Instagram, and LinkedIn and TikTok ads. Every campaign has conversion tracking and a monthly report on cost per lead and return on ad spend (ROAS).
                       </p>
                     </div>
                   </div>

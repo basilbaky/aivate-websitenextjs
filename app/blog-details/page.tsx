@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import BrandLogo from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
   title: "Blog Details",
+  // Theme template page with placeholder content: kept reachable, hidden from search.
+  robots: { index: false, follow: true },
 };
 
 export default function BlogDetailsPage() {
@@ -44,7 +47,7 @@ export default function BlogDetailsPage() {
           <div className="sidebar-content">
             <div className="sidebar-logo">
               <a className="dark-logo" href="/">
-                <img src="/assets/images/logo/logo.png" alt="logo" />
+                <BrandLogo lazy />
               </a>
             </div>
             <div className="sidebar-menu-wrap"></div>

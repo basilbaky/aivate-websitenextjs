@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "RIVA",
-  description: "RIVA watches the cameras you already have and alerts the people you name.",
-};
+export const metadata = pageMetadata({
+  title: "RIVA: AI Video Monitoring for Existing Cameras",
+  description:
+    "RIVA by Aivate Technologies watches the cameras you already have and alerts the right people when a moment needs attention.",
+  path: "/riva",
+  keywords: ["AI video monitoring","AI CCTV analytics","computer vision alerts"],
+});
 
 export default function RivaPage() {
   return (

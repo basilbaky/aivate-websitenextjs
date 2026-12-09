@@ -1,192 +1,134 @@
-import MainNav from "./MainNav";
+"use client";
 
-function ArrowIcon() {
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { mainNav, type NavItem } from "@/lib/navigation";
+import { SITE } from "@/lib/site";
+import BrandLogo from "./BrandLogo";
+import { SocialLinks } from "./SocialIcons";
+
+// Header modelled on the superside.com reference: logo on the left, menu centred,
+// a solid "Book a call" pill and an outlined secondary pill on the right.
+// Dropdowns open on hover and keyboard focus (CSS :focus-within), so they work
+// without JavaScript; JS is only used for the mobile drawer.
+//
+// Links are plain <a>: legacy pages re-run the jQuery theme on every full load.
+
+const isActive = (item: NavItem, path: string): boolean =>
+  item.href === path || (item.children ?? []).some((c) => c.href === path);
+
+function Chevron() {
   return (
-    <svg width="16" height="19" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M2 6H10M10 6L6 2M10 6L6 10"
-        stroke="#061153"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+      <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
     </svg>
   );
 }
 
-function MenuToggle() {
-  return (
-    <div className="navbar-right d-inline-flex d-lg-none">
-      <button className="menu-toggle sidebar-btn" type="button" aria-label="Open menu">
-        <span className="line"></span> <span className="line"></span> <span className="line"></span>
-      </button>
-    </div>
-  );
-}
-
-function Logo() {
-  return (
-    <div className="col-auto logo">
-      <div className="header-logo">
-        <a href="/">
-          <img alt="logo" src="/assets/images/logo/logo.png" />{" "}
-          <img alt="logo" src="/assets/images/logo/logo.png" />
-        </a>
-      </div>
-    </div>
-  );
-}
+// Home and Contact are reachable from the logo and the buttons, so the bar skips them.
+const BAR_ITEMS = mainNav.filter((i) => i.href !== "/" && i.href !== "/contact");
 
 export default function Header() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("av-lock", open);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <>
-      <div className="loading-screen" id="loading-screen">
-        <div className="preloader-close">x</div>
-        <span className="loader"></span>
-      </div>
+    <header className="av av-header">
+      <a className="av-skip" href="#main">
+        Skip to content
+      </a>
+      <div className="av-header-inner">
+        <a href="/" className="av-header-logo" aria-label={`${SITE.name} home`}>
+          <BrandLogo />
+        </a>
 
-      <header className="tv-header header-style1">
-        <div className="header-top">
-          <div className="inner-container">
-            <div className="top-left">
-              <ul className="list-style-1">
-                <li>
-                  <i className="fa-regular fa-house"></i>
-                  1017 Western Rd, London, ON N6G 1G5
-                </li>
-                <li>
-                  <a href="mailto:info@aivatech.com">
-                    <i className="icon fa-regular fa-envelope"></i>
-                    info@aivatech.com
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div className="outer-box">
-              <ul className="social-icon-one">
-                <li>
-                  <span className="menu-follow_title">Follow Us On :</span>
-                </li>
-                <li>
-                  <a href="#" aria-label="Facebook">
-                    <i className="fa-brands fa-facebook-f"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" aria-label="LinkedIn">
-                    <i className="fa-brands fa-linkedin-in"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" aria-label="Instagram">
-                    <i className="fa-brands fa-instagram" aria-hidden="true"></i>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="main-wrapper">
-          <div className="menu-area">
-            <div className="row align-items-center justify-content-between">
-              <Logo />
-              <div className="col-auto nav-outer">
-                <div className="nav-menu">
-                  <nav className="main-menu d-none d-lg-inline-block">
-                    <MainNav />
-                  </nav>
-                  <MenuToggle />
-                </div>
-              </div>
-              <div className="col-auto header-right-wrapper">
-                <div className="outer-box">
-                  <a href="/contact" className="theme-btn">
-                    <span className="link-effect">
-                      <span className="effect-1">Let&apos;s Talk</span>{" "}
-                      <span className="effect-1">Let&apos;s Talk</span>
-                    </span>{" "}
-                    <span className="arrow-all">
-                      <i>
-                        <ArrowIcon /> <ArrowIcon />
-                      </i>
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+        <nav className="av-header-nav" aria-label="Primary">
+          <ul className="av-nav">
+            {BAR_ITEMS.map((item) => (
+              <li key={item.label} className={item.children ? "has-menu" : undefined}>
+                <a href={item.href} aria-current={isActive(item, path) ? "page" : undefined}>
+                  {item.label}
+                  {item.children && <Chevron />}
+                </a>
+                {item.children && (
+                  <div className="av-dropdown">
+                    <ul>
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <a href={child.href} aria-current={child.href === path ? "page" : undefined}>
+                            <strong>{child.label}</strong>
+                            {child.note && <span>{child.note}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <a className="av-dropdown-all" href={item.href}>
+                      View all {item.label.toLowerCase()} →
+                    </a>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      {/* Filled in by main.js (clones .main-menu .navigation) */}
-      <div className="mobile-menu-wrapper">
-        <div className="mobile-menu-area">
-          <button className="menu-toggle" aria-label="Close menu">
-            <i className="fas fa-times"></i>
+        <div className="av-header-actions">
+          <a href="/contact" className="av-btn av-btn-sm">
+            Book a call
+          </a>
+          <a href="/contact" className="av-btn av-btn-sm av-btn-ghost">
+            Contact
+          </a>
+          <button
+            type="button"
+            className="av-burger"
+            aria-expanded={open}
+            aria-controls="av-drawer"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span />
+            <span />
+            <span />
           </button>
-          <div className="mobile-logo">
-            <a href="/">
-              <img alt="Aivate" src="/assets/images/logo/logo.png" />
-            </a>
-          </div>
-          <div className="mobile-menu">
-            <ul className="navigation clearfix"></ul>
-          </div>
-          <ul className="contact-list-one">
-            <li>
-              <div className="contact-info-box">
-                <span className="icon fa-solid fa-phone"></span> <span className="title">Call Us Anytime</span>{" "}
-                <a href="tel:+012-345-6789">2669807754</a>
-              </div>
-            </li>
-            <li>
-              <div className="contact-info-box">
-                <span className="icon fa-light fa-envelope"></span> <span className="title">Email Us</span>{" "}
-                <a href="mailto:info@aivatetech.com">info@aivatetech.com</a>
-              </div>
-            </li>
-          </ul>
-          <ul className="social-links">
-            <li>
-              <a href="#" aria-label="Twitter">
-                <i className="fab fa-twitter"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="Facebook">
-                <i className="fab fa-facebook-f"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="Pinterest">
-                <i className="fab fa-pinterest"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#" aria-label="Instagram">
-                <i className="fab fa-instagram"></i>
-              </a>
-            </li>
-          </ul>
         </div>
       </div>
 
-      {/* Navigation filled in by main.js */}
-      <div className="sticky-header">
-        <div className="container">
-          <div className="menu-area">
-            <div className="row align-items-center justify-content-between">
-              <Logo />
-              <div className="col-auto nav-menu">
-                <nav className="main-menu d-none d-lg-inline-block">
-                  <ul className="navigation clearfix"></ul>
-                </nav>
-                <MenuToggle />
-              </div>
-            </div>
-          </div>
-        </div>
+      <div id="av-drawer" className="av-drawer" hidden={!open}>
+        <ul>
+          {mainNav.map((item) => (
+            <li key={item.label}>
+              <a href={item.href} aria-current={isActive(item, path) ? "page" : undefined}>
+                {item.label}
+              </a>
+              {item.children && (
+                <ul>
+                  {item.children.map((c) => (
+                    <li key={c.href}>
+                      <a href={c.href}>{c.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        <a href="/contact" className="av-btn">
+          Book a free strategy call
+        </a>
+        <p className="av-drawer-meta">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={SITE.phone.href}>{SITE.phone.display}</a>
+        </p>
+        <SocialLinks />
       </div>
-    </>
+    </header>
   );
 }

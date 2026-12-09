@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "SEO",
-  description: "Search, local visibility, and content from Aivate Technologies.",
-};
+export const metadata = pageMetadata({
+  title: "SEO Services: Search, Local, AEO & GEO",
+  description:
+    "SEO services from Aivate Technologies: technical SEO, local SEO, content strategy and AI search optimisation (AEO and GEO) to get found on Google, Maps and ChatGPT.",
+  path: "/seo",
+  keywords: ["SEO services","local SEO","technical SEO audit","generative engine optimisation","answer engine optimisation"],
+});
 
 export default function SeoPage() {
   return (

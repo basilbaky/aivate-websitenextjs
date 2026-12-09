@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "SNIP",
-  description: "SNIP scans AWS, Azure, and Google Cloud for what to cut, resize, or remove.",
-};
+export const metadata = pageMetadata({
+  title: "SNIP: Cloud Cost Optimisation for AWS, Azure & GCP",
+  description:
+    "SNIP by Aivate Technologies scans AWS, Azure and Google Cloud accounts and shows what to cut, resize or remove, and how much you will save.",
+  path: "/snip",
+  keywords: ["cloud cost optimisation","AWS cost reduction","FinOps tool","Azure cost savings"],
+});
 
 export default function SnipPage() {
   return (

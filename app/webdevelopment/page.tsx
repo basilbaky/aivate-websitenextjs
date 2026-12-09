@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Web Development",
-  description: "Website design and development from Aivate Technologies.",
-};
+export const metadata = pageMetadata({
+  title: "Website Design & Development Company",
+  description:
+    "Custom website design and development by Aivate Technologies: fast, SEO-ready business websites and e-commerce stores on WordPress, Shopify, Webflow and Next.js.",
+  path: "/webdevelopment",
+  keywords: ["website design company","web development services","e-commerce website development","Shopify developer","WordPress development"],
+});
 
 export default function WebdevelopmentPage() {
   return (

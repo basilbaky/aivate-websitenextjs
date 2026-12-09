@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Digital Transformation",
-  description: "Digital transformation from strategy to a platform your team can run, by Aivate Technologies.",
-};
+export const metadata = pageMetadata({
+  title: "AI Solutions & Automation Services",
+  description:
+    "Aivate Technologies builds custom AI agents, chatbots and business process automation, with the data and systems integration that make AI work across your business.",
+  path: "/digital",
+  keywords: ["AI automation agency","AI solutions company","AI chatbot development","AI agents for business","business process automation","digital transformation services","AI adoption","systems integration"],
+});
 
 export default function DigitalPage() {
   return (

@@ -3,6 +3,8 @@ import SiteShell from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: "Product Details",
+  // Theme template page with placeholder content: kept reachable, hidden from search.
+  robots: { index: false, follow: true },
 };
 
 export default function ProductDetailPage() {
