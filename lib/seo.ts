@@ -48,10 +48,35 @@ export function pageMetadata({ title, description, path, keywords }: PageSeo): M
 
 const ORG_ID = `${SITE.url}/#organization`;
 
+const ontario = { "@type": "AdministrativeArea", name: "Ontario", containedInPlace: { "@type": "Country", name: "Canada" } };
+
+// Primary market first (London, Ontario HQ), then the other delivery regions in SITE.regions.
+const AREAS_SERVED = [
+  { "@type": "City", name: "London", containedInPlace: ontario },
+  { "@type": "City", name: "Toronto", containedInPlace: ontario },
+  ontario,
+  { "@type": "Country", name: "Canada" },
+  { "@type": "City", name: "Kochi", containedInPlace: { "@type": "AdministrativeArea", name: "Kerala" } },
+  { "@type": "City", name: "Bengaluru", containedInPlace: { "@type": "AdministrativeArea", name: "Karnataka" } },
+  { "@type": "Country", name: "India" },
+  { "@type": "City", name: "Dubai", containedInPlace: { "@type": "Country", name: "United Arab Emirates" } },
+  { "@type": "City", name: "Doha", containedInPlace: { "@type": "Country", name: "Qatar" } },
+];
+
+// The offer catalog in the business schema; each links to the page that describes it.
+const CORE_SERVICES = [
+  { name: "Search Engine Optimization (SEO)", path: "/seo" },
+  { name: "Answer Engine Optimization (AEO)", path: "/seo" },
+  { name: "Web Design & Development", path: "/webdevelopment" },
+  { name: "Paid Advertising", path: "/social" },
+  { name: "AI Workflow Automation", path: "/digital" },
+];
+
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": ["Organization", "ProfessionalService"],
+    // ProfessionalService is itself a LocalBusiness (and an Organization); both are listed for clarity.
+    "@type": ["ProfessionalService", "LocalBusiness"],
     "@id": ORG_ID,
     name: SITE.name,
     alternateName: SITE.shortName,
@@ -71,7 +96,15 @@ export function organizationSchema() {
       postalCode: o.postalCode,
       addressCountry: o.country,
     })),
-    areaServed: ["Canada", "India", "United Arab Emirates", "Qatar"],
+    areaServed: AREAS_SERVED,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Digital marketing and AI services",
+      itemListElement: CORE_SERVICES.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.name, url: absoluteUrl(s.path), areaServed: AREAS_SERVED },
+      })),
+    },
     knowsAbout: [
       "Artificial intelligence",
       "AI automation",
@@ -163,5 +196,21 @@ export function aboutPageSchema() {
     url: absoluteUrl("/about"),
     name: `About ${SITE.name}`,
     mainEntity: { "@id": ORG_ID },
+  };
+}
+
+/** WebPage schema for a legal page, with its last-modified date and the business as publisher. */
+export function legalPageSchema({ name, path, updated }: { name: string; path: string; updated: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name: `${name} | ${SITE.name}`,
+    inLanguage: "en",
+    dateModified: updated,
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    publisher: { "@id": ORG_ID },
+    about: { "@id": ORG_ID },
   };
 }

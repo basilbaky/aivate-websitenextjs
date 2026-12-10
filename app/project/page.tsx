@@ -6,7 +6,7 @@ import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Our Work: Branding, Website & Digital Marketing Projects",
   description:
-    "See selected Aivate Technologies projects: brand identities, packaging, signage and websites for retail, hospitality, education and service businesses.",
+    "See Aivate Technologies projects: brand identities, websites, packaging and signage for 14 clients in retail, hospitality, automotive, finance and education.",
   path: "/project",
   keywords: ["branding portfolio", "website design portfolio", "logo and brand identity", "Aivate projects"],
 });
@@ -24,7 +24,7 @@ export default function WorkPage() {
       <PageHero
         eyebrow="Our work"
         title="Brands built to be remembered"
-        intro="From identity and packaging to signage and websites, a selection of what we've created for retail, hospitality, education and service businesses."
+        intro="From identity and packaging to signage and websites, what we've created for 14 clients in retail, hospitality, automotive, finance, education and manufacturing."
         crumbs={[{ name: "Our Work", path: "/project" }]}
       />
 

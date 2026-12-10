@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PRODUCTS, SERVICES } from "@/lib/catalog";
+import { footerLegal } from "@/lib/navigation";
 import { absoluteUrl } from "@/lib/site";
 
 // Indexable routes only. Template/demo routes (blog-details, gallery,
@@ -22,5 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/faq", 0.6),
     entry("/blog-grid", 0.6, "weekly"),
     entry("/contact", 0.8),
+    ...footerLegal.map((l) => entry(l.href, 0.3)),
   ];
 }

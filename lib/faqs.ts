@@ -9,11 +9,19 @@ import type { Faq } from "./seo";
 export const GENERAL_FAQS: Faq[] = [
   {
     q: "What does Aivate Technologies do?",
-    a: "Aivate Technologies is an AI-powered growth agency: a team of specialists who use AI to get businesses more customers. We design websites and e-commerce stores; run SEO, AEO and GEO so you are found on Google and in AI answers; manage paid ads on Google, Meta, LinkedIn and TikTok; build AI automation and chatbots, plus our own AI products such as CURA, VOCO and SNIP; and deliver cloud and ERP projects. Businesses use us as one partner for the technology and marketing they need to grow.",
+    a: "Aivate Technologies is an AI-driven growth agency: a team of specialists who use AI to get businesses more customers. We design websites and e-commerce stores; run SEO, AEO and GEO so you are found on Google and in AI answers; manage paid ads on Google, Meta, LinkedIn and TikTok; build AI automation and chatbots, plus our own AI products such as CURA, VOCO and SNIP; and deliver cloud and ERP projects. Businesses use us as one partner for the technology and marketing they need to grow.",
   },
   {
     q: "Where is Aivate Technologies located?",
     a: "Our headquarters is at 1017 Western Rd, London, Ontario, Canada, and our delivery centre is in Kochi, Kerala, India. We work with clients across Canada, India and the Middle East, including Toronto, Dubai, Doha and Bengaluru, and we run projects remotely anywhere.",
+  },
+  {
+    q: "What does an AI-driven SEO agency do?",
+    a: "An AI-driven SEO agency uses AI tools to speed up keyword research, technical audits, content planning and reporting, while specialists make the decisions. At Aivate that covers technical and local SEO for Google, answer engine optimization (AEO) so your answers appear in featured snippets and AI overviews, and generative engine optimization (GEO) so assistants like ChatGPT and Gemini can understand and cite your business.",
+  },
+  {
+    q: "How does Aivate help businesses in London, Ontario get more leads?",
+    a: "Aivate helps London, Ontario businesses get more leads by combining four things: a fast website built to convert, local and technical SEO (including your Google Business Profile), paid ads on Google and Meta with conversion tracking, and AI automation that answers enquiries and follows up quickly. We serve London, Toronto and the rest of Ontario and Canada from our London office, and clients in Kochi, Bengaluru, Dubai and Doha through our team in Kochi, India.",
   },
   {
     q: "How much does a website cost with Aivate?",
@@ -26,6 +34,10 @@ export const GENERAL_FAQS: Faq[] = [
   {
     q: "What is the difference between SEO, AEO and GEO?",
     a: "SEO (search engine optimisation) helps your pages rank in Google and Bing results. AEO (answer engine optimisation) structures your content so it is chosen for featured snippets, voice answers and 'People also ask'. GEO (generative engine optimisation) makes your brand easy for AI assistants like ChatGPT, Gemini and Perplexity to understand, trust and cite. Aivate covers all three in one search programme.",
+  },
+  {
+    q: "How does Aivate combine AI automation with search marketing?",
+    a: "Aivate connects the two so that the leads search marketing brings in are handled by AI automation. SEO, AEO and paid ads bring people to your website; AI chatbots and workflows then answer their questions, qualify enquiries, book calls and send follow-ups, day or night. The same data flows back into one monthly report, so you can see which searches and campaigns turned into customers and where to spend next.",
   },
   {
     q: "How long does SEO take to show results?",
@@ -65,6 +77,8 @@ export const GENERAL_FAQS: Faq[] = [
 export const HOME_FAQS = GENERAL_FAQS.filter((f) =>
   [
     "What does Aivate Technologies do?",
+    "How does Aivate help businesses in London, Ontario get more leads?",
+    "What does an AI-driven SEO agency do?",
     "Where is Aivate Technologies located?",
     "What is the difference between SEO, AEO and GEO?",
     "Do you manage paid ads like Google Ads and Meta ads?",

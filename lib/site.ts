@@ -10,7 +10,7 @@ export const SITE = {
   // Production origin. Override per environment with NEXT_PUBLIC_SITE_URL.
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aivatetech.com").replace(/\/$/, ""),
   description:
-    "Aivate Technologies is an AI-powered growth agency. It uses AI to build websites and e-commerce stores, run SEO, AEO and GEO, manage Google Ads and Meta paid ads, automate business workflows with AI agents and chatbots, and deliver cloud and ERP solutions for businesses in Canada, India and the Middle East.",
+    "Aivate Technologies is an AI-driven growth agency. It uses AI to build websites and e-commerce stores, run SEO, AEO and GEO, manage Google Ads and Meta paid ads, automate business workflows with AI agents and chatbots, and deliver cloud and ERP solutions for businesses in Canada, India and the Middle East.",
   email: "info@aivatetech.com",
   phone: { display: "+1 (226) 980-7754", href: "tel:+12269807754" },
   logo: "/assets/images/logo/logo-400.webp",
@@ -35,8 +35,10 @@ export const SITE = {
       lines: ["43/1574, Kochappilly Rd, Palarivattom", "Kochi, Kerala 682025", "India"],
     },
   ],
+  // Short service-area phrase for one-line mentions (footer). Same wording as SITE.description.
+  serviceArea: "Canada, India & the Middle East",
   // Delivery regions (cities where the team works with clients).
-  regions: ["London (ON)", "Toronto", "Dubai", "Doha", "Kochi", "Bengaluru"],
+  regions: ["London, Ontario", "Toronto", "Dubai", "Doha", "Kochi", "Bengaluru"],
   social: [
     { network: "facebook", label: "Facebook", href: "https://www.facebook.com/aivatetech" },
     { network: "instagram", label: "Instagram", href: "https://www.instagram.com/aivate_technologeis/" },

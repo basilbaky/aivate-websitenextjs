@@ -1,12 +1,12 @@
 import PageShell from "@/components/PageShell";
 import { ChallengeVisual, OneTeamVisual } from "@/components/PanelVisuals";
+import { ProcessSteps } from "@/components/ProcessSteps";
 import { RotatingWord } from "@/components/RotatingWord";
 import {
   Button,
   ClientLogos,
   CtaBand,
   FaqList,
-  Features,
   Marquee,
   ProductRows,
   SectionHead,
@@ -14,27 +14,31 @@ import {
   SplitHead,
   SplitPanel,
   Stat,
+  SuccessStories,
   TextLink,
-  WorkCard,
 } from "@/components/ui";
-import { PLATFORMS, PRODUCTS, SERVICES, WORK } from "@/lib/catalog";
+import { PLATFORMS, PRODUCTS, SERVICES } from "@/lib/catalog";
 import { HOME_FAQS } from "@/lib/faqs";
 import { faqSchema, pageMetadata, serviceListSchema } from "@/lib/seo";
 
 export const metadata = {
   ...pageMetadata({
-    title: "AI-Powered Marketing Agency: Advertising, SEO, Social Media & Web Design",
+    title: "SEO & Digital Marketing Agency in London, Ontario",
     description:
-      "Aivate Technologies is an AI-powered marketing agency for web design, SEO, advertising, social media and AI automation in Canada, India and the Middle East.",
+      "SEO & digital marketing agency in London, Ontario. Aivate combines web design, SEO, AI search optimization (AEO), paid ads and AI automation. Book a free call.",
     path: "/",
     keywords: [
+      "SEO agency London Ontario",
+      "digital marketing agency London Ontario",
+      "web design London Ontario",
       "marketing agency",
       "digital marketing agency",
+      "answer engine optimization",
       "AI marketing agency",
       "advertising agency",
       "Google Ads agency",
       "web design agency",
-      "AI-powered agency",
+      "AI-driven agency",
       "AI automation agency",
       "AI solutions company",
       "web development company",
@@ -48,15 +52,8 @@ export const metadata = {
     ],
   }),
   // The home page uses the full title, without the "| Aivate Technologies" suffix.
-  title: { absolute: "Aivate Technologies | AI-Powered Growth Agency" },
+  title: { absolute: "SEO & Digital Marketing Agency in London, Ontario | Aivate" },
 };
-
-const STEPS = [
-  { label: "01 · Discover", title: "A free strategy call", text: "We learn your goals, customers, systems and budget, and tell you honestly where to start." },
-  { label: "02 · Plan", title: "A fixed-scope proposal", text: "Clear deliverables, timeline, price and the metrics we will move. No surprises." },
-  { label: "03 · Build", title: "Short, visible sprints", text: "Design, development and campaigns ship in one-to-two-week sprints with your feedback built in." },
-  { label: "04 · Grow", title: "Measured every month", text: "Ongoing SEO, paid ads, support and optimisation, with a monthly report on what changed." },
-];
 
 export default function HomePage() {
   return (
@@ -64,9 +61,17 @@ export default function HomePage() {
       {/* Hero: says we are an agency that uses AI (not an AI product), then the outcome and services */}
       <section className="av-hero">
         <div className="av-container">
-          <p className="av-eyebrow">AI · Web · SEO · Paid ads · Cloud</p>
+          <p className="av-eyebrow av-hero-eyebrow">
+            <span>SEO · AEO · Web design · Paid ads · AI automation</span>{" "}
+            <span>
+              <span aria-hidden="true" className="av-eyebrow-sep">
+                |{" "}
+              </span>
+              London, Ontario
+            </span>
+          </p>
           <h1 className="av-display">
-            Your <span className="av-accent">AI-powered</span>{" "}
+            Your <span className="av-accent">AI-driven</span>{" "}
             <RotatingWord
               after="agency"
               words={[
@@ -85,9 +90,9 @@ export default function HomePage() {
             />
           </h1>
           <p className="av-lead">
-            <strong>More customers, less busywork.</strong> We bring web design, SEO and AI&nbsp;search,
-            advertising, social media marketing and AI&nbsp;automation together in one digital marketing strategy
-            built for growth.
+            <strong>More customers, less busywork.</strong> Aivate helps businesses across Canada, India and the
+            Middle&nbsp;East rank higher on Google, get recommended in AI&nbsp;search and win more leads through web
+            design, SEO, paid ads and AI&nbsp;automation.
           </p>
           <div className="av-actions">
             <Button href="/contact">Book a free strategy call</Button>
@@ -105,14 +110,25 @@ export default function HomePage() {
             className="av-display sm av-center"
             style={{ maxWidth: "20ch", marginInline: "auto", marginBottom: "clamp(40px,5vw,64px)" }}
           >
-            Trusted by growing brands in Canada, India &amp; the Middle East
+            The agency behind growing brands
           </h2>
-          <ClientLogos />
+        </div>
+        <ClientLogos />
+        <div className="av-container">
           <div className="av-actions av-justify-center av-mt">
             <Button href="/contact">Book a call</Button>
           </div>
         </div>
-        <div className="av-mt">
+      </section>
+
+      {/* Platforms we work on: split head over a strip of monochrome platform marks */}
+      <section className="av-dark av-platforms">
+        <div className="av-container">
+          <SplitHead
+            eyebrow="Our platforms"
+            title="Built on the platforms your business runs on"
+            intro="We build, advertise and automate on the world's leading platforms, including Google, Meta, OpenAI, AWS, Shopify and HubSpot."
+          />
           <Marquee items={PLATFORMS} label="Platforms we build on" />
         </div>
       </section>
@@ -125,7 +141,7 @@ export default function HomePage() {
         visual={<ChallengeVisual />}
       >
         <p>
-          <strong>Aivate Technologies</strong> is an AI-powered growth agency headquartered in London,
+          <strong>Aivate Technologies</strong> is an AI-driven growth agency headquartered in London,
           Ontario, with a delivery centre in Kochi, India. We make sure that when people look for what you offer on
           Google, social media or AI assistants like ChatGPT, they find you, trust you and get in touch.
         </p>
@@ -164,25 +180,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Success stories: bold colour block */}
-      <section className="av-section av-blue">
+      {/* Success stories: pastel block, centred head, a gliding track of every client */}
+      <section className="av-section av-sky">
         <div className="av-container">
-          <SectionHead eyebrow="Success stories" title="Brands we've helped stand out" align="center" />
-          <div className="av-work-grid">
-            {WORK.slice(0, 3).map((w) => (
-              <WorkCard key={w.slug} work={w} />
-            ))}
-          </div>
+          <SectionHead
+            eyebrow="Success stories"
+            title="How growing brands stand out with Aivate"
+            align="center"
+          />
+        </div>
+        <SuccessStories />
+        <div className="av-container">
           <div className="av-actions av-justify-center av-mt">
-            <Button href="/project" variant="light">
-              View all work
-            </Button>
+            <Button href="/project">View all work</Button>
           </div>
         </div>
       </section>
 
+      {/* Process */}
+      <section className="av-section av-cloud">
+        <div className="av-container">
+          <SectionHead eyebrow="How we work" title="From first call to measurable growth" align="center" />
+          <ProcessSteps />
+        </div>
+      </section>
+
       {/* AI products */}
-      <section className="av-section">
+      <section className="av-section av-dark av-deep">
         <div className="av-container">
           <SplitHead
             eyebrow="AI products"
@@ -190,14 +214,6 @@ export default function HomePage() {
             intro="We don't only consult on AI, we ship it. Seven products built by our team solve real operational problems and adapt to your data."
           />
           <ProductRows products={PRODUCTS} />
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="av-section av-white">
-        <div className="av-container">
-          <SectionHead eyebrow="How we work" title="From first call to measurable growth" align="center" />
-          <Features items={STEPS} />
         </div>
       </section>
 

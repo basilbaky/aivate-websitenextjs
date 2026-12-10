@@ -32,7 +32,7 @@ at `/digital` and the paid-ads + social service at `/social`; their slugs/names 
 
 | | Redesigned pages | Legacy pages |
 | --- | --- | --- |
-| Routes | `/`, `/about`, `/services`, `/products`, `/project` (Our Work), `/contact`, `/faq` | service pages (`/webdevelopment`, `/seo`, `/social`, `/cloud`, `/digital`, `/erp`), product pages (`/cura`, `/voco`, `/volt`, `/noho`, `/snip`, `/chmp`, `/riva`), `/blog-grid`, and template pages |
+| Routes | `/`, `/about`, `/services`, `/products`, `/project` (Our Work), `/contact`, `/faq`, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/accessibility`, `/responsible-ai`) | service pages (`/webdevelopment`, `/seo`, `/social`, `/cloud`, `/digital`, `/erp`), product pages (`/cura`, `/voco`, `/volt`, `/noho`, `/snip`, `/chmp`, `/riva`), `/blog-grid`, and template pages |
 | Shell | `components/PageShell.tsx` | `components/SiteShell.tsx` |
 | CSS | `app/aivate.css` only | Bootstrap + theme CSS from `public/assets/css` + `aivate.css` |
 | JS | Header drawer + contact form only | ~20 jQuery theme scripts (`components/ThemeScripts.tsx`) |
@@ -64,23 +64,36 @@ app/
   manifest.ts, favicon.ico, icon.png, apple-icon.png, opengraph-image.jpg (+ .alt.txt)
 components/
   Header.tsx            Client. Logo left, nav centred, solid + outline pills right; CSS dropdowns; mobile drawer
-  Footer.tsx            Footer (+ ScrollToTop used only by legacy pages)
+  Footer.tsx            After superside.com: two groups (Services, Navigation) under a hairline + bold heading, with
+                        sentence-case sub-columns (Marketing ↗, AI & technology, AI products ↗ | Company, Get in
+                        touch with an "Offices" label over "+" office <details>); pastel sky top; bottom row on a
+                        logo-navy band: full white logo (`<BrandLockupLight>`: image lockup + text tagline) + ©
+                        (left), legal links (centre), round social icons (right).
+                        (+ ScrollToTop, legacy only)
+  LegalPage.tsx         Shared layout for legal pages: hero + "Last updated", sticky "On this page", numbered
+                        sections with ids, "Other policies" pills. WebPage schema with dateModified.
   PageShell.tsx         Shell for redesigned pages
   SiteShell.tsx         Shell for legacy pages (loads theme CSS + jQuery)
+  ProcessSteps.tsx      Home "How we work": progress bar + 4-step grid (radios + :has); HoverSelect.tsx = client hover-to-select
   ui.tsx                Section primitives: Button, TextLink, SectionHead, SplitHead, PageHero,
-                        SplitPanel, ClientLogos, Marquee, FaqList, CtaBand, ServiceCard,
-                        WorkCard, ProductRows, Features, Stat, Arrow
+                        SplitPanel, ClientLogos, SuccessStories, Marquee, FaqList, CtaBand,
+                        ServiceCard, WorkCard, ProductRows, Features, Stat, Arrow
   PanelVisuals.tsx      Coded illustrations for the home split panels (ChallengeVisual, OneTeamVisual)
+  StoryCursor.tsx       Client. The "Expand +" bubble that follows the pointer over success-story cards
+                        (the one JS exception to Motion rules: a cursor follower cannot be CSS; transform only)
   RotatingWord.tsx      Server, pure CSS. Cycling word in the home H1 (only the first word is real text)
   ContactForm.tsx       Client. Posts to Formspree; works without JS too
   SocialIcons.tsx       Inline SVG icons + <SocialLinks/>
-  BrandLogo.tsx         Logo <img> (WebP 1x/2x; `light` = all-white reversed logo for dark backgrounds)
+  BrandLogo.tsx         Logo <img> (WebP 1x/2x; `light` = all-white reversed logo for dark backgrounds); `BrandMark` /
+                        `BrandWordmark` = the mark or the "Aivate" wordmark alone (mark-*, wordmark[-white]-*.webp);
+                        `BrandLockupLight` = white mark + "Aivate" (lockup-white-*.webp) with the tagline as HTML text (footer)
   JsonLd.tsx            Escaped <script type="application/ld+json">
 lib/
   site.ts               Company facts: URL, email, phone, offices, regions, social links, form endpoint
-  catalog.ts            SERVICES, PRODUCTS, WORK (portfolio + logo/card crops), PLATFORMS
-  navigation.ts         mainNav (header bar + drawer) and footer links, built from catalog
+  catalog.ts            SERVICES, PRODUCTS, WORK (all 14 portfolio clients: scope, brand tone, logo/card crops), PLATFORMS
+  navigation.ts         mainNav (header bar + drawer), footer links and footerLegal (footer, legal pages, sitemap, llms.txt)
   faqs.ts               All FAQ copy (rendered and emitted as FAQPage schema)
+  platform-icons.ts     Monochrome platform marks for the Marquee (Simple Icons paths, CC0; AWS/Azure/OpenAI/Oracle from v9)
   seo.ts                pageMetadata() helper, SHARE_IMAGE, schema builders
 scripts/
   optimize-images.mjs   Builds public/images/* (photos, collage crops, logo silhouettes) + OG image
@@ -103,7 +116,8 @@ Follows the **superside.com** reference closely in layout language. The client a
 explicitly: a first pass with dark gradients and image collages was rejected as "cluttered and blurry".
 
 - **Page:** light cool off-white `--av-bg #F4F6FA`, navy-ink text `--av-ink #0A1033`.
-- **Type:** Inter Tight (headings) + Inter (body) via `next/font`. Display titles (`.av-display`)
+- **Type:** Inter Tight (headings) + Inter (body) via `next/font`; Instrument Serif (`--font-serif`, not preloaded)
+  only for client names on the success-story cards. Display titles (`.av-display`)
   are **uppercase, weight 300** and very large; section headings (`.av-h2`) are sentence case,
   weight 400. Eyebrows are small uppercase tracked labels. No trailing periods on headings.
 - **Buttons:** flat solid pills (`.av-btn`: ink fill, royal on hover), outlined `.av-btn-ghost`,
@@ -112,26 +126,60 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
 - **Header:** logo LEFT, nav centred (`auto 1fr auto` grid), "Book a call" + "Contact" pills right.
   The client asked for the logo on the left; it was centred at first.
 - **Colour blocks** (all tints of the logo blues): `.av-sky` #CFE3FF, `.av-aqua` #D3EEF9,
-  `.av-ice` #E3E8FF for pastel split panels and the CTA; `.av-blue` #0B5BD8 for the case-study
-  block; `.av-dark` #061A5C for stats and locations.
+  `.av-ice` #E3E8FF for pastel split panels and the CTA (`.av-sky` also backs the home success stories);
+  `.av-blue` #0B5BD8 for the Our Work grid and the closing `CtaBand`; `.av-dark` #061A5C for stats and locations;
+  `.av-cloud` #E6ECF7 (deeper tinted neutral) for alternating sections, replacing plain white sections.
+- **Colour moods (after superside.com's colour system, in our blues; "Colour moods" block at the end of
+  `aivate.css`):** one tinted neutral page, navy ink, and one bright accent, **spark** `--av-spark` #8FDCFF
+  (the logo cyan lifted). Spark appears **only on dark or royal blocks**: primary buttons there are spark with
+  navy text (white on hover), eyebrows, `.av-accent` words, the feature index and the stat top rules. Never use spark
+  on light sections (too little contrast). Service cards rotate through mood tints in a checkerboard (spark / navy-2 /
+  sky, then royal / ice / navy-2) via `--c-*` variables on `.av-service-card`. The footer palette is unchanged.
+  `.av-deep` (#0A2A7A, Superside's "leaf" mid-dark) is used as `av-dark av-deep`, so all dark rules apply. The AI
+  product lists (home, About, /products) sit on it, after Superside's comparison table: white rows on faint
+  hairlines, a letter tile per product (`.av-row-mark`), and the hovered/focused row fills spark with navy text
+  and a navy tile.
 - **Sections:** `SplitPanel` (full-bleed half text / half media, like the reference's
   "challenge" panels; media is a photo via `image` or a coded visual via `visual`; tones include
   `mist` (light theme: #EAF2FF text half, sky visual half) and `dark` (navy text half, `--av-navy-2`
   visual half); on desktop a panel with a coded visual fills exactly one screen under the header
   (`100svh - --av-header-h`) with its text vertically centred (no space-between gaps), and the
-  visuals stay compact enough to fit at 1280×720), `ClientLogos` (monochrome navy logo row), `ProductRows` (hairline list), `Features`
-  (label/title/text columns separated by hairlines), `Stat` (big thin numbers), hairline FAQ.
-- **Home hero:** text only, short and spacious: eyebrow ("AI · Web · SEO · Paid ads · Cloud"; the client
-  preferred it to the regions line), 2-line H1 "Your AI-powered / marketing agency" ("AI-powered" in royal, `.av-accent`;
+  visuals stay compact enough to fit at 1280×720), `ServiceCard` (the h3 link carries the service name as anchor text and stretches over the card, so there is one
+  descriptive link per card; "Learn more" is an `aria-hidden` cue on a hairline at the bottom; cards use a row
+  `subgrid` (span 5) so titles, summaries, tags and "Learn more" line up across a row), `ClientLogos` (logo wall under "The agency behind growing brands": two full-bleed rows of navy silhouettes
+  gliding in opposite directions, 50s per loop, edges faded, pause on hover; a still centred wall for reduced motion), `SuccessStories` (after superside.com's success stories: 4:5 photo cards ~245px wide, 20px gaps, 10px
+  radius, never wider than the frames' native 232-294px so photos are shown 1:1 (the 388px version looked big and
+  soft: do not enlarge these crops); white logo top-left (navy silhouette + CSS filter), industry caps and the client
+  name in Instrument Serif bottom-left over brand-`tone` fades; one track glides at ~40px/s (95s loop), pauses on
+  hover; on hover the card rises 8px, the photo plays a 3-frame reel of the client's deliverables (`story` frames
+  1-3; crossfade + slow zoom, one 7.5s clock), service pills slide in, and an "Expand +" glass bubble follows the
+  cursor (`components/StoryCursor.tsx`, rendered outside the row because the row's scroll-in transform would anchor
+  a fixed element); frames 2-3 are CSS backgrounds set only on hover, so they load on demand (zero bytes at page
+  load); frame 1 goes through next/image at quality 90; the name links to `/project#<slug>`; touch screens show
+  frame 1 and the pills; a plain snap scroller for reduced motion), `ProductRows` (hairline list), `Features`
+  (label/title/text columns separated by hairlines), `ProcessSteps` (home "How we work", see below), `Stat` (big thin numbers), hairline FAQ, `Marquee` (platform strip: monochrome mark in currentColor + the name as
+  text, from `PLATFORM_ICONS`; AWS and Odoo are wordmark logos shown alone with an sr-only name; on the home page it
+  sits in its own `.av-dark .av-platforms` band under a SplitHead, after the reference's "Our partners" block. Say
+  "platforms", never "partners": no partnership is confirmed).
+- **Home hero:** text only, short and spacious: eyebrow ("SEO · AEO · Web design · Paid ads · AI automation | London,
+  Ontario"; two spans, the location drops to its own line under 760px), 2-line H1 "Your AI-driven / marketing agency"
+  ("AI-driven" in royal, `.av-accent`; the client chose "AI-driven" over "AI-powered";
   the word before "agency" rolls through 10 client-chosen words via `components/RotatingWord.tsx`,
   pure CSS, see **Motion rules**. The client preferred this 2-line layout to a 3-line one),
-  a lead that opens with the benefit in bold and then names the services, two buttons. The lead
-  names services by their searched terms (web design, SEO and AI search, advertising, social media
-  marketing, AI automation, digital marketing strategy) in a confident, strategic tone. The client
+  a lead that opens with the benefit in bold, then says who (businesses across Canada, India and the Middle East:
+  regions, not cities, matching SITE.description; London, Ontario is in the eyebrow, title and meta) and what
+  (rank on Google, get recommended in AI search, win leads via web design, SEO, paid ads, AI automation), two buttons. Home title/description target "SEO & digital marketing agency in London, Ontario"
+  (local SEO, client direction). The client
   found "get you found on Google and ChatGPT" cheap-sounding: avoid casual, salesy phrasing and
   never call the services "premium"; let the wording carry it. Phones get a
   smaller H1 (8.4vw) so line 2 ("social media agency") still fits. The client found the long version cramped and
   asked to remove the image bento under it. Keep it short; do not add images back there.
+- **How we work (`components/ProcessSteps.tsx`):** after the adsninza.com audit form (client reference): a "Step N of 4 /
+  N% of the way" progress bar over one bordered 4-cell grid (phase, title, one line each, a radio ring top-right), then one
+  CTA row ("It starts with a free strategy call" + Book a free call). Hover (mice, via `HoverSelect.tsx`), tap or arrow
+  keys pick a step (native radios + `:has()`, works without JS): the bar fills (scaleX), the counters roll (one strip
+  each), the chosen cell turns white and its ring fills with a soft ping, earlier rings show as done. Keep it this
+  simple: a richer version with detail panels and previews was rejected as "too much".
 - **Images:** only crisp, single-subject images. Never show whole portfolio collages and never
   use the old banner images with dark faded edges. 14px radius on tiles, 20px on cards.
 - Every rule is `av-`-prefixed or scoped under `.av` so it never clashes with the legacy theme.
@@ -146,8 +194,9 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
 - **Share image:** `app/opengraph-image.jpg` (1200×630), referenced explicitly through
   `SHARE_IMAGE`, because a page-level `openGraph` object otherwise drops the inherited image.
   Regenerate it with `node scripts/optimize-images.mjs`.
-- **Structured data:** Organization + ProfessionalService (with `sameAs` social profiles,
-  addresses, contact point) and WebSite on every page. Pages add BreadcrumbList, FAQPage,
+- **Structured data:** one business entity, `["ProfessionalService","LocalBusiness"]` (with `sameAs` social
+  profiles, addresses, contact point, `areaServed` as City/AdministrativeArea/Country objects led by London,
+  Ontario, and a `hasOfferCatalog` of SEO, AEO, web design, paid advertising and AI automation) and WebSite on every page. Pages add BreadcrumbList, FAQPage,
   AboutPage, ContactPage, ItemList of Service / SoftwareApplication.
 - **AEO:** FAQ answers lead with the direct answer; the home page "answer box" (`.av-answer`)
   defines the company in one quotable paragraph; FAQs use native `<details>` so the text is in
@@ -193,11 +242,14 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
   word's width in em) so the visible phrase stays centred. Widths in em are the same at every
   viewport; re-measure them if the font changes. The widest word + "agency" must fit line 2 at
   every width, phones included (H1 `max-width: 18ch`, phone size 8.4vw).
-- **Words: high search volume AND one of our services**, and "Your AI-powered ___ agency" must
-  read as a sentence (no "AI-powered AI ..."; no single-platform words like "Google Ads"). Pick from
+- **Words: high search volume AND one of our services**, and "Your AI-driven ___ agency" must
+  read as a sentence (no "AI-driven AI ..."; no single-platform words like "Google Ads"). Pick from
   *Keyword data* under SEO. The first word is the only one Google reads, so it must be the top
   term. Current set (client's choice and order): marketing, growth, advertising, SEO, social media,
   web dev, web design, creative, branding, automation ("digital marketing" was too long).
+- **Continuous tracks** (Marquee, ClientLogos rows, SuccessStories) move one track of two identical sets by `translateX(-50%)`,
+  linear and slow (about 70px/s). The second set is `aria-hidden` with empty alts and its text in `data-t`
+  (CSS `attr()`), so page text holds each item once.
 - **Scene clocks are allowed** when every animation in a component shares one period, has no
   delay and mounts together (e.g. the home challenge visual: 6s per example; the example strip
   steps every 6s over 24s while the scene is faded out; the home One team card: 12s, keyframes generated
@@ -216,7 +268,7 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
 - **Content first for crawlers and LCP.** The default, meaningful text is real HTML and is visible
   at t=0 (never fades in from 0, which delays LCP). Decorative alternates are not in the text
   content (use `aria-hidden` + CSS `content: attr(data-…)`), so search engines, AI assistants and
-  screen readers read one clean sentence (the home H1 reads "Your AI-powered growth agency").
+  screen readers read one clean sentence (the home H1 reads "Your AI-driven marketing agency").
 - **Reduced motion.** Under `prefers-reduced-motion: reduce` the animation stops and only the
   default state shows (the global rule at the end of `aivate.css` plus hiding the alternates).
 - **Verify** before shipping: check the slot size stays constant across the whole cycle and
@@ -232,15 +284,32 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
 - Stats used: "2,000+ projects delivered" and "100+ cloud certifications" come from the old
   About page. Timelines in the FAQ (3–6 weeks for websites, 4–6 months for SEO), "reply within one
   business day" and "free strategy call" are standard agency claims that need confirming.
-- Portfolio entries (`WORK`) were inferred from the mock-up collages in `public/assets/images/project`;
-  the site shows single crops from them. Real project photography would look even better.
+- Portfolio entries (`WORK`) are the 14 clients on aivatetech.com/portfolio (Dec 2026). Their collages are in
+  `public/assets/images/project` (1-6) and `project/mockup` (the rest; Weave World was downloaded from the live
+  site; the 01_16_57 file is Aivate's own branding, not a client). Scopes come from the portfolio titles, the
+  Peppermoon case study and the collages. **No case study publishes a measurable result**, so the site shows
+  no numbers: ask the client for real figures (traffic, leads, ROAS) and add them only when supplied.
+  Real project photography would look even better than the AI mock-ups.
 - No testimonials or team section yet: add real ones (not invented) when the client supplies them.
 - Legacy service/product pages still use the jQuery theme. Migrate them to `PageShell` over time.
 - The blog (`/blog-grid`, `/blog-details`) still has theme placeholder posts.
 
-- **Entity wording:** the home H1, title and description now say "AI-powered marketing agency"
-  (search data), but `SITE.description`, the "What does Aivate do?" FAQ and the About page still
-  say "AI-powered growth agency". Confirm with the client and then make them consistent (GEO).
+- **Entity wording:** the agency descriptor is "AI-driven" everywhere (H1, `SITE.description`, FAQ, About,
+  default titles). The H1 says "marketing agency", `SITE.description` "growth agency": confirm one with the client.
+- **Local focus:** the home page targets London, Ontario. If the client wants a different primary city, change
+  the home metadata, hero eyebrow/lead, the London FAQ in `lib/faqs.ts` and `AREAS_SERVED` in `lib/seo.ts`.
+
+- **Legal pages need a lawyer's review** before launch. They were drafted to match what the site actually does (no
+  cookies or analytics, Formspree for the contact form, self-hosted fonts) and name PIPEDA/CASL (Canada), the DPDP Act
+  (India), UAE PDPL and Qatar's PDPPL. Retention periods (enquiries 2 years, client records up to 7), the 30-day reply,
+  the privacy officer (uses info@), the AI-tool rules in /responsible-ai and the WCAG 2.1 AA claim are assumptions to
+  confirm. **If analytics, a pixel, a chat widget or an embed is ever added, update /cookie-policy and the privacy
+  policy first and add a consent banner.** Change each page's `UPDATED` date whenever its text changes.
+
+- **Footer location line** is deliberately short ("Based in London, Ontario · Serving Canada, India & the
+  Middle East", from `SITE.serviceArea`). Do not put the city list back: a site-wide city list adds no
+  ranking value and looks like a doorway signal. The cities live in schema `areaServed`, the location FAQ,
+  About and llms.txt.
 
 ## Changelog
 
@@ -313,3 +382,106 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
   filled", "Bids tuned", "All systems up"); then a "New enquiry" notification drops in and the
   month's bar springs up with a +1. A soft glow drifts behind the card. Hover: the card lifts, a
   row lights up, its icon grows and its chip shows. All decorative text is inside aria-hidden.
+- 2026-12-10 (rev 4): Local SEO pass. "AI-powered" -> "AI-driven" across the site (client). Hero eyebrow
+  "SEO · AEO · Web design · Paid ads · AI automation | London, Ontario"; lead names London, Ontario and the
+  outcomes. Home title "SEO & Digital Marketing Agency in London, Ontario | Aivate" with a 159-char description.
+  Business schema is now ProfessionalService + LocalBusiness with structured areaServed and hasOfferCatalog.
+  Two new home FAQs (AI-driven SEO agency; leads for London, Ontario businesses), also in FAQPage schema.
+- 2026-12-10 (rev 4a): Service cards: "Learn more" pinned to the bottom on a hairline and aligned across each row
+  (row subgrid). One crawlable link per card, the h3 link with the service name as anchor text, stretched over the
+  card; the whole-card `<a>` wrapping block content is gone. Tags list labelled for screen readers.
+- 2026-12-10 (rev 4b): Footer restyled after the client's npdigital.com reference (the first pass, with both addresses
+  under the logo, was judged cluttered). Near-black navy with a soft royal glow bottom-right; a short brand block (logo,
+  "AI-driven digital marketing agency in London, Ontario.", email, phone, plain social icons with `rel="me"`); four even
+  columns with bold uppercase white headings over muted rows: Services, AI Products, Company, Offices. Offices are
+  native `<details>` "+" rows ("London, Canada", "Kochi, India") whose `<address>` stays in the HTML for crawlers.
+  Keep the brand block short; do not put addresses or a blurb back under the logo.
+- 2026-12-10 (rev 4c): Legal pages (privacy policy, terms of use, cookie policy, accessibility, responsible AI) on a
+  shared `LegalPage` layout, linked from the footer, sitemap (priority 0.3) and llms.txt. Footer bottom bar rebuilt
+  after superside.com (logo + ©, underlined legal links, round social icons); the logo and socials moved out of the
+  top brand block, which is now a short statement with email and phone.
+- 2026-12-10 (rev 4d): Footer palette and rhythm. The near-black version and then a plain light one were both rejected.
+  Now logo colours only, 60-30-10: logo navy `#061A5C` base, white text, logo cyan accent (small uppercase column
+  headings, "AI-driven" in the statement, "+" icons, hovers, social hover fill); a 4px navy-royal-cyan stripe on top
+  echoes the mark; the bottom bar (white logo + ©, legal links, round icons) sits on a deeper navy `#04124A` band.
+  Compact 8px rhythm (statement 1.12rem, links 0.92rem, 10px row gap, 16px under headings, 64px top padding): the client
+  found large type and big gaps odd. Office "+" rows show a focus ring for keyboard users only.
+- 2026-12-10 (rev 4e): Footer again. The navy version and its "AI-driven..." statement were rejected (statement too big,
+  palette unsatisfying). Now the full-colour logo leads at 240px (new `logo-600.webp` from `largeLogo()` in
+  optimize-images.mjs, `<BrandLogo large>`), with email and phone under it; the statement is gone. Palette is the
+  logo's own: sky tint `#E6F0FF` with a faint cyan wash top-right, royal column headings, logo-navy links, cyan "+",
+  and a full-bleed logo-navy `#061A5C` bottom bar (©, legal links, round icons with cyan hover). Headings line up with
+  the top of the logo.
+- 2026-12-10 (rev 4f): Footer shows only the logo mark (the "A" with dot and swoosh), not the "Aivate" wordmark or the
+  "Creative | Digital | AI | Cloud" tagline (client). `<BrandMark>` (112px, 88px on phones) serves
+  `logo/mark-{120,240}.webp`, cropped from logo.png by `logoMark()` (`MARK_CROP`) in optimize-images.mjs. The rev 4e
+  `logo-600.webp` / `<BrandLogo large>` were removed.
+- 2026-12-10 (rev 4g): Footer rebuilt to follow the superside.com footer, which the client pointed to as the target:
+  one quiet surface (pale logo-blue tint `#EEF3FB`), structure from type and hairlines instead of colour bands. Two
+  groups, "Services" (Marketing ↗ /services: SEO, Paid Ads & Social, Web Development; AI & technology: AI & Automation,
+  Cloud, ERP; AI products ↗ /products) and "Navigation" (Company, now with an "LLM info" link to /llms.txt; Get in
+  touch: email, phone, office "+" rows). Each group has a hairline rule and a bold 1.12rem heading; sub-column titles
+  are 1.15rem sentence case with royal ↗ when linked; rows are muted grey, royal on hover. Bottom row: 64px logo mark
+  over ©, underlined legal links, ink-outlined round icons that fill navy on hover. The navy band is gone.
+- 2026-12-10 (rev 4h): Footer bottom row matches superside.com: the "Aivate" wordmark (cropped from logo.png,
+  `WORDMARK_CROP`, `wordmark-{200,400}.webp`, `<BrandWordmark>`) with © under it on the left, legal links centred,
+  round icons plus the logo mark on a 48px sky tile on the right (like their "S" badge). The row is a 3-column grid
+  (`auto 1fr auto`) so it never wraps at desktop widths; it stacks under 1100px. "Get in touch" has an "Offices"
+  label (small uppercase ink heading) above the London and Kochi rows; people search "<company> office".
+- 2026-12-10 (rev 4i): Footer colour, after the pale version was called plain white. Superside layout kept; the surface
+  is now the logo's own gradient: `linear-gradient(125deg, #061A5C, #0A2A7A, #0B4FC0)` with a cyan light top-right and a
+  deeper navy shade bottom-left (analogous blues, not flat, not near-black). Text uses tints of the same hue, not grey:
+  white headings, `#DFE9FF` rows, `#B9CEFF` for © and addresses, light cyan `#8FDCFF` for ↗, "+", the Offices label
+  and hover underlines; all pass WCAG AA on the royal end. White wordmark (`wordmark-white-*.webp`, built in
+  `logoMark()`; `<BrandWordmark light>`), colour mark on a white tile, white-outlined icons that fill white on hover.
+  (Superseded by rev 4k.)
+- 2026-12-10 (rev 4j): Footer tightened to superside.com proportions (client: gaps too big, bottom row too large).
+  24px under group headings, sub-titles 1.05rem with 10px below, rows 0.9rem with 6px gaps, 28px between sub-column
+  rows; bottom row: 132px wordmark, © 0.84rem, legal links 0.78rem, 36px icons, 40px mark tile; top padding 48-72px.
+- 2026-12-10 (rev 4k): Footer colour chosen by the client from five options shown side by side (midnight, royal,
+  sky, sky + navy, gradient): **sky + navy**. Top: pastel sky `#DCEAFF`, navy `#061A5C` headings, `#22346E` rows,
+  `#4A5A8A` addresses, royal `#0B5BD8` for ↗, "+", the Offices label and hovers. Bottom row: a full-bleed logo-navy
+  band (a `::before` layer, `inset: 0 -100vmax`, footer `overflow: clip`; no seam) with white wordmark, `#C3D1F5` text
+  and light cyan `#8FDCFF` accents. Colours are CSS variables on `.av-footer`; the band only re-scopes them. Rejected
+  before this: near-black, light grey, flat navy, pale tint, royal gradient. **Do not change the footer palette
+  without the client asking.** The temporary /footer-preview route was deleted.
+- 2026-12-10 (rev 4l): Clients and success stories after the superside.com reference. WORK now holds all 14 clients
+  from aivatetech.com/portfolio (added PNJ Automobiles, Wealth Pulse, Nimitique, Weave World, Prangottil Renovations,
+  Green Valley Exteriors, Miracle CNC Shop, Mattress Hut; Peppermoon's scope now includes website, social and Meta &
+  Google Ads from its case study), each with a brand `tone`. Home logo wall: "The agency behind growing brands in
+  Canada, India & the Middle East" over two rows of seven logos with faded outer columns. Home success stories: an
+  `.av-sky` block with a centred head over a full-bleed gliding track of brand-coloured cards (`SuccessStories`).
+  No results numbers: the live case studies have none. Centred section headings use `text-wrap: balance`.
+- 2026-12-10 (rev 4m): Logo wall animated (client): two rows of seven gliding in opposite directions, full bleed.
+  Heading shortened to "The agency behind growing brands" (location dropped; it is in the hero eyebrow already).
+  La Pizza and SJ EduSolutions logo crops tightened (a tile seam and a speck showed beside them).
+- 2026-12-10 (rev 4l): Platforms strip after a "partners" reference: the home Marquee moved out of the logo-wall
+  section into its own navy band with a SplitHead ("Our platforms" / "Built on the platforms your business already runs
+  on" + lead). Items now show a monochrome brand mark beside the name (`lib/platform-icons.ts`); added Google Ads. The
+  second set is aria-hidden with names in `data-t`, per the motion rules.
+- 2026-12-10 (rev 4m): Platforms band matched to the reference layout: two-line heading at 4.2rem max (21ch), lead
+  bottom-right in a 1.5fr/1fr split, strip inside the container with wider faded edges, logos at full white.
+- 2026-12-10 (rev 4n): Success stories rebuilt after the superside.com recording: tall photo cards (a product scene
+  per client, `story` crops in optimize-images.mjs, `story` path in WORK), white logo top-left, industry, name and
+  services at the bottom over brand-tone fades, a sideways glide plus a scroll-linked rise-in for the row.
+- 2026-12-10 (rev 4o): Success stories made to match superside.com exactly (client): 2:3 cards, Instrument Serif names,
+  12px industry caps, hover lift 10px + 102% photo zoom + service pills sliding in, "Expand +" cursor bubble
+  (StoryCursor.tsx) linking to the project on /project (Our Work cards now carry `id={slug}`), ~40px/s glide.
+- 2026-12-10 (rev 5): Colour language after superside.com, kept to Aivate's blues (client). New tokens `--av-spark`
+  #8FDCFF, `--av-spark-2`, `--av-cloud` #E6ECF7. Spark accent on dark/royal blocks (buttons, eyebrows, accent words,
+  stat rules); `CtaBand` is now a royal block (`.av-blue .av-cta-band`) instead of sky, so it no longer merges with the
+  sky footer; white sections became `.av-cloud`; service cards rotate through mood tints.
+- 2026-12-10 (rev 5a): AI product rows restyled after Superside's comparison table: `.av-deep` blocks on home, About
+  and /products, letter tiles, spark highlight on hover/focus. Row hairlines moved from the link to the `li` so rounded
+  highlighted rows don't bend them.
+- 2026-12-10 (rev 4p): Success-story cards made smaller (~245px, 4:5) and sharp: frames at native size, no upscaling
+  (the enlarged 600px masters were removed). Hover now plays a 3-frame reel per client (product, website, signage)
+  loaded on demand; next.config `qualities` gains 90. Expand bubble moved outside the transformed row.
+- 2026-12-10 (rev 5b): Home "How we work" is now `ProcessSteps`: progress bar + bordered 4-step grid with radio rings
+  and one CTA, after adsninza.com (client). Earlier tries (hover-only effects; a detail-panel walkthrough) were rejected.
+- 2026-12-10 (rev 5c): Footer bottom row (client): the full white logo (`<BrandLogo light>`, 180px: mark, "Aivate"
+  wordmark and tagline) replaces the wordmark above the ©; the logo mark tile beside the social icons is removed, so the
+  right side is icons only. The tagline blurred as pixels at footer size, so the footer uses `<BrandLockupLight>`: a
+  white mark + "Aivate" image without the tagline (`lockup-white-{240,480}.webp`, `lockupWhite()` in
+  optimize-images.mjs) at 210px with "Creative | Digital | AI | Cloud" as crisp text spread across its width. Social
+  icons 40px with 14px gaps. Legal links and icons are vertically centred on the logo block (client), not bottom-aligned.

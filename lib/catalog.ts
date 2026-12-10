@@ -121,29 +121,49 @@ export type Work = {
   slug: string;
   client: string;
   industry: string;
+  /** What we delivered (from the live portfolio titles, the case studies and the brand collages). */
   scope: string;
-  /** Brand-on-material shot (case-study card), cropped from the collage by scripts/optimize-images.mjs. */
+  /** Dark tone from the client's own brand, used as the success-story card background (white text on it). */
+  tone: string;
+  /** Brand-on-material shot (Our Work card), cropped from the collage by scripts/optimize-images.mjs. */
   image: string;
+  /** Three 4:5 product scenes (home success-story card: the first at rest, all three as a hover reel). */
+  story: [string, string, string];
   /** Navy silhouette of the client logo (transparent PNG) for the logo strip. */
   logo: string;
 };
 
-const work = (slug: string, client: string, industry: string, scope: string): Work => ({
+const work = (slug: string, client: string, industry: string, scope: string, tone: string): Work => ({
   slug,
   client,
   industry,
   scope,
+  tone,
   image: `/images/work/${slug}.webp`,
+  story: [1, 2, 3].map((n) => `/images/story/${slug}-${n}.webp`) as [string, string, string],
   logo: `/images/logos/${slug}.png`,
 });
 
+/**
+ * Every client on aivatetech.com/portfolio. None of the case studies publishes a measurable
+ * result yet, so the site shows what was delivered and no numbers. Add a `result` here
+ * only when the client supplies a real figure.
+ */
 export const WORK: Work[] = [
-  work("kloth", "Kloth Fashion", "Fashion retail", "Brand identity, packaging, e-commerce"),
-  work("peppermoon", "Peppermoon Restaurant", "Hospitality", "Brand identity, menus, signage"),
-  work("clean-monkey", "Clean Monkey Auto Spa", "Automotive services", "Brand identity, fleet graphics, website"),
-  work("sj-edusolutions", "SJ EduSolutions", "Education", "Corporate identity, print, signage"),
-  work("mattress-matters", "Mattress Matters", "Home & retail", "Brand identity, packaging, vehicle livery"),
-  work("la-pizza-pasta", "La Pizza & Pasta", "Food & beverage", "Brand identity, packaging, storefront"),
+  work("peppermoon", "Peppermoon Restaurant", "Hospitality", "Brand identity, website, social media, Meta & Google Ads", "#2B2620"),
+  work("kloth", "Kloth Fashion", "Fashion retail", "Brand identity, packaging, e-commerce", "#1F3A2E"),
+  work("pnj-automobiles", "PNJ Automobiles", "Automotive", "Brand identity, website, uniforms, signage", "#1B2F5E"),
+  work("la-pizza-pasta", "La Pizza & Pasta", "Food & beverage", "Brand identity, packaging, storefront", "#A3231B"),
+  work("wealth-pulse", "Wealth Pulse", "Financial services", "Brand identity, website, print, signage", "#1C2A4A"),
+  work("clean-monkey", "Clean Monkey Auto Spa", "Automotive services", "Brand identity, fleet graphics, website", "#2E5A2A"),
+  work("nimitique", "Nimitique", "Fashion & jewellery", "Brand identity, packaging, website, storefront", "#16130F"),
+  work("weave-world", "Weave World", "Medical apparel", "Brand identity, packaging, e-commerce", "#1C5F8C"),
+  work("sj-edusolutions", "SJ EduSolutions", "Education", "Corporate identity, print, signage", "#1D3557"),
+  work("prangottil", "Prangottil Renovations", "Home renovation", "Logo, flyers, stationery", "#B23D0A"),
+  work("green-valley", "Green Valley Exteriors", "Home exteriors", "Website development, brand collateral", "#36603A"),
+  work("mattress-matters", "Mattress Matters", "Home & retail", "Brand identity, packaging, vehicle livery", "#3A3631"),
+  work("miracle-cnc", "Miracle CNC Shop", "Manufacturing", "Brand identity, website, signage", "#6E4A0E"),
+  work("mattress-hut", "Mattress Hut", "Mattress wholesale", "Branding, packaging, vehicle livery", "#A11B1B"),
 ];
 
 /** Platforms the team builds on, shown in the scrolling strip. */
@@ -160,4 +180,5 @@ export const PLATFORMS = [
   "Next.js",
   "OpenAI",
   "Meta Ads",
+  "Google Ads",
 ];

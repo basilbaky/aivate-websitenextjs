@@ -1,5 +1,6 @@
 import { PRODUCTS, SERVICES } from "@/lib/catalog";
 import { GENERAL_FAQS } from "@/lib/faqs";
+import { footerLegal } from "@/lib/navigation";
 import { SITE, absoluteUrl } from "@/lib/site";
 
 // /llms.txt: a plain-language summary of the company for AI assistants and
@@ -34,6 +35,10 @@ export function GET() {
     `- [Our work](${absoluteUrl("/project")})`,
     `- [FAQ](${absoluteUrl("/faq")})`,
     `- [Contact](${absoluteUrl("/contact")})`,
+    "",
+    "## Policies",
+    "",
+    ...footerLegal.map((l) => `- [${l.label}](${absoluteUrl(l.href)})`),
     "",
     "## FAQ",
     "",

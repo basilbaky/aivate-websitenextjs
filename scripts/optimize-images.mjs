@@ -26,38 +26,96 @@ const JOBS = [
 // The portfolio mock-ups in project/*.png are 1536x1024 collages. Showing a whole
 // collage looks cluttered, so we cut single clean tiles out of them:
 //   logos/* the logo-on-white tile, turned into a navy silhouette (client logo strip)
-//   work/*  the brand-on-material tile (case-study cards)
+//   work/*  the brand-on-material tile (Our Work cards)
+//   story/* three 4:5 product scenes per client (home success-story cards: frame 1 at rest, the
+//           three crossfade as a reel on hover). Kept at native size (~260-290px, never enlarged)
+//           so the cards stay sharp; the cards are sized to match.
 // Each crop is [left, top, width, height] in source pixels.
 const COLLAGES = {
   "mattress-matters": {
     src: "project/1.png",
     logo: [0, 0, 768, 352],
     work: [776, 0, 760, 352],
+    story: [[160, 358, 259, 324], [1133, 358, 259, 324], [891, 691, 266, 333]],
   },
   peppermoon: {
     src: "project/2.jpg",
     logo: [0, 0, 768, 330],
     work: [776, 0, 760, 330],
+    story: [[577, 333, 280, 350], [116, 333, 280, 350], [635, 691, 266, 333]],
   },
   "la-pizza-pasta": {
     src: "project/3.png",
-    logo: [0, 0, 768, 340],
+    logo: [30, 10, 700, 320],
     work: [776, 0, 760, 340],
+    story: [[782, 350, 280, 350], [1208, 350, 280, 350], [911, 700, 259, 324]],
   },
   "sj-edusolutions": {
     src: "project/4.png",
-    logo: [0, 0, 768, 340],
+    logo: [30, 10, 700, 320],
     work: [776, 0, 760, 340],
+    story: [[1203, 338, 290, 362], [811, 338, 290, 362], [451, 700, 259, 324]],
   },
   kloth: {
     src: "project/5.png",
     logo: [0, 0, 766, 342],
     work: [772, 0, 764, 342],
+    story: [[556, 350, 280, 350], [116, 350, 280, 350], [1150, 700, 259, 324]],
   },
   "clean-monkey": {
     src: "project/6.png",
     logo: [0, 0, 768, 388],
     work: [776, 0, 760, 388],
+    story: [[457, 691, 266, 333], [874, 393, 232, 290], [959, 691, 266, 333]],
+  },
+  // Same 1536x1024 layout, from the live portfolio (aivatetech.com/portfolio).
+  "green-valley": {
+    src: "project/mockup/ChatGPT Image Feb 4, 2026, 01_06_47 PM.png",
+    logo: [0, 0, 768, 304],
+    work: [776, 0, 760, 304],
+    story: [[44, 316, 294, 367], [809, 316, 294, 367], [1169, 683, 273, 341]],
+  },
+  "miracle-cnc": {
+    src: "project/mockup/ChatGPT Image Feb 4, 2026, 01_12_40 PM.png",
+    logo: [40, 30, 700, 274],
+    work: [776, 0, 760, 304],
+    story: [[1201, 316, 294, 367], [809, 316, 294, 367], [794, 683, 273, 341]],
+  },
+  "pnj-automobiles": {
+    src: "project/mockup/ChatGPT Image Feb 4, 2026, 01_14_13 PM.png",
+    logo: [0, 0, 768, 304],
+    work: [776, 0, 760, 304],
+    story: [[44, 316, 294, 367], [809, 316, 294, 367], [1201, 316, 294, 367]],
+  },
+  prangottil: {
+    src: "project/mockup/ChatGPT Image Feb 4, 2026, 01_15_30 PM.png",
+    logo: [40, 20, 700, 284],
+    work: [776, 0, 760, 304],
+    story: [[809, 316, 294, 367], [44, 316, 294, 367], [1201, 316, 294, 367]],
+  },
+  nimitique: {
+    src: "project/mockup/ChatGPT Image Feb 4, 2026, 01_20_07 PM.png",
+    logo: [40, 10, 700, 326],
+    work: [776, 0, 760, 336],
+    story: [[1242, 350, 280, 350], [51, 350, 280, 350], [430, 691, 266, 333]],
+  },
+  "wealth-pulse": {
+    src: "project/mockup/ChatGPT Image Feb 4, 2026, 01_34_21 PM.png",
+    logo: [0, 0, 768, 284],
+    work: [776, 0, 760, 284],
+    story: [[425, 299, 294, 367], [809, 299, 294, 367], [753, 666, 287, 358]],
+  },
+  "weave-world": {
+    src: "project/mockup/ChatGPT Image Feb 4, 2026, 01_45_41 PM.png",
+    logo: [0, 0, 768, 304],
+    work: [776, 0, 760, 304],
+    story: [[1116, 316, 294, 367], [1161, 683, 273, 341], [785, 683, 273, 341]],
+  },
+  "mattress-hut": {
+    src: "project/mockup/ChatGPT Image Feb 4, 2026, 01_55_19 PM.png",
+    logo: [0, 0, 768, 326],
+    work: [776, 0, 760, 326],
+    story: [[546, 341, 273, 341], [119, 341, 273, 341], [1092, 341, 273, 341]],
   },
 };
 
@@ -65,11 +123,12 @@ function cropJobs() {
   const jobs = [];
   for (const [name, c] of Object.entries(COLLAGES)) {
     jobs.push([c.src, `work/${name}.webp`, 760, c.work]);
+    (c.story ?? []).forEach((crop, i) => jobs.push([c.src, `story/${name}-${i + 1}.webp`, 600, crop, true]));
   }
   return jobs;
 }
 
-async function optimize([src, out, width, crop]) {
+async function optimize([src, out, width, crop, upscale = false]) {
   const dest = path.join(OUT, out);
   await mkdir(path.dirname(dest), { recursive: true });
   let img = sharp(path.join(SRC, src));
@@ -77,9 +136,12 @@ async function optimize([src, out, width, crop]) {
     const [left, top, w, h] = crop;
     img = img.extract({ left, top, width: w, height: h });
   }
+  // Story frames: native size, exact 4:5, no enlarging, higher quality (they are tiny).
+  img = upscale
+    ? img.resize({ width: Math.round((crop[3] * 4) / 5), height: crop[3], fit: "cover" })
+    : img.resize({ width, withoutEnlargement: true });
   const info = await img
-    .resize({ width, withoutEnlargement: true })
-    .webp({ quality: crop ? 84 : 78, effort: 6 })
+    .webp({ quality: upscale ? 92 : crop ? 84 : 78, effort: 6 })
     .toFile(dest);
   console.log(`${out.padEnd(40)} ${info.width}x${info.height}  ${(info.size / 1024).toFixed(0)} KB`);
 }
@@ -169,7 +231,50 @@ async function reversedLogo() {
   }
 }
 
+// The logo mark and the wordmark, each alone (the "A" with the dot and swoosh, no wordmark or tagline) for the footer.
+// [left, top, width, height] in logo.png pixels: the mark ends at x=543, a clear gap before "Aivate".
+const MARK_CROP = [20, 19, 528, 436];
+// The "Aivate" wordmark alone (no mark, no tagline) for the footer's bottom-left signature.
+const WORDMARK_CROP = [555, 115, 1124, 284];
+async function logoMark() {
+  for (const [name, [left, top, width, height], sizes] of [
+    ["mark", MARK_CROP, [120, 240]],
+    ["wordmark", WORDMARK_CROP, [200, 400]],
+  ]) {
+    for (const w of sizes) {
+    const out = path.join(SRC, `logo/${name}-${w}.webp`);
+    const info = await sharp(path.join(SRC, "logo/logo.png"))
+      .extract({ left, top, width, height })
+      .resize({ width: w })
+      .webp({ quality: 90, alphaQuality: 100 })
+      .toFile(out);
+    console.log(`assets/images/logo/${name}-${w}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`);
+    }
+  }
+}
+
+// Footer lockup: white mark + "Aivate" without the tagline (rows 0-455 of logo.png; the tagline is rows 460-500 and
+// is too small to read as pixels, so the footer sets it as HTML text). Trimmed to the ink.
+async function lockupWhite() {
+  const src = path.join(SRC, "logo/logo.png");
+  const top = await sharp(src).extract({ left: 0, top: 0, width: 1702, height: 456 }).png().toBuffer();
+  const trimmed = await sharp(top).trim().png().toBuffer();
+  const { width, height } = await sharp(trimmed).metadata();
+  const alpha = await sharp(trimmed).extractChannel("alpha").toBuffer();
+  const white = await sharp({ create: { width, height, channels: 3, background: "#ffffff" } })
+    .joinChannel(alpha)
+    .png()
+    .toBuffer();
+  for (const w of [240, 480]) {
+    const out = path.join(SRC, `logo/lockup-white-${w}.webp`);
+    const info = await sharp(white).resize({ width: w }).webp({ quality: 92, alphaQuality: 100 }).toFile(out);
+    console.log(`assets/images/logo/lockup-white-${w}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`);
+  }
+}
+
 for (const job of [...JOBS, ...cropJobs()]) await optimize(job);
 for (const [name, c] of Object.entries(COLLAGES)) await logoSilhouette(name, c);
 await reversedLogo();
+await logoMark();
+await lockupWhite();
 await shareImage();

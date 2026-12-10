@@ -43,13 +43,13 @@ export default function ProductsPage() {
         </div>
       </PageHero>
 
-      <section className="av-section" style={{ paddingTop: 0 }}>
+      <section className="av-section av-dark av-deep">
         <div className="av-container">
           <ProductRows products={PRODUCTS} />
         </div>
       </section>
 
-      <section className="av-section av-white">
+      <section className="av-section av-cloud">
         <div className="av-container">
           <SplitHead
             eyebrow="Custom AI"

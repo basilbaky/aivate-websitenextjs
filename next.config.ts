@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     // AVIF first (smallest), WebP fallback. Sources live in public/images and are
     // produced by scripts/optimize-images.mjs.
     formats: ["image/avif", "image/webp"],
-    qualities: [75],
+    qualities: [75, 90], // 90: the small success-story frames, shown at native size
     // Masters are at most 1600px wide; no need for 2048/3840 variants.
     deviceSizes: [480, 640, 828, 1080, 1280, 1600],
     // Same 30 days as the headers below: image files are not content-hashed.

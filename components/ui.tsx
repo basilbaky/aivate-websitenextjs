@@ -2,10 +2,12 @@
 // Styling lives in app/aivate.css under the `av-` prefix.
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { StoryCursor } from "@/components/StoryCursor";
 import type { Faq } from "@/lib/seo";
 import type { Product, Service, Work } from "@/lib/catalog";
 import { WORK } from "@/lib/catalog";
+import { PLATFORM_ICONS, PLATFORM_WORDMARKS } from "@/lib/platform-icons";
 
 export function Arrow() {
   return (
@@ -155,26 +157,133 @@ export function SplitPanel({
   );
 }
 
-/** Client logos as navy silhouettes (transparent PNGs from scripts/optimize-images.mjs). */
-export function ClientLogos() {
+/**
+ * Logo wall after the reference's "agency behind" block: two rows of navy silhouettes
+ * (transparent PNGs from scripts/optimize-images.mjs) gliding in opposite directions, edges faded.
+ * Each row is one track of two identical sets; the copy is aria-hidden with empty alts, so every
+ * logo is announced once. Reduced motion shows the logos as a still, centred wall.
+ */
+export function ClientLogos({ items = WORK }: { items?: Work[] }) {
+  const half = Math.ceil(items.length / 2);
+  const rows = [items.slice(0, half), items.slice(half)];
   return (
-    <ul className="av-logos" aria-label="Clients">
-      {WORK.map((w) => (
-        <li key={w.slug}>
-          <Image src={w.logo} alt={`${w.client} logo`} width={400} height={140} sizes="180px" />
-        </li>
+    <div className="av-logos" role="region" aria-label="Clients">
+      {rows.map((row, r) => (
+        <div key={r} className={`av-logos-row${r ? " is-reverse" : ""}`}>
+          {[false, true].map((hidden) => (
+            <ul key={String(hidden)} aria-hidden={hidden || undefined}>
+              {row.map((w) => (
+                <li key={w.slug}>
+                  <Image src={w.logo} alt={hidden ? "" : `${w.client} logo`} width={400} height={140} sizes="200px" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
-/** Infinite scrolling strip of words (CSS animation; stops for reduced motion). */
+/**
+ * Success stories, matched to superside.com: tall 2:3 photo cards gliding sideways in one track.
+ * Logo in white top-left; industry and the client name (serif) bottom-left. On hover the card
+ * rises, the photo plays a three-frame reel of the client's deliverables (crossfade + slow zoom),
+ * the service pills slide in under the name and an "Expand +" bubble follows the cursor (StoryCursor). The name links to the project on /project.
+ * The second copy (for the seamless loop) is aria-hidden, with empty alts, unfocusable links and
+ * its text drawn from data-t by CSS, so the page text, crawlers and screen readers get each client once.
+ */
+export function SuccessStories({ items = WORK }: { items?: Work[] }) {
+  const set = (hidden: boolean) => (
+    <ul className="av-stories-set" aria-hidden={hidden || undefined}>
+      {items.map((w) => {
+        const tags = w.scope.split(", ").map((t) => t[0].toUpperCase() + t.slice(1));
+        return (
+          <li
+            key={w.slug}
+            className="av-story"
+            style={{ "--tone": w.tone, "--f2": `url(${w.story[1]})`, "--f3": `url(${w.story[2]})` } as CSSProperties}
+          >
+            <div className="av-story-media">
+              <Image
+                src={w.story[0]}
+                alt={hidden ? "" : `${w.client} branding by Aivate Technologies`}
+                fill
+                quality={90}
+                sizes="248px"
+              />
+              {/* Reel frames 2 and 3: CSS backgrounds set only on hover, so they cost nothing until then. */}
+              <span className="av-story-reel" aria-hidden="true">
+                <i />
+                <i />
+              </span>
+            </div>
+            <Image className="av-story-logo" src={w.logo} alt="" width={400} height={140} sizes="160px" />
+            <div className="av-story-text">
+              {hidden ? (
+                <>
+                  <span className="av-story-industry" data-t={w.industry} />
+                  <a className="av-story-client" href={`/project#${w.slug}`} tabIndex={-1} data-t={w.client} />
+                  <span className="av-story-tags">
+                    {tags.map((t) => (
+                      <span key={t} data-t={t} />
+                    ))}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="av-story-industry">{w.industry}</span>
+                  <h3 className="av-story-client">
+                    <a href={`/project#${w.slug}`}>{w.client}</a>
+                  </h3>
+                  <ul className="av-story-tags" aria-label={`What we delivered for ${w.client}`}>
+                    {tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  return (
+    <>
+      <div className="av-stories" role="region" aria-label="Client success stories">
+        <div className="av-stories-track">
+          {set(false)}
+          {set(true)}
+        </div>
+      </div>
+      {/* Outside the row: the row's scroll-in transform would otherwise anchor this fixed bubble to it. */}
+      <StoryCursor />
+    </>
+  );
+}
+
+/**
+ * Infinite scrolling strip of platform logos: a monochrome mark (PLATFORM_ICONS, currentColor) beside the
+ * name, which stays real text. One track of two identical sets; the second is aria-hidden with its names in
+ * data-t (CSS attr()), so the page text holds each platform once.
+ */
 export function Marquee({ items, label }: { items: string[]; label: string }) {
   const row = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined}>
-      {items.map((t) => (
-        <li key={t}>{t}</li>
-      ))}
+      {items.map((t) => {
+        const wordmark = PLATFORM_WORDMARKS.has(t);
+        return (
+          <li key={t} className={wordmark ? "av-wordmark" : undefined} data-t={hidden && !wordmark ? t : undefined}>
+            {PLATFORM_ICONS[t] && (
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d={PLATFORM_ICONS[t]} />
+              </svg>
+            )}
+            {!hidden && (wordmark ? <span className="av-sr-only">{t}</span> : t)}
+          </li>
+        );
+      })}
     </ul>
   );
   return (
@@ -212,7 +321,7 @@ export function CtaBand({
   text?: string;
 }) {
   return (
-    <section className="av-section av-sky">
+    <section className="av-section av-blue av-cta-band">
       <div className="av-container av-cta">
         <h2 className="av-display sm">{title}</h2>
         <p>{text}</p>
@@ -227,29 +336,37 @@ export function CtaBand({
   );
 }
 
+/**
+ * Service card. The heading link carries the descriptive anchor text (the service name) and
+ * stretches over the whole card, so there is one crawlable link per card; "Learn more" is a
+ * visual cue only. Cards use a row subgrid so titles, summaries, tags and "Learn more" line up
+ * across a row.
+ */
 export function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
     <article className="av-service-card">
-      <a href={service.href}>
-        <span className="av-index">{String(index + 1).padStart(2, "0")}</span>
-        <h3>{service.name}</h3>
-        <p>{service.summary}</p>
-        <ul className="av-tags">
-          {service.deliverables.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
-        <span className="av-more">
-          Learn more <Arrow />
-        </span>
-      </a>
+      <span className="av-index" aria-hidden="true">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <h3>
+        <a href={service.href}>{service.name}</a>
+      </h3>
+      <p>{service.summary}</p>
+      <ul className="av-tags" aria-label={`${service.name} services`}>
+        {service.deliverables.map((d) => (
+          <li key={d}>{d}</li>
+        ))}
+      </ul>
+      <span className="av-more" aria-hidden="true">
+        Learn more <Arrow />
+      </span>
     </article>
   );
 }
 
 export function WorkCard({ work }: { work: Work }) {
   return (
-    <figure className="av-work-card">
+    <figure className="av-work-card" id={work.slug}>
       <div className="av-work-media">
         <Image
           src={work.image}
@@ -273,6 +390,9 @@ export function ProductRows({ products }: { products: Product[] }) {
       {products.map((p) => (
         <li key={p.name}>
           <a href={p.href}>
+            <span className="av-row-mark" aria-hidden="true">
+              {p.name[0]}
+            </span>
             <strong>{p.name}</strong>
             <span className="av-index">{p.category}</span>
             <p>{p.summary}</p>
