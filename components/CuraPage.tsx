@@ -5,6 +5,7 @@
 import Image from "next/image";
 import MoreProducts from "@/components/MoreProducts";
 import ProductAnswer from "@/components/ProductAnswer";
+import ProductGuide from "@/components/ProductGuide";
 import ProductIcon from "@/components/ProductIcon";
 import ProductTiles from "@/components/ProductTiles";
 import PageShell from "@/components/PageShell";
@@ -352,6 +353,8 @@ export default function CuraPage() {
           <FaqList faqs={CURA_FAQS} />
         </div>
       </section>
+
+      <ProductGuide slug="what-is-an-ai-knowledge-assistant" />
 
       <MoreProducts path={path} />
 
