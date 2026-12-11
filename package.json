@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "prebuild": "node scripts/sitemap-dates.mjs && node scripts/check-sitemap.mjs",
+    "test": "node scripts/check-sitemap.mjs",
     "start": "next start",
     "lint": "eslint"
   },

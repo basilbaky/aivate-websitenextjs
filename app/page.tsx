@@ -106,7 +106,7 @@ export default function HomePage() {
       {/* AI products */}
       <section className="av-section av-product-section">
         <div className="av-container">
-          <SectionHead eyebrow="AI products" title="AI products from CloudNate, delivered by Aivate" align="center" />
+          <SectionHead eyebrow="AI products" title="AI products that put your data to work" align="center" />
           <ProductRows products={PRODUCTS} />
         </div>
       </section>
@@ -219,10 +219,10 @@ export default function HomePage() {
             intro="Strategy led from Canada, engineering from our Kochi delivery centre: senior thinking at a sensible cost, across time zones."
           />
           <div className="av-stats">
-            <Stat value="500+" label="Projects delivered" />
-            <Stat value="100+" label="Cloud certifications" />
+            <Stat value="100+" label="Projects delivered" />
+            <Stat value="50+" label="Cloud certifications" />
             <Stat value="6" label="Cities served across 3 regions" />
-            <Stat value="7" label="AI products with our partner CloudNate" />
+            <Stat value="7" label="AI products" />
           </div>
         </div>
       </section>

@@ -11,7 +11,6 @@ import sharp from "sharp";
 const full = (name) => `screencapture-${name}.png`;
 const SHOTS = [
   ["bk-auto-spa", full("bkautospa-ca-2026-02-04-14_09_01"), 0],
-  ["clean-monkey", full("cleanmonkeyautospa-ca-2026-02-04-14_09_37"), 0, true],
   ["kloth", full("klothfashionstore-2026-02-04-14_09_20"), 0],
   ["la-pizza-pasta", full("lapizzaandpasta-ca-2026-02-04-14_13_06"), 62, true],
   ["mattress-matters", full("mattressmattersoshawa-2026-02-04-14_09_51"), 0, true],
@@ -25,7 +24,7 @@ const SHOTS = [
   ["etherlight", "view-etherlight.png", 0],
 ];
 
-const MENU = ["weave-world", "la-pizza-pasta", "clean-monkey"];
+const MENU = ["weave-world", "la-pizza-pasta", "mattress-matters"];
 
 const out = "public/images/sites";
 await mkdir(out, { recursive: true });

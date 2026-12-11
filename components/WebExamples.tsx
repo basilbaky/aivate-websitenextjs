@@ -7,9 +7,9 @@ import { WEBSITES } from "@/lib/catalog";
 import { HoverSelect } from "./HoverSelect";
 
 const TYPES = [
-  { id: "business", kind: "Usually 3 to 6 weeks", name: "Business website", text: "Explains what you do and turns visitors into enquiries.", example: "BK Auto Spa" },
+  { id: "business", kind: "Usually 3 to 6 weeks", name: "Business website", text: "Explains what you do and turns visitors into enquiries.", example: "Red Rabbit Learning Services" },
   { id: "store", kind: "Usually 6 to 12 weeks", name: "Online store", text: "Products, payments and orders, easy to manage yourself.", example: "Weave World" },
-  { id: "booking", kind: "Appointments online", name: "Booking website", text: "Customers pick a service and book it without phoning.", example: "Clean Monkey Auto Spa" },
+  { id: "booking", kind: "Appointments online", name: "Booking website", text: "Customers pick a service and book it without phoning.", example: "BK Auto Spa" },
 ];
 
 export function WebExamples() {

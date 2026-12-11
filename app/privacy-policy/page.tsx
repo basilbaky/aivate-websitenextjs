@@ -1,8 +1,9 @@
+import { LEGAL_UPDATED } from "@/lib/legal-dates";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-const UPDATED = "2026-12-10";
+const UPDATED = LEGAL_UPDATED["/privacy-policy"];
 const HQ = SITE.offices[0];
 
 export const metadata = pageMetadata({

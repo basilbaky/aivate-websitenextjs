@@ -10,7 +10,7 @@ import type { Faq } from "./seo";
 export const GENERAL_FAQS: Faq[] = [
   {
     q: "What does Aivate Technologies do?",
-    a: "Aivate Technologies is an AI-driven growth agency: a team of specialists who use AI to get businesses more customers. We design websites and e-commerce stores; run SEO, AEO and GEO so you are found on Google and in AI answers; manage paid ads on Google, Meta, LinkedIn and TikTok; build AI automation and chatbots, offer AI products such as CURA, VOCO and SNIP in partnership with CloudNate; and deliver cloud and ERP projects. Businesses use us as one partner for the technology and marketing they need to grow.",
+    a: "Aivate Technologies is an AI-driven growth agency: a team of specialists who use AI to get businesses more customers. We design websites and e-commerce stores; run SEO, AEO and GEO so you are found on Google and in AI answers; manage paid ads on Google, Meta, LinkedIn and TikTok; build AI automation and chatbots, offer AI products such as CURA, VOCO and SNIP; and deliver cloud and ERP projects. Businesses use us as one partner for the technology and marketing they need to grow.",
   },
   {
     q: "Where is Aivate Technologies located?",
@@ -54,7 +54,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "Which cloud platforms do you work with?",
-    a: "We plan, migrate and manage workloads on Amazon Web Services (AWS), Microsoft Azure and Google Cloud. SNIP, a product we offer in partnership with CloudNate, also scans these accounts to find idle or oversized resources and reduce monthly cloud spend.",
+    a: "We plan, migrate and manage workloads on Amazon Web Services (AWS), Microsoft Azure and Google Cloud. SNIP, one of our AI products, also scans these accounts to find idle or oversized resources and reduce monthly cloud spend.",
   },
   {
     q: "Which ERP systems does Aivate implement?",
@@ -62,7 +62,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "Can you build a custom AI solution for my business?",
-    a: "Yes. We build AI assistants, document and knowledge search, speech-to-text, workflow automation and computer-vision monitoring. Many projects start from an AI product by our partner CloudNate (such as CURA, VOCO, NOHO or RIVA) and are tailored to your data, systems and security requirements.",
+    a: "Yes. We build AI assistants, document and knowledge search, speech-to-text, workflow automation and computer-vision monitoring. Many projects start from one of our AI products (such as CURA, VOCO, NOHO or RIVA) and are tailored to your data, systems and security requirements.",
   },
   {
     q: "Do you work with small businesses and startups?",
@@ -87,6 +87,10 @@ export const WORK_FAQS: Faq[] = [
   {
     q: "Does Aivate build websites for small businesses in Ontario?",
     a: "Yes. Aivate Technologies is based in London, Ontario, and its website work includes BK Auto Spa in London, Bethel Cleaning in Kingston, and La Pizza & Pasta and Mattress Matters in Oshawa.",
+  },
+  {
+    q: "Does Aivate do logo design, graphic design and social media reels?",
+    a: "Yes. Besides websites, Aivate Technologies designs logos and brand identities, packaging, print, signage and vehicle graphics, and makes social media reels for clients.",
   },
   {
     q: "Can Aivate build an online store?",
@@ -197,7 +201,7 @@ export const CLOUD_FAQS: Faq[] = [
   },
   {
     q: "How can we lower our cloud bill?",
-    a: "Start by switching off what you do not use, shrinking oversized servers and databases, moving old files to cheaper storage and setting budget alerts. We review these for you, and SNIP, a product we offer with CloudNate, scans your accounts to find the waste.",
+    a: "Start by switching off what you do not use, shrinking oversized servers and databases, moving old files to cheaper storage and setting budget alerts. We review these for you, and SNIP, one of our AI products, scans your accounts to find the waste.",
   },
   {
     q: "Do you offer cloud services in London, Ontario?",

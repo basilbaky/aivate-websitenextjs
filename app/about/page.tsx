@@ -102,8 +102,8 @@ export default function AboutPage() {
             nobody owned the result.
           </p>
           <p>
-            So we built one team that does it all, properly: AI automation, websites, SEO, paid ads and social media, cloud and ERP, and AI products
-            from our partner CloudNate, all under one strategy and one point of contact. Our headquarters is in London, Ontario, and
+            So we built one team that does it all, properly: AI automation, websites, SEO, paid ads and social media, cloud and ERP, and AI products,
+            all under one strategy and one point of contact. Our headquarters is in London, Ontario, and
             our delivery centre is in Kochi, Kerala.
           </p>
         </div>
@@ -113,10 +113,10 @@ export default function AboutPage() {
       <section className="av-section">
         <div className="av-container">
           <div className="av-stats">
-            <Stat value="500+" label="Projects delivered" />
-            <Stat value="100+" label="Cloud certifications" />
+            <Stat value="100+" label="Projects delivered" />
+            <Stat value="50+" label="Cloud certifications" />
             <Stat value="2" label="Offices: Canada and India" />
-            <Stat value="7" label="AI products with our partner CloudNate" />
+            <Stat value="7" label="AI products" />
           </div>
         </div>
       </section>
@@ -188,9 +188,9 @@ export default function AboutPage() {
       <section className="av-section av-product-section">
         <div className="av-container">
           <SplitHead
-            eyebrow="Our partnership"
-            title="Seven AI products, with CloudNate"
-            intro="We partner with CloudNate to bring their AI products to our clients, alongside our own strategy and delivery team."
+            eyebrow="AI products"
+            title="Seven AI products"
+            intro="Ready-made AI for knowledge, speech, documentation, cloud cost, security and video, set up by our strategy and delivery team."
           />
           <ProductRows products={PRODUCTS} />
         </div>

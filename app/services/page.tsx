@@ -37,6 +37,7 @@ export default function ServicesPage() {
 
       <section className="av-section" style={{ paddingTop: 0 }}>
         <div className="av-container">
+          <h2 className="av-sr-only">Our services</h2>
           <div className="av-grid-3">
             {SERVICES.map((s, i) => (
               <ServiceCard key={s.slug} service={s} index={i} />

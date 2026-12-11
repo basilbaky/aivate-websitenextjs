@@ -29,10 +29,12 @@ slugs/names are in `lib/catalog.ts`.
   `images.qualities` is required, and route segment `export const dynamic` conflicts with
   `cacheComponents`.
 
-**CloudNate partnership (client, 2026-12-11):** the seven AI products are CloudNate's (https://cloudnate.com/);
-Aivate offers them as a partner. Never write "our own products" or "built in-house". The name and URL are in
-`PRODUCT_PARTNER` (`lib/catalog.ts`), and `ProductRows` prints the credit line. Product pages should use original
-copy written for Aivate's markets, never text copied from cloudnate.com (duplicate content).
+**No CloudNate mentions (client, 2026-12-11):** Aivate asked to remove every mention of CloudNate (the company
+behind the seven AI products) because the arrangement is not confirmed with them. Do not name or link CloudNate
+anywhere on the site until Aivate says so. Do not claim Aivate built the products either: no "our own products",
+"built in-house" or `creator` in their schema. Aivate has permission to sell the products (confirmed
+2026-12-11). Their descriptions (`summary` in catalog.ts, `answer` in products.ts) are the wording from the product
+listing on cloudnate.com's home page, at Aivate's request: do not rewrite them.
 
 ## Two kinds of pages (important)
 
@@ -96,6 +98,7 @@ components/
   AiTasks.tsx           /services/ai-automation picker: chatbot / lead follow-up / document search previews
   CloudNeeds.tsx        /services/cloud-solutions picker: migrate / cost / managed previews
   ErpAreas.tsx          /services/erp-implementation picker: sales / stock / finance previews
+  Slider.tsx            Client. Sideways scroll-snap list with clickable dots (the AI product cards)
   ProductPage.tsx       The one template for /products/<name> (content in lib/products.ts)
   ProcessSteps.tsx      Home "How we work": progress bar + 4-step grid (radios + :has); HoverSelect.tsx = client hover-to-select
   Blog.tsx              /blog after superside.com/blog (client reference): 2 featured, dark "Trending" band (posts 3-5),
@@ -188,10 +191,10 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
   sky, then royal / ice / navy-2) via `--c-*` variables on `.av-service-card`. The footer palette is unchanged.
   `.av-deep` (#0A2A7A, Superside's "leaf" mid-dark) is used as `av-dark av-deep`, so all dark rules apply. The AI
   product grid (home, About, /products) does **not** use it: `.av-product-section` blends Aivate navy/royal with a
-  coral and amber glow from CloudNate's brand, to mark the partnership. `ProductRows` is a 4×2 grid of white cards (`.av-products`, 2 columns on tablets and phones)
-  so all seven are visible in one screen. Cards have alternating blue and warm accents and a line icon each, the name, category and a
-  short `tagline`; hover/focus lifts the card and swaps the tagline for the full `summary`. The eighth cell is a
-  amber card linking to /contact. Phones show icon, name and category only. Keep text on the cards minimal: showing full summaries was judged crowded.
+  coral and amber glow. `ProductRows` is a sideways slider after the product carousel on the client's reference (2026-12-11;
+  grids were rejected): tall white cards (icon, name, category, full `summary`, "Read more" with a round arrow, the one
+  arrow-button exception), three per screen, two on tablets, one on phones, with clickable dots under them
+  (`components/Slider.tsx`; native scroll-snap, no autoplay). A card fills with coral on hover.
 - **Sections:** `SplitPanel` (full-bleed half text / half media, like the reference's
   "challenge" panels; media is a photo via `image` or a coded visual via `visual`; tones include
   `mist` (light theme: #EAF2FF text half, sky visual half) and `dark` (navy text half, `--av-navy-2`
@@ -209,7 +212,7 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
   cursor (`components/StoryCursor.tsx`, rendered outside the row because the row's scroll-in transform would anchor
   a fixed element); frames 2-3 are CSS backgrounds set only on hover, so they load on demand (zero bytes at page
   load); frame 1 goes through next/image at quality 90; the name links to `/portfolio#<slug>`; touch screens show
-  frame 1 and the pills; a plain snap scroller for reduced motion), `ProductRows` (product card grid), `Features`
+  frame 1 and the pills; a plain snap scroller for reduced motion), `ProductRows` (product slider, see Colour moods), `Features`
   (label/title/text columns separated by hairlines), `ProcessSteps` (home "How we work", see below), `Stat` (big thin numbers), hairline FAQ, `Marquee` (platform strip: monochrome mark in currentColor + the name as
   text, from `PLATFORM_ICONS`; AWS and Odoo are wordmark logos shown alone with an sr-only name; on the home page it
   sits in its own `.av-dark .av-platforms` band under a SplitHead, after the reference's "Our partners" block. Say
@@ -217,10 +220,14 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
 - **Our Work (`/portfolio`, `components/Portfolio.tsx`)**, rebuilt after the client said a plain thumbnail grid
   "shows no value": navy hero where the numbers come first (three icon cards, gradient digits that roll with a filling bar every 7s,
   `HeroStats`), then a short H1 and one line
-  (client: few words), beside three stacked websites (`HeroStack`; client likes the three-up stack, not a one-at-a-time carousel): each window links to the live site; hovering
-  a window or its icon pill rolls that site to the front (radios + `:has()` + `HoverSelect`, no autoplay); four `FEATURED` projects (brand + website,
-  tall screenshot scrolls on hover, brand image, delivered tags, live link); a grid of the other live sites; a brand &
-  social grid; an "At a glance" table of every client (for AEO/AIO); FAQ; CTA. Counts come from `WEBSITES` / `WORK`.
+  (client: few words), a jump menu to each kind of work (`.av-pf-jumps`: websites, reels, logos, graphic design, all
+  clients; client asked), beside three stacked websites (`HeroStack`; client likes the three-up stack, not a one-at-a-time carousel): each window links to the live site; hovering
+  a window or its icon pill rolls that site to the front (radios + `:has()` + `HoverSelect`, no autoplay); four `FEATURED` projects (screenshot, which
+  scrolls on hover when a tall capture exists, brand image when we did the brand, delivered tags, live link; the order of
+  `WEBSITES` and `FEATURED` is the client's: Red Rabbit, Neeraavi, La Pizza, Weave World, BK Auto Spa, Mattress Matters,
+  Kloth, Etherlight, then the rest); a grid of the other live sites; the reels
+  strip (`#reels`); a logo grid (`LogoGrid`, `#logos`, only clients whose scope includes logo/identity/branding); a
+  graphic design grid (`#branding`); an "At a glance" table of every client (for AEO/AIO); FAQ; CTA. Counts come from `WEBSITES` / `WORK`.
   No invented results or quotes: add case studies only when the client supplies them. Every `Website` needs a `shot`:
   put the capture in git-ignored `media-src/mockups`, add it to `scripts/optimize-screenshots.mjs` and run it.
   Peppermoon's site showed "under maintenance" on 2026-12-11, so it has no website card.
@@ -308,7 +315,11 @@ project with that service and real results exists.
   spa 201K / 2.24M; hair salon 301K / 450K; dentist 246K / 450K; plumber 49.5K / 135K;
   accountant 9.9K / 4.4K. (UAE not fetched: out of OpenSEO credits.)
   People say "advertising" / "Google Ads", not "paid ads", when searching for an agency.
-- `sitemap.xml` lists only indexable routes. Add new routes to `app/sitemap.ts`.
+- `sitemap.xml` lists only indexable routes. Add new routes to `app/sitemap.ts` **and** to `SOURCES` in
+  `scripts/sitemap-dates.mjs`.
+- **Sitemap lastmod = real content change date; never new Date()/now(); no date → omit tag.** Page dates come from git
+  (`lib/page-dates.json`, rebuilt by `prebuild`; commit it), blog dates from `lib/posts.ts`, legal dates from
+  `lib/legal-dates.ts`. `npm test` (also run by `prebuild`) fails if the sitemap code reads the clock.
 
 ## Performance rules
 
@@ -357,6 +368,8 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
   (they drift out of sync, e.g. after a hot reload or tab throttling, and overlap). Move one
   strip/track instead. If a second animation is needed (the sideways re-centring), put it on a
   nested element that always mounts with the first and shares its duration and easing.
+- **Never fade readable text part-way** (it fails the contrast audit mid-animation): slide it with `transform`, and
+  if it must appear, switch opacity 0 → 1 in one step.
 - **Compositor-only.** Animate only `transform` and `opacity`, with one smooth easing
   (`cubic-bezier(0.65, 0, 0.35, 1)`), even timing and an unhurried pace (2.5s or more per state).
 - **CSS first, no JS.** Prefer CSS keyframes in `aivate.css` and server components. No animation
@@ -417,14 +430,13 @@ device width). Then open the mobile menu and a reel popup.
 
 ## Open items / assumptions to confirm with the client
 
-- **Production domain** is `https://aivatetech.com` (the live site redirects `www` to it).
+- **Production domain** is `https://aivatetech.com`, confirmed by Aivate (the live site redirects `www` to it).
   Set `NEXT_PUBLIC_SITE_URL` to override.
 - The live site also has Branding & Design, Email Marketing and Team pages that the new site lacks; they
   redirect to `/services` and `/about`. Confirm with the client whether to build them.
 - **Email** standardised to `info@aivatetech.com`; the old site had three different addresses.
   **Phone** standardised to `+1 (226) 980-7754` (the old mobile menu said 2669807754).
-- Stats used: "500+ projects delivered" (confirmed by Aivate; replaces the old site's 2,000+) and "100+ cloud certifications" from the old
-  About page. Timelines in the FAQ (3–6 weeks for websites, 4–6 months for SEO), "reply within one
+- Stats used: "100+ projects delivered" and "50+ cloud certifications" (both corrected by Aivate, 2026-12-11). Timelines in the FAQ (3–6 weeks for websites, 4–6 months for SEO), "reply within one
   business day" and "free strategy call" are confirmed by Aivate (2026-12-11).
 - Portfolio entries (`WORK`) are the 14 clients on aivatetech.com/portfolio (Dec 2026) plus Atlantic Shades and Capital Enterprises (clients, from their reels). Their collages are in
   `public/assets/images/project` (1-6) and `project/mockup` (the rest; Weave World was downloaded from the live
@@ -436,12 +448,13 @@ device width). Then open the mobile menu and a reel popup.
   WhatsApp copy: ask for the original. Atlantic Shades (Halifax, Nova Scotia) and Capital Enterprises (construction) are
   in `WORK` with images built from their reels (STILLS step in optimize-videos.mjs); their scope "Social media, video
   reels" is inferred from the reels: confirm.
-- **Client websites (`WEBSITES`)**: 13 live links on `/portfolio#websites` (plus `websiteListSchema`,
+- **Client websites (`WEBSITES`)**: 12 live links on `/portfolio#websites` (plus `websiteListSchema`,
   `WORK_FAQS` and llms.txt, all from the one list). Links are followed (no nofollow). Kloth is linked over `http`
   because its HTTPS certificate does not cover the domain: switch once fixed.
 - No testimonials or team section yet: add real ones (not invented) when the client supplies them.
 - Only the template pages (including `/blog/sample-post`) still use the jQuery theme.
-- Product page copy (`lib/products.ts`) was rewritten from the old pages: have Aivate / CloudNate confirm the features.
+- Product pages: only the descriptions are confirmed. The headlines, examples, features, steps and FAQs in
+  `lib/products.ts` were rewritten from the old pages and Aivate said the features are not correct as they stand.
 - **Blog:** eight articles (listed in `lib/posts.ts`; one moved from WordPress, seven written 2026-12-11). **The client
   has not yet approved the wording.** To add one: add it to `lib/posts.ts`, put a **real photograph** in git-ignored
   `media-src/blog/<slug>.jpg`, record it in `scripts/blog-image-credits.md` and run `node scripts/optimize-blog-images.mjs` (WebP 16:9), add FAQs to `lib/faqs.ts`, then create
@@ -458,12 +471,12 @@ device width). Then open the mobile menu and a reel popup.
 - **Local focus:** the home page targets London, Ontario. If the client wants a different primary city, change
   the home metadata, hero eyebrow/lead, the London FAQ in `lib/faqs.ts` and `AREAS_SERVED` in `lib/seo.ts`.
 
-- **Legal pages need a lawyer's review** before launch. They were drafted to match what the site actually does (no
+- **Legal pages:** Aivate is reviewing them and will confirm back (2026-12-11). The assumptions below are confirmed
+  by Aivate. They were drafted to match what the site actually does (no
   cookies or analytics, Formspree for the contact form, self-hosted fonts) and name PIPEDA/CASL (Canada), the DPDP Act
   (India), UAE PDPL and Qatar's PDPPL. Retention periods (enquiries 2 years, client records up to 7), the 30-day reply,
-  the privacy officer (uses info@), the AI-tool rules in /responsible-ai and the WCAG 2.1 AA claim are assumptions to
-  confirm. **If analytics, a pixel, a chat widget or an embed is ever added, update /cookie-policy and the privacy
-  policy first and add a consent banner.** Change each page's `UPDATED` date whenever its text changes.
+  the privacy officer (uses info@), the AI-tool rules in /responsible-ai and the WCAG 2.1 AA claim are confirmed. **If analytics, a pixel, a chat widget or an embed is ever added, update /cookie-policy and the privacy
+  policy first and add a consent banner.** Change the page's date in `lib/legal-dates.ts` whenever its text changes.
 
 - **Footer location line** is deliberately short ("Based in London, Ontario · Serving Canada, India & the
   Middle East", from `SITE.serviceArea`). Do not put the city list back: a site-wide city list adds no
@@ -472,6 +485,9 @@ device width). Then open the mobile menu and a reel popup.
 
 ## Changelog
 
+- 2026-12-11: AI products changed from a 3×3 grid to a slider with clickable dots (client).
+- 2026-12-11: AI product cards are now a 3×3 grid showing the full description with a "Read more" button (client).
+- 2026-12-11: Sitemap audit: every URL now has a real `lastmod` (git, posts.ts, legal-dates.ts), with a build guard.
 - 2026-12-11: Header dropdowns replaced by full-width mega menus after superside.com (client): Services in three
   columns with serif colour tabs; AI Products as a product grid; Our Work and Blog as three picture cards.
 - 2026-12-11: Blog redone to match superside.com/blog colours and layout (client), with real CC0 photo covers (AI images rejected) and seven new articles, in the site's blue theme.
@@ -694,3 +710,11 @@ device width). Then open the mobile menu and a reel popup.
 - 2026-12-11: Responsive audit across 17 screen sizes. Fixed the mobile menu (collapsed to the header height), sideways
   scroll on the cookie policy and Our Work, the client table on phones and tablets, the tiny reel popup on sideways
   phones, 280px overflow, and small tap targets on touch screens. Added the Responsive rules section.
+- 2026-12-11: All CloudNate mentions removed from pages, metadata, schema, llms.txt and terms (client: not yet
+  confirmed with CloudNate).
+- 2026-12-11: Product descriptions replaced with the wording from cloudnate.com's home page listing (client).
+- 2026-12-11: Client answers: stats are now 100+ projects and 50+ cloud certifications; Clean Monkey's website removed
+  from the site (do not add it back; its brand work stays); Atlantic Shades and Capital Enterprises scope is website,
+  social media, SEO and video reels. Blog wording approved, London, Ontario confirmed as the main city, client work
+  cleared to show, and the old Branding, Email Marketing and Team pages are not wanted. The bridal-makeup name,
+  Peppermoon site and Kloth certificate are to be left as they are.
