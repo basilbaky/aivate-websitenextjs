@@ -21,12 +21,11 @@ export const navLeft: NavItem[] = [
     children: SERVICES.map((s) => ({ label: s.short, href: s.href, note: s.deliverables.slice(0, 2).join(" · ") })),
   },
   { label: "AI Products", href: "/products", children: products },
-  { label: "Our Work", href: "/project" },
+  { label: "Our Work", href: "/portfolio" },
 ];
 
 export const navRight: NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Insights", href: "/blog-grid" },
   { label: "FAQ", href: "/faq" },
 ];
 
@@ -34,8 +33,18 @@ export const mainNav: NavItem[] = [{ label: "Home", href: "/" }, ...navLeft, ...
 
 export const footerCompany: NavItem[] = [
   { label: "About Aivate", href: "/about" },
-  { label: "Our Work", href: "/project" },
-  { label: "Insights", href: "/blog-grid" },
+  { label: "Our Work", href: "/portfolio" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
+  // Plain-text company summary for AI assistants (GEO), like superside.com's "LLM Info" link.
+  { label: "LLM info", href: "/llms.txt" },
+];
+
+// Legal pages: footer bottom bar, the "Other policies" list on each legal page, and the sitemap.
+export const footerLegal: NavItem[] = [
+  { label: "Privacy policy", href: "/privacy-policy" },
+  { label: "Terms of use", href: "/terms" },
+  { label: "Cookie policy", href: "/cookie-policy" },
+  { label: "Accessibility", href: "/accessibility" },
+  { label: "Responsible AI", href: "/responsible-ai" },
 ];

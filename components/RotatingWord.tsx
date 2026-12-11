@@ -1,6 +1,6 @@
 /**
  * Second line of a heading with a rotating word, e.g. the home H1:
- * "Your AI-powered / [marketing] agency".
+ * "Your AI-driven / [marketing] agency".
  *
  * How it works (pure CSS, server component, no JavaScript):
  * - The words are stacked in a vertical strip inside a one-line window
@@ -16,7 +16,7 @@
  *
  * SEO/AEO/GEO: only the first word is real text; the others are CSS
  * pseudo-content (`data-word`, aria-hidden), so crawlers, AI assistants and
- * screen readers read one clean sentence ("Your AI-powered marketing agency").
+ * screen readers read one clean sentence ("Your AI-driven marketing agency").
  * The first word is visible at t=0 (no LCP delay). With prefers-reduced-motion
  * the line rests, centred, on the first word.
  *

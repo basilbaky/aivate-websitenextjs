@@ -1,70 +1,117 @@
 import { PRODUCTS, SERVICES } from "@/lib/catalog";
-import { footerCompany } from "@/lib/navigation";
+import { footerCompany, footerLegal } from "@/lib/navigation";
 import { SITE } from "@/lib/site";
 import BrandLogo from "./BrandLogo";
 import { SocialLinks } from "./SocialIcons";
 
-function Column({ title, links }: { title: string; links: { label: string; href: string }[] }) {
-  return (
-    <div className="av-footer-col">
-      <h2 className="av-footer-title">{title}</h2>
-      <ul>
-        {links.map((l) => (
-          <li key={l.href}>
-            <a href={l.href}>{l.label}</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+type Link = { label: string; href: string };
 
 // Evaluated once when the module loads (build time for static pages), not per render.
 const YEAR = new Date().getFullYear();
 
+const bySlug = (slugs: string[]): Link[] =>
+  slugs.flatMap((slug) => SERVICES.filter((s) => s.slug === slug).map((s) => ({ label: s.short, href: s.href })));
+
+const officeName = (o: (typeof SITE.offices)[number]) => `${o.city}, ${o.country === "CA" ? "Canada" : "India"}`;
+
+/** A sub-column: sentence-case title (a link with a ↗ when it has a hub page) over muted rows. */
+function SubColumn({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
+  return (
+    <div className="av-footer-col">
+      <h3 className="av-footer-sub">
+        {href ? (
+          <a href={href}>
+            {title}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        ) : (
+          title
+        )}
+      </h3>
+      <ul>{children}</ul>
+    </div>
+  );
+}
+
+const rows = (links: Link[]) =>
+  links.map((l) => (
+    <li key={l.href}>
+      <a href={l.href}>{l.label}</a>
+    </li>
+  ));
+
+// Layout after superside.com: two groups ("Services", "Navigation"), each under a hairline rule
+// and a bold heading, split into sentence-case sub-columns; then a bottom row with the full white logo
+// and copyright, underlined legal links, round social icons.
+// Colour: pastel sky top with navy type; the bottom row sits on a logo-navy band (white wordmark).
+// Offices are "+" rows (native <details>), so the full address is in the HTML for crawlers.
 export default function Footer() {
   return (
     <footer className="av av-footer">
       <div className="av-container">
-        <div className="av-footer-top">
-          <div className="av-footer-brand">
-            <a href="/" aria-label={`${SITE.name} home`}>
-              <BrandLogo light lazy alt="" />
+        <nav className="av-footer-groups" aria-label="Footer">
+          <section className="av-footer-group av-footer-group-wide" aria-labelledby="ft-services">
+            <h2 id="ft-services" className="av-footer-head">
+              Services
+            </h2>
+            <div className="av-footer-cols">
+              <SubColumn title="Marketing" href="/services">
+                {rows(bySlug(["seo", "paid-ads-social-media", "web-development"]))}
+              </SubColumn>
+              <SubColumn title="AI & technology">{rows(bySlug(["ai-automation", "cloud", "erp"]))}</SubColumn>
+              <SubColumn title="AI products" href="/products">
+                {rows(PRODUCTS.map((p) => ({ label: p.name, href: p.href })))}
+              </SubColumn>
+            </div>
+          </section>
+          <section className="av-footer-group" aria-labelledby="ft-nav">
+            <h2 id="ft-nav" className="av-footer-head">
+              Navigation
+            </h2>
+            <div className="av-footer-cols">
+              <SubColumn title="Company">{rows(footerCompany)}</SubColumn>
+              <SubColumn title="Get in touch">
+                <li>
+                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </li>
+                <li>
+                  <a href={SITE.phone.href}>{SITE.phone.display}</a>
+                </li>
+                <li className="av-footer-label">
+                  <h4>Offices</h4>
+                </li>
+                {SITE.offices.map((o) => (
+                  <li key={o.label}>
+                    <details className="av-footer-office">
+                      <summary>{officeName(o)}</summary>
+                      <address>
+                        {SITE.name}
+                        {o.lines.map((line) => (
+                          <span key={line}>{line}</span>
+                        ))}
+                      </address>
+                    </details>
+                  </li>
+                ))}
+              </SubColumn>
+            </div>
+          </section>
+        </nav>
+        <div className="av-footer-bottom">
+          <div className="av-footer-sign">
+            <a href="/" aria-label={`${SITE.name} home`} className="av-footer-wordmark">
+              <BrandLogo light lazy width={210} alt="" />
             </a>
             <p>
-              AI automation, websites, SEO, paid ads, cloud and ERP for growing businesses in Canada,
-              India and the Middle East.
+              © {YEAR} {SITE.name}. All rights reserved.
             </p>
-            <SocialLinks />
           </div>
-          <Column title="Services" links={SERVICES.map((s) => ({ label: s.short, href: s.href }))} />
-          <Column title="AI Products" links={PRODUCTS.map((p) => ({ label: p.name, href: p.href }))} />
-          <Column title="Company" links={footerCompany} />
-          <div className="av-footer-col">
-            <h2 className="av-footer-title">Talk to us</h2>
-            <ul>
-              <li>
-                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-              </li>
-              <li>
-                <a href={SITE.phone.href}>{SITE.phone.display}</a>
-              </li>
-            </ul>
-            {SITE.offices.map((o) => (
-              <address key={o.label}>
-                <strong>{o.label}</strong>
-                {o.lines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
-            ))}
+          <nav aria-label="Legal" className="av-footer-legal">
+            <ul>{rows(footerLegal)}</ul>
+          </nav>
+          <div className="av-footer-end">
+            <SocialLinks className="av-footer-social" />
           </div>
-        </div>
-        <div className="av-footer-bottom">
-          <p>
-            © {YEAR} {SITE.name}. All rights reserved.
-          </p>
-          <p>Serving {SITE.regions.join(" · ")}</p>
         </div>
       </div>
     </footer>

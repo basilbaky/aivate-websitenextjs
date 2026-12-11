@@ -53,7 +53,7 @@ export default function ProjectDetailsPage() {
                       {" "}
                       <li>
                         <span>/</span>
-                        <a href="/project">{" "}Projects</a>
+                        <a href="/portfolio">{" "}Projects</a>
                       </li>
                       {" "}
                       <li>

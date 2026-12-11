@@ -1,13 +1,13 @@
 import PageShell from "@/components/PageShell";
 import { Button, CtaBand, Features, PageHero, ProductRows, SplitHead } from "@/components/ui";
-import { PRODUCTS } from "@/lib/catalog";
+import { PRODUCT_PARTNER, PRODUCTS } from "@/lib/catalog";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
-import { SITE, absoluteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "AI Products: CURA, VOCO, VOLT, NOHO, SNIP, CHMP & RIVA",
+  title: "AI Products: CURA, VOCO, VOLT, SNIP & More",
   description:
-    "AI products built by Aivate Technologies: knowledge assistants, speech intelligence, documentation automation, cloud cost optimisation, security testing and AI video monitoring.",
+    "CloudNate AI products from Aivate Technologies: knowledge assistant, speech intelligence, documentation, cloud cost, security testing and video monitoring.",
   path: "/products",
   keywords: ["AI products", "AI knowledge assistant", "speech to text AI", "cloud cost optimisation tool", "AI video monitoring"],
 });
@@ -24,7 +24,7 @@ const productSchema = {
       applicationCategory: "BusinessApplication",
       description: p.summary,
       url: absoluteUrl(p.href),
-      publisher: { "@type": "Organization", name: SITE.name },
+      creator: { "@type": "Organization", name: PRODUCT_PARTNER.name, url: PRODUCT_PARTNER.url },
     },
   })),
 };
@@ -35,7 +35,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="AI products"
         title="AI that solves real problems"
-        intro="Seven AI products for knowledge, speech, documentation, cloud cost, security and video, built by our team. Use them as they are or let us tailor them to your data and systems."
+        intro="Seven AI products for knowledge, speech, documentation, cloud cost, security and video, built by our partner CloudNate. Use them as they are or ask us about tailoring them to your data and systems."
         crumbs={[{ name: "AI Products", path: "/products" }]}
       >
         <div className="av-actions">
@@ -43,18 +43,18 @@ export default function ProductsPage() {
         </div>
       </PageHero>
 
-      <section className="av-section" style={{ paddingTop: 0 }}>
+      <section className="av-section av-product-section">
         <div className="av-container">
           <ProductRows products={PRODUCTS} />
         </div>
       </section>
 
-      <section className="av-section av-white">
+      <section className="av-section av-cloud">
         <div className="av-container">
           <SplitHead
             eyebrow="Custom AI"
             title="Need something specific?"
-            intro="Because we built these products ourselves, we can adapt them to your documents, systems and security rules, which is faster than starting from scratch."
+            intro="Working with CloudNate, we can adapt these products to your documents, systems and security rules, which is faster than starting from scratch."
           />
           <Features
             cols={3}
@@ -67,7 +67,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <CtaBand title="See it working with your data" text="Book a 30-minute walkthrough of any Aivate AI product." />
+      <CtaBand title="See it working with your data" text="Book a 30-minute walkthrough of any of these AI products." />
     </PageShell>
   );
 }
