@@ -743,3 +743,4 @@ device width). Then open the mobile menu and a reel popup.
 - 2026-12-11: CURA and RIVA rebuilt with the product owner's full text, artwork redrawn in Aivate blues, FAQs and schema (client).
 - 2026-12-11: CURA and RIVA copy rewritten in Aivate's own words for SEO; unverified figures removed (client).
 - 2026-12-11: Two blog guides added for CURA and RIVA, linked both ways (client).
+- 2026-12-11: Mobile header: Book a call and the menu button now sit at the right edge (grid-column 3) instead of next to the logo.
