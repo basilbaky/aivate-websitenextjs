@@ -404,6 +404,8 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  grid-column: 3; /* stays right-aligned when the nav is hidden (drawer widths) */
+  justify-self: end;
 }
 .av-nav {
   display: flex;
