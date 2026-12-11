@@ -239,3 +239,156 @@ export const HOME_FAQS = GENERAL_FAQS.filter((f) =>
     "How do I start a project with Aivate?",
   ].includes(f.q),
 );
+
+/** /blog/landing-page-vs-website */
+export const LANDING_PAGE_FAQS: Faq[] = [
+  {
+    q: "Is a landing page better than a website for getting leads?",
+    a: "For paid ads, usually yes, because a landing page asks the visitor to do one thing. For people searching on Google, a website is usually better, because it has a page for each question and service and builds more trust.",
+  },
+  {
+    q: "Can a landing page replace a website?",
+    a: "It can for a short campaign or a brand-new offer. It is rarely enough for an established business, because one page gives search engines and customers very little to go on.",
+  },
+  {
+    q: "Can a landing page rank on Google?",
+    a: "It can, but it is harder. A single page can only answer a few searches well. A website with a separate page for each service has many more chances to be found.",
+  },
+  {
+    q: "Should Google Ads go to a landing page or my home page?",
+    a: "Send them to a landing page that matches the ad. A home page offers many choices, so visitors can lose track of the offer they clicked on.",
+  },
+];
+
+export const CHATGPT_FAQS: Faq[] = [
+  {
+    q: "Can I pay to be recommended by ChatGPT?",
+    a: "You cannot buy a place in its answers. What you can do is make your website easy to read, answer questions clearly and earn mentions on other trusted sites.",
+  },
+  {
+    q: "Is AI search optimisation different from SEO?",
+    a: "It builds on SEO. Fast, crawlable pages and useful content help with both. AI search puts extra weight on clear, direct answers and consistent facts about your business.",
+  },
+  {
+    q: "Do I need an llms.txt file?",
+    a: "It is optional. It is a proposed summary file for AI tools, and the major AI companies have not confirmed that they rely on it. Clear web pages matter much more.",
+  },
+  {
+    q: "Does this help with Google's AI Overviews too?",
+    a: "Yes. Google says no special markup is needed for AI Overviews: a page needs to be indexed and eligible to show a snippet, and normal SEO practice applies.",
+  },
+];
+
+export const MAPS_FAQS: Faq[] = [
+  {
+    q: "Can I pay to rank higher on Google Maps?",
+    a: "No. Google says you cannot pay for a better local ranking. You can run ads that appear in Maps, but they are labelled as ads and are separate from the normal results.",
+  },
+  {
+    q: "How long does it take to rank on Google Maps?",
+    a: "Profile fixes can show within weeks, while building reviews and local authority usually takes a few months. Competition in your category makes a big difference.",
+  },
+  {
+    q: "Do I need a website to appear on Google Maps?",
+    a: "No, but it helps. A website gives Google more evidence of what you do and gives customers somewhere to check you out before they call.",
+  },
+  {
+    q: "Can I rank in a city where I have no office?",
+    a: "It is difficult, because distance is a ranking factor. A service-area profile and useful pages about your work in that city can help, but do not list a fake address.",
+  },
+];
+
+export const ADS_VS_FAQS: Faq[] = [
+  {
+    q: "Is Google Ads or Facebook Ads cheaper?",
+    a: "Meta clicks are often cheaper, but a cheaper click is not always a cheaper customer. Compare what each enquiry costs you, because people searching on Google are usually closer to buying.",
+  },
+  {
+    q: "Can I run both at the same time?",
+    a: "Yes, if your budget lets each one collect enough results to judge. With a small budget, start with one, get it working, then add the other.",
+  },
+  {
+    q: "How much should a small business spend on ads?",
+    a: "Enough to get a meaningful number of clicks over a few weeks. Work backwards from what one customer is worth to you and how many enquiries usually become customers.",
+  },
+  {
+    q: "How quickly will I see results?",
+    a: "Ads can bring clicks the same day they start. Allow a few weeks of testing before judging which ads and audiences work.",
+  },
+];
+
+export const SEO_TIME_FAQS: Faq[] = [
+  {
+    q: "Can SEO work in one month?",
+    a: "You may see small gains from fixing technical problems, but meaningful growth in enquiries rarely happens that fast. Be careful of anyone who guarantees it.",
+  },
+  {
+    q: "Do I need to keep doing SEO after I rank?",
+    a: "Yes. Competitors keep improving and search results keep changing, so pages need updating to hold their position.",
+  },
+  {
+    q: "Can anyone guarantee a number one ranking?",
+    a: "No. Google states that no one can guarantee a number one ranking. A good agency can show you the work and the progress.",
+  },
+  {
+    q: "Is local SEO faster than national SEO?",
+    a: "Usually, because fewer businesses compete for searches in one area than across a whole country.",
+  },
+];
+
+export const AI_TASKS_FAQS: Faq[] = [
+  {
+    q: "What is the easiest thing to automate first?",
+    a: "Usually the reply to a new enquiry. It is simple to set up, easy to check and stops leads waiting.",
+  },
+  {
+    q: "Will AI automation replace my staff?",
+    a: "For most small businesses it removes repetitive work so people can spend more time with customers. People are still needed to handle exceptions and make decisions.",
+  },
+  {
+    q: "Do I need new software?",
+    a: "Often not. Automation can usually connect the tools you already use, such as your website forms, email, calendar and CRM.",
+  },
+  {
+    q: "What if the AI gets an answer wrong?",
+    a: "Limit it to information you have approved, let it hand over to a person when unsure, and review conversations regularly.",
+  },
+];
+
+export const CLOUD_MOVE_FAQS: Faq[] = [
+  {
+    q: "How long does a cloud migration take?",
+    a: "It depends on how much you run. Email and files can move quickly, while business software with a database needs more planning and testing.",
+  },
+  {
+    q: "Will my business have downtime?",
+    a: "Usually very little if you move in stages and switch over at a quiet time. Keeping the old system available gives you a way back.",
+  },
+  {
+    q: "Is the cloud cheaper than my own server?",
+    a: "Often, but not automatically. You avoid buying hardware, but unused resources still cost money, so review the bill regularly.",
+  },
+  {
+    q: "Is my data safe in the cloud?",
+    a: "Major providers have strong security, but you are still responsible for passwords, access and backups.",
+  },
+];
+
+export const ERP_SIGNS_FAQS: Faq[] = [
+  {
+    q: "Is ERP only for large companies?",
+    a: "No. Many ERP systems are built for small and mid-sized businesses, and you can start with a few modules and add more later.",
+  },
+  {
+    q: "What is the difference between ERP and accounting software?",
+    a: "Accounting software records money. An ERP also runs the work around it, such as sales, purchasing and stock, using the same data.",
+  },
+  {
+    q: "How long does ERP implementation take?",
+    a: "It depends on how many areas you include and how tidy your data is. Starting with one or two areas is quicker and less risky.",
+  },
+  {
+    q: "Will we have to change how we work?",
+    a: "Some processes usually change, mostly removing duplicate steps. Involving the people who do the work early makes this much easier.",
+  },
+];

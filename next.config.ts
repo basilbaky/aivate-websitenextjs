@@ -56,7 +56,13 @@ const nextConfig: NextConfig = {
     return [
       ...[...moved, ...wordpress].map(([source, destination]) => ({ source, destination, permanent: true })),
       ...moved.map(([source, destination]) => ({ source: `${source}.html`, destination, permanent: true })),
-      // Dated WordPress posts. Temporary until the article is republished under /blog/<slug>.
+      // The one real WordPress post, republished under /blog.
+      {
+        source: "/2026/03/10/landing-page-vs-website-which-drives-more-leads-for-small-businesses",
+        destination: "/blog/landing-page-vs-website",
+        permanent: true,
+      },
+      // Any other dated WordPress URL.
       { source: "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug", destination: "/blog", permanent: false },
       // Other links to the old static site (e.g. /about.html).
       { source: "/index.html", destination: "/", permanent: true },

@@ -1,6 +1,7 @@
 // Building blocks for redesigned pages. All server components, no client JS.
 // Styling lives in app/aivate.css under the `av-` prefix.
 
+import { PRODUCT_ICONS } from "@/lib/icons";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { ReelPlayer } from "@/components/ReelPlayer";
@@ -482,17 +483,6 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
     </article>
   );
 }
-
-/** One line icon per product (24px grid, stroked in currentColor). */
-const PRODUCT_ICONS: Record<string, string> = {
-  CURA: "M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5ZM9 10h7M9 14h4",
-  VOCO: "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3",
-  VOLT: "M4 18a9 9 0 1 1 16 0M12 14l4-5M10.500 14.500a1.500 1.500 0 1 0 3 0 1.500 1.500 0 1 0-3 0",
-  NOHO: "M6 3h8l5 5v13H6ZM14 3v5h5M9 13h7M9 17h7",
-  SNIP: "M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.500 4.500 0 0 0 1 9ZM9.500 13.500h5",
-  CHMP: "M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6ZM8.500 12l2.500 2.500 4.500-5",
-  RIVA: "M3 7h12v10H3ZM15 11l6-3v8l-6-3",
-};
 
 /** All seven products in one view: a 4 x 2 grid whose eighth cell is the demo link. Each card shows a
  *  short tagline; hover or focus swaps in the full summary (both stay in the HTML). */

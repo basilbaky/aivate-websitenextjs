@@ -1,6 +1,7 @@
 import { PRODUCT_PARTNER, PRODUCTS, SERVICES, WEBSITES } from "@/lib/catalog";
 import { GENERAL_FAQS } from "@/lib/faqs";
 import { footerLegal } from "@/lib/navigation";
+import { POSTS } from "@/lib/posts";
 import { SITE, absoluteUrl } from "@/lib/site";
 
 // /llms.txt: a plain-language summary of the company for AI assistants and
@@ -33,6 +34,10 @@ export function GET() {
     "## Websites built",
     "",
     ...WEBSITES.map((w) => `- [${w.name}](${w.url}) (${[w.industry, w.location].filter(Boolean).join(", ")}): ${w.summary}`),
+    "",
+    "## Articles",
+    "",
+    ...POSTS.map((p) => `- [${p.title} ${p.accent}](${absoluteUrl(p.href)}): ${p.summary}`),
     "",
     "## Key pages",
     "",

@@ -2,6 +2,7 @@
 // Sources: media-src/mockups (git-ignored). Run: node scripts/optimize-screenshots.mjs
 //   <slug>.webp       800x500 first screen, for every site (cards, hero)
 //   <slug>-tall.webp  800 wide full page, for the featured projects (scrolls on hover)
+//   <slug>-menu.webp  960x540 sharp first screen, for the header's Our Work menu (MENU)
 import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
@@ -24,6 +25,8 @@ const SHOTS = [
   ["etherlight", "view-etherlight.png", 0],
 ];
 
+const MENU = ["weave-world", "la-pizza-pasta", "clean-monkey"];
+
 const out = "public/images/sites";
 await mkdir(out, { recursive: true });
 const log = (name, i) => console.log(name, `${i.width}x${i.height}`, `${Math.round(i.size / 1024)} KB`);
@@ -31,10 +34,13 @@ const log = (name, i) => console.log(name, `${i.width}x${i.height}`, `${Math.rou
 for (const [slug, file, top, tall] of SHOTS) {
   const src = `media-src/mockups/${file}`;
   const { width, height } = await sharp(src).metadata();
-  const page = await sharp(src)
-    .extract({ left: 0, top, width, height: height - top })
-    .resize({ width: 800 })
-    .toBuffer();
+  const cropped = () => sharp(src).extract({ left: 0, top, width, height: height - top });
+  const page = await cropped().resize({ width: 800 }).toBuffer();
+  if (MENU.includes(slug)) {
+    const first = await cropped().resize({ width: 960 }).png().toBuffer();
+    const menu = sharp(first).extract({ left: 0, top: 0, width: 960, height: 540 }).sharpen({ sigma: 0.6 });
+    log(`${slug}-menu`, await menu.webp({ quality: 92, smartSubsample: true }).toFile(`${out}/${slug}-menu.webp`));
+  }
   const h = (await sharp(page).metadata()).height;
   const part = (rows) => sharp(page).extract({ left: 0, top: 0, width: 800, height: Math.min(h, rows) });
   log(slug, await part(500).webp({ quality: 80 }).toFile(`${out}/${slug}.webp`));
