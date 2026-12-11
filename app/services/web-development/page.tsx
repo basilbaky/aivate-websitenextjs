@@ -18,6 +18,12 @@ const CRUMBS = [
   { name: "Web Development", path: "/services/web-development" },
 ];
 
+const HIGHLIGHTS = [
+  { title: "A design that fits your brand", text: "Made around what you sell." },
+  { title: "Fast on every screen", text: "Easy to use on phones and computers." },
+  { title: "Easy to update", text: "Change text, photos and products yourself." },
+];
+
 const INCLUDED = [
   { title: "Custom design", text: "A layout designed around your brand and what you sell, not a generic template." },
   { title: "Works on every screen", text: "Clear and easy to use on phones, tablets and desktops." },
@@ -45,6 +51,7 @@ export default function WebDevelopmentPage() {
   return (
     <PageShell schema={[SERVICE, breadcrumbSchema(CRUMBS), faqSchema(WEB_FAQS)]}>
       <PageHero
+        highlights={HIGHLIGHTS}
         eyebrow="Web design & development · London, Ontario"
         title="Websites that win you customers"
         intro="We design and build fast, good-looking websites and online stores that are easy to run after launch."

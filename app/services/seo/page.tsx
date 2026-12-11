@@ -17,6 +17,12 @@ const CRUMBS = [
   { name: "SEO", path: "/services/seo" },
 ];
 
+const HIGHLIGHTS = [
+  { title: "Higher on Google", text: "Show up when people search for what you sell." },
+  { title: "Found on Maps", text: "A local listing that brings calls and visits." },
+  { title: "Quoted by AI", text: "Clear answers that ChatGPT and Gemini can cite." },
+];
+
 const INCLUDED = [
   { title: "Technical SEO", text: "We fix speed, structure and anything stopping Google from reading your site." },
   { title: "Local SEO", text: "Your Google Business Profile, map listing and local pages, kept accurate and active." },
@@ -46,6 +52,7 @@ export default function SeoPage() {
       schema={[SERVICE, breadcrumbSchema(CRUMBS), faqSchema(SEO_FAQS)]}
     >
       <PageHero
+        highlights={HIGHLIGHTS}
         eyebrow="SEO services · London, Ontario"
         title="SEO that gets you found"
         intro="We help your business show up on Google, on Maps and in AI answers, so more of the people already searching get in touch."

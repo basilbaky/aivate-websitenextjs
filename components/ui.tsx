@@ -84,27 +84,68 @@ export function PageHero({
   title,
   intro,
   crumbs,
+  highlights,
   children,
 }: {
   eyebrow: string;
   title: ReactNode;
   intro: ReactNode;
   crumbs: { name: string; path: string }[];
+  /** Service and product pages: a two-column hero with a "What you get" card of three points. */
+  highlights?: { title: string; text?: string }[];
   children?: ReactNode;
 }) {
+  const breadcrumb = (
+    <nav aria-label="Breadcrumb" className="av-crumbs">
+      <ol>
+        <li>
+          <a href="/">Home</a>
+        </li>
+        {crumbs.map((c, i) => (
+          <li key={c.path}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
+        ))}
+      </ol>
+    </nav>
+  );
+
+  if (highlights) {
+    return (
+      <section className="av-page-hero split">
+        <div className="av-container">
+          {breadcrumb}
+          <div className="av-hero-split">
+            <div>
+              <p className="av-eyebrow">{eyebrow}</p>
+              <h1 className="av-hero-title">{title}</h1>
+              <p className="av-lead">{intro}</p>
+              {children}
+            </div>
+            <div className="av-hero-card">
+              <p className="av-eyebrow">What you get</p>
+              <ul>
+                {highlights.map((h) => (
+                  <li key={h.title}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 12.5l4 4 8-9" />
+                    </svg>
+                    <div>
+                      <strong>{h.title}</strong>
+                      {h.text && <span>{h.text}</span>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="av-page-hero">
       <div className="av-container">
-        <nav aria-label="Breadcrumb" className="av-crumbs">
-          <ol>
-            <li>
-              <a href="/">Home</a>
-            </li>
-            {crumbs.map((c, i) => (
-              <li key={c.path}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
-            ))}
-          </ol>
-        </nav>
+        {breadcrumb}
         <p className="av-eyebrow">{eyebrow}</p>
         <h1 className="av-display">{title}</h1>
         <p className="av-lead">{intro}</p>

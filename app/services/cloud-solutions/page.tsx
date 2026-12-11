@@ -17,6 +17,12 @@ const CRUMBS = [
   { name: "Cloud", path: "/services/cloud-solutions" },
 ];
 
+const HIGHLIGHTS = [
+  { title: "A smooth move", text: "Your systems migrated in tested stages." },
+  { title: "Security built in", text: "Access controls and backups from the start." },
+  { title: "A bill you understand", text: "Budgets and alerts, so there are no surprises." },
+];
+
 const INCLUDED = [
   { title: "Cloud strategy", text: "A plain plan for what to move, which platform suits you and what it will cost." },
   { title: "Migration", text: "Your applications and data moved in stages, tested before you switch." },
@@ -44,6 +50,7 @@ export default function CloudPage() {
   return (
     <PageShell schema={[SERVICE, breadcrumbSchema(CRUMBS), faqSchema(CLOUD_FAQS)]}>
       <PageHero
+        highlights={HIGHLIGHTS}
         eyebrow="Cloud solutions · London, Ontario"
         title="Cloud without the headaches"
         intro="We move your systems to AWS, Azure or Google Cloud, keep them secure and stop you paying for what you don't use."

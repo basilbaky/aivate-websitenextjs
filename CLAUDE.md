@@ -38,7 +38,7 @@ copy written for Aivate's markets, never text copied from cloudnate.com (duplica
 
 | | Redesigned pages | Legacy pages |
 | --- | --- | --- |
-| Routes | `/`, `/about`, `/services`, `/products`, `/portfolio` (Our Work), `/services/seo`, `/services/web-development`, `/services/paid-ads-social-media`, `/services/ai-automation`, `/services/cloud-solutions`, `/services/erp-implementation`, `/contact`, `/faq`, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/accessibility`, `/responsible-ai`) | product pages (`/products/{cura, voco, volt, noho, snip, chmp, riva}`), `/blog`, and template pages |
+| Routes | `/`, `/about`, `/services`, `/products`, `/portfolio` (Our Work), `/services/seo`, `/services/web-development`, `/services/paid-ads-social-media`, `/services/ai-automation`, `/services/cloud-solutions`, `/services/erp-implementation`, product pages (`/products/<name>`), `/contact`, `/faq`, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/accessibility`, `/responsible-ai`) | `/blog` and template pages |
 | Shell | `components/PageShell.tsx` | `components/SiteShell.tsx` |
 | CSS | `app/aivate.css` only | Bootstrap + theme CSS from `public/assets/css` + `aivate.css` |
 | JS | Header drawer + contact form only | ~20 jQuery theme scripts (`components/ThemeScripts.tsx`) |
@@ -95,6 +95,7 @@ components/
   AiTasks.tsx           /services/ai-automation picker: chatbot / lead follow-up / document search previews
   CloudNeeds.tsx        /services/cloud-solutions picker: migrate / cost / managed previews
   ErpAreas.tsx          /services/erp-implementation picker: sales / stock / finance previews
+  ProductPage.tsx       The one template for /products/<name> (content in lib/products.ts)
   ProcessSteps.tsx      Home "How we work": progress bar + 4-step grid (radios + :has); HoverSelect.tsx = client hover-to-select
   ui.tsx                Section primitives: Button, TextLink, SectionHead, SplitHead, PageHero,
                         SplitPanel, ClientLogos, SuccessStories, Marquee, FaqList, CtaBand,
@@ -108,16 +109,17 @@ components/
   RotatingWord.tsx      Server, pure CSS. Cycling word in the home H1 (only the first word is real text)
   ContactForm.tsx       Client. Posts to Formspree; works without JS too
   SocialIcons.tsx       Inline SVG icons + <SocialLinks/>
-  BrandLogo.tsx         Logo <img> (WebP 1x/2x; `light` = all-white reversed logo for dark backgrounds); `BrandMark` /
-                        `BrandWordmark` = the mark or the "Aivate" wordmark alone (mark-*, wordmark[-white]-*.webp);
-                        `BrandLockupLight` = white mark + "Aivate" (lockup-white-*.webp) with the tagline as HTML text (footer)
+  BrandLogo.tsx         Logo lockup used by header and footer: mark + "Aivate" image (lockup-*.webp; `light` = all-white
+                        for dark backgrounds) with the "Creative | Digital | AI | Cloud" tagline as HTML text under it,
+                        scaled to the logo width. Also `BrandMark` / `BrandWordmark` (mark or wordmark alone).
   JsonLd.tsx            Escaped <script type="application/ld+json">
 lib/
   site.ts               Company facts: URL, email, phone, offices, regions, social links, form endpoint
   catalog.ts            SERVICES, PRODUCTS, WORK (all 14 portfolio clients: scope, brand tone, logo/card crops), REELS
                         (client videos: name, industry, title, date, Instagram link), WEBSITES (live client sites), PLATFORMS
   navigation.ts         mainNav (header bar + drawer), footer links and footerLegal (footer, legal pages, sitemap, llms.txt)
-  faqs.ts               All FAQ copy (rendered and emitted as FAQPage schema)
+  products.ts           Page copy for the seven product pages (titles, picker, steps, FAQs)
+  faqs.ts               All FAQ copy (product FAQs are in products.ts) (rendered and emitted as FAQPage schema)
   platform-icons.ts     Monochrome platform marks for the Marquee (Simple Icons paths, CC0; AWS/Azure/OpenAI/Oracle from v9)
   seo.ts                pageMetadata() helper, SHARE_IMAGE, schema builders
 scripts/
@@ -252,7 +254,9 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
 redirects on redesign are confirmed by Aivate) and `/services/paid-ads-social-media` (`AdChannels`, `ReelStrip`,
 `ADS_FAQS`) and `/services/ai-automation` (`AiTasks`, `AI_FAQS`, must match /responsible-ai) are done, as are `/services/cloud-solutions` (`CloudNeeds`, `CLOUD_FAQS`) and
 `/services/erp-implementation` (`ErpAreas`, `ERP_FAQS`): all six service pages use the new design. Each needs the city in its
-title/description, `serviceSchema()` and links to related services. Order: `PageHero` → a "What is …?" answer paragraph
+title/description, `serviceSchema()` and links to related services. Service and product pages pass `highlights` to `PageHero`: a left-aligned
+two-column hero on `--av-mist` with a sentence-case H1 and a white "What you get" card of three points (the client
+rejected both the tall centred hero and a compacted one). Text and CSS only: no images or JS. Order: `PageHero` → a "What is …?" answer paragraph
 (`.av-answer`) →
 one simple interaction on `.av-cloud` (`SeoVisibility`) → "What's included" (`Features` 3-col on `av-dark av-deep`) →
 four steps (`Features`) → FAQ (`SEO_FAQS` in lib/faqs.ts) → `CtaBand`. Short copy. No case studies until a client
@@ -348,6 +352,51 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
 - **Verify** before shipping: check the slot size stays constant across the whole cycle and
   check mid-transition frames on desktop (1440px) and mobile (390px).
 
+## Responsive rules (always apply to any layout change)
+
+The site must work on every device type without breaking. Last full audit: 2026-12-11, every route in headless Chrome
+at all the sizes below (Safari/iOS and physical devices not tested).
+
+**Test sizes** (width × height; touch emulation up to 1024 wide and in landscape phone sizes):
+
+| Device | Sizes |
+| --- | --- |
+| Folded foldable | 280×653 |
+| Phones | 320×568, 360×740, 390×844, 430×932 |
+| Phones sideways | 667×375, 932×430 |
+| Tablets | 600×960, 768×1024, 820×1180, 1024×1366 |
+| Laptops | 1001×700, 1180×820, 1280×720, 1440×900 |
+| Large screens | 1920×1080, 2560×1440 |
+
+**Pass criteria:** no sideways page scroll; no clipped or overlapping text; no text under ~11px (decorative
+illustrations excepted); tap targets at least 24px high on touch screens; menu, popups and pickers fully usable,
+including on a 375px-tall screen.
+
+**Main breakpoints:** header nav becomes the drawer at 1000px (`Header.tsx` closes the drawer from 1001px: keep the two
+in step); "Contact" pill hidden under 1180px; split panels stack at 860px; legal pages and Our Work go one column at
+900px; extra-narrow fixes at 340px.
+
+**Rules, each from a real bug:**
+- **Never put `backdrop-filter`, `filter` or `transform` on `.av-header`** (or any parent of a `position: fixed`
+  element): it becomes the containing block, and the mobile menu collapsed to 56px. The header blur is on
+  `.av-header::before`.
+- **Grid tracks that must shrink are `minmax(0, 1fr)`, never `1fr`**, including the single column of a stacked mobile
+  layout and grids that hold buttons. A `1fr` track grows to its widest unbreakable child and widens the page.
+- **Long unbreakable content** (domains, emails, `nowrap` labels) needs `min-width: 0` plus wrapping. Large buttons
+  wrap under 400px (safety-net block at the end of `aivate.css`).
+- **Tables never rely on sideways scrolling on phones.** The Our Work client table stacks into labelled blocks at 900px
+  (two per row on tablets); every `<td>` needs `data-label`. The cookie table shrinks and wraps.
+- **Popups and drawers must fit a sideways phone:** size with `svh`, let them scroll, and check 667×375 (the reel popup
+  puts its title beside the video there).
+- Full-height sections use `min-height` with `svh`, never a fixed `height`.
+- Grow small text-link hit areas inside `@media (pointer: coarse)`, so the compact mouse layout stays as designed.
+- Form fields stay 16px or larger (smaller makes iOS zoom in on focus).
+- Hover effects sit behind `@media (hover: hover)`; anything shown on hover also needs a touch equivalent.
+
+**Verify** after any layout change: run through the sizes above, and check
+`document.documentElement.scrollWidth <= clientWidth` (with mobile emulation also compare `window.innerWidth` to the
+device width). Then open the mobile menu and a reel popup.
+
 ## Open items / assumptions to confirm with the client
 
 - **Production domain** is `https://aivatetech.com` (the live site redirects `www` to it).
@@ -373,7 +422,8 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
   `WORK_FAQS` and llms.txt, all from the one list). Links are followed (no nofollow). Kloth is linked over `http`
   because its HTTPS certificate does not cover the domain: switch once fixed.
 - No testimonials or team section yet: add real ones (not invented) when the client supplies them.
-- Legacy product pages still use the jQuery theme. Migrate them to `PageShell` over time.
+- Only the blog and template pages still use the jQuery theme.
+- Product page copy (`lib/products.ts`) was rewritten from the old pages: have Aivate / CloudNate confirm the features.
 - The blog (`/blog`, `/blog/sample-post`) still has theme placeholder posts, so `/blog` is `noindex` and left out of
   the menu, footer, sitemap and llms.txt. Once real articles exist, remove the `noindex` in `app/blog/page.tsx` and add
   it back to `lib/navigation.ts`, `app/sitemap.ts` and `app/llms.txt/route.ts`. The live site has one real post (`/2026/03/10/landing-page-vs-website-which-drives-more-leads-for-small-businesses/`);
@@ -398,6 +448,8 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
 
 ## Changelog
 
+- 2026-12-11: 404 page moved to `PageShell`: its legacy shell was loading the old theme CSS on every page.
+- 2026-12-11: All seven product pages rebuilt on one template (`ProductPage` + `lib/products.ts`).
 - 2026-12-11: Cloud and ERP service pages rebuilt in the new design; all six service pages are migrated.
 - 2026-12-11: `/services/ai-automation` rebuilt in the new design.
 - 2026-12-11: `/services/paid-ads-social-media` rebuilt in the new design, with ad previews and the client reels.
@@ -605,3 +657,10 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
   URLs; canonical domain changed to non-www.
 - 2026-12-11: Our Work redesigned around proof (hero, featured projects, screenshot grid for all 13 sites, brand grid,
   client table, `workListSchema`). `WorkCard` and `WebsiteList` removed.
+- 2026-12-11: Header logo tagline was unreadable (client): `BrandLogo` now draws it as bold SVG text under the mark and
+  wordmark. Logo size and header layout unchanged.
+- 2026-12-11: Tagline removed from the logo image in the header too and set as styled HTML under it (client). Header and
+  footer share `BrandLogo`; `BrandLockupLight` and the SVG-text version are gone.
+- 2026-12-11: Responsive audit across 17 screen sizes. Fixed the mobile menu (collapsed to the header height), sideways
+  scroll on the cookie policy and Our Work, the client table on phones and tablets, the tiny reel popup on sideways
+  phones, 280px overflow, and small tap targets on touch screens. Added the Responsive rules section.

@@ -36,7 +36,15 @@ export default function Header() {
     document.documentElement.classList.toggle("av-lock", open);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Rotating a tablet can reach the desktop layout, which has no burger: close the drawer there.
+    // Keep this width in step with the burger breakpoint in aivate.css.
+    const desktop = window.matchMedia("(min-width: 1001px)");
+    const onWide = () => desktop.matches && setOpen(false);
+    desktop.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   return (

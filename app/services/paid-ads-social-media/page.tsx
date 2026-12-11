@@ -17,6 +17,12 @@ const CRUMBS = [
   { name: "Paid Ads & Social Media", path: "/services/paid-ads-social-media" },
 ];
 
+const HIGHLIGHTS = [
+  { title: "Ads that reach buyers", text: "Google, Facebook, Instagram, LinkedIn and TikTok." },
+  { title: "Content that keeps you seen", text: "Social posts and short video reels." },
+  { title: "Clear numbers", text: "Cost per lead, reported every month." },
+];
+
 const INCLUDED = [
   { title: "Google Ads", text: "Search, Performance Max, Display and YouTube campaigns, managed and tuned." },
   { title: "Social ads", text: "Facebook, Instagram, LinkedIn and TikTok campaigns aimed at the right people." },
@@ -44,6 +50,7 @@ export default function PaidAdsSocialPage() {
   return (
     <PageShell schema={[SERVICE, breadcrumbSchema(CRUMBS), faqSchema(ADS_FAQS)]}>
       <PageHero
+        highlights={HIGHLIGHTS}
         eyebrow="Paid ads & social media · London, Ontario"
         title="Ads and social that bring in leads"
         intro="We run your ads and your social media together, and show you what each dollar brought back."

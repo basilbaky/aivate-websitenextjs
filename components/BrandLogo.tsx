@@ -1,32 +1,40 @@
-// The Aivate logo, served as WebP at 1x/2x of its ~200px display width (7 KB / 17 KB)
-// instead of the 1702px, 391 KB logo.png. Fixed width/height stop layout shift.
-// `light` is the reversed, all-white logo for dark backgrounds. The colour
-// logo's navy mark is unreadable on navy. Built by scripts/optimize-images.mjs.
+// The Aivate logo: the mark + "Aivate" as an image (lockup[-white]-*.webp, built by lockups() in
+// scripts/optimize-images.mjs, tagline cut off) with the tagline as HTML text under it, because
+// at logo size the tagline blurs as pixels. `light` is the all-white version for dark backgrounds.
+// Fixed width/height stop layout shift.
 
-const WIDTH = 200;
-const HEIGHT = 62; // 1702 x 524 source, scaled to 200px wide
+const TAGLINE = ["Creative", "Digital", "AI", "Cloud"];
 
 export default function BrandLogo({
   light = false,
   lazy = false,
+  width = 200,
   alt = "Aivate Technologies",
 }: {
   light?: boolean;
   lazy?: boolean;
+  width?: number;
   alt?: string;
 }) {
-  const base = `/assets/images/logo/logo${light ? "-white" : ""}`;
+  const base = `/assets/images/logo/lockup${light ? "-white" : ""}`;
   return (
-    <img
-      src={`${base}-200.webp`}
-      srcSet={`${base}-200.webp 1x, ${base}-400.webp 2x`}
-      width={WIDTH}
-      height={HEIGHT}
-      alt={alt}
-      loading={lazy ? "lazy" : undefined}
-      decoding="async"
-      style={{ height: "auto" }}
-    />
+    <span className={`av-lockup${light ? " is-light" : ""}`} style={{ width }}>
+      <img
+        src={`${base}-240.webp`}
+        srcSet={`${base}-240.webp 240w, ${base}-480.webp 480w`}
+        sizes={`${width}px`}
+        width={width}
+        height={Math.round((width * 428) / 1653)}
+        alt={alt}
+        loading={lazy ? "lazy" : undefined}
+        decoding="async"
+      />
+      <span className="av-lockup-tag" aria-hidden="true">
+        {TAGLINE.map((word) => (
+          <span key={word}>{word}</span>
+        ))}
+      </span>
+    </span>
   );
 }
 
@@ -64,36 +72,5 @@ export function BrandWordmark({ width = 160, light = false, alt = "" }: { width?
       loading="lazy"
       decoding="async"
     />
-  );
-}
-
-/**
- * The full logo for dark surfaces (the footer's navy band): white mark + "Aivate" as an image
- * (lockup-white-*.webp, built by lockupWhite() in optimize-images.mjs, tagline cut off), with the
- * "Creative | Digital | AI | Cloud" tagline set as text, because at footer size the tagline pixels blur.
- */
-export function BrandLockupLight({ width = 210 }: { width?: number }) {
-  return (
-    <span className="av-lockup" style={{ width }}>
-      <img
-        src="/assets/images/logo/lockup-white-240.webp"
-        srcSet="/assets/images/logo/lockup-white-240.webp 240w, /assets/images/logo/lockup-white-480.webp 480w"
-        sizes={`${width}px`}
-        width={width}
-        height={Math.round((width * 428) / 1653)}
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-      <span className="av-lockup-tag" aria-hidden="true">
-        <span>Creative</span>
-        <i>|</i>
-        <span>Digital</span>
-        <i>|</i>
-        <span>AI</span>
-        <i>|</i>
-        <span>Cloud</span>
-      </span>
-    </span>
   );
 }

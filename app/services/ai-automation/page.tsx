@@ -17,6 +17,12 @@ const CRUMBS = [
   { name: "AI & Automation", path: "/services/ai-automation" },
 ];
 
+const HIGHLIGHTS = [
+  { title: "Customers answered", text: "A chatbot that takes questions and books calls." },
+  { title: "Leads followed up", text: "Messages and reminders sent on their own." },
+  { title: "Less manual work", text: "Repetitive jobs handled, with your team in control." },
+];
+
 const INCLUDED = [
   { title: "AI chatbots", text: "Assistants for your website that answer questions, take enquiries and book calls." },
   { title: "AI agents", text: "Software that carries out multi-step tasks, with your team approving what matters." },
@@ -44,6 +50,7 @@ export default function AiAutomationPage() {
   return (
     <PageShell schema={[SERVICE, breadcrumbSchema(CRUMBS), faqSchema(AI_FAQS)]}>
       <PageHero
+        highlights={HIGHLIGHTS}
         eyebrow="AI & automation · London, Ontario"
         title="Let AI handle the busywork"
         intro="We set up AI that answers customers, follows up on leads and does the repetitive jobs, so your team can get on with the real work."

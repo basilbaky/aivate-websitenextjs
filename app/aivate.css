@@ -321,10 +321,18 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
+  font-family: var(--av-font-body);
+}
+/* The blur lives on a pseudo-element: backdrop-filter on the header itself would trap the
+   fixed-position mobile drawer inside the header's 68px box. */
+.av-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(244, 246, 250, 0.92);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   backdrop-filter: saturate(160%) blur(12px);
-  font-family: var(--av-font-body);
 }
 .av-header-inner {
   display: grid;
@@ -343,6 +351,51 @@ body {
 .av-header-logo img {
   width: 100%;
   height: auto;
+}
+/* Logo lockup: image + HTML tagline spread across its width (BrandLogo.tsx). The type
+   scales with the logo (cqw), so header, mobile and footer keep the same proportions. */
+.av-lockup {
+  container-type: inline-size;
+  display: grid;
+  gap: 5px;
+  max-width: 100%;
+}
+.av-lockup img {
+  width: 100%;
+  height: auto;
+}
+.av-lockup-tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 1px;
+  font-family: var(--av-font-body);
+  font-size: 5.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #0a1033;
+}
+/* Thin accent rules between the words. */
+.av-lockup-tag span + span {
+  display: contents;
+}
+.av-lockup-tag span + span::before {
+  content: "";
+  width: 1px;
+  height: 1em;
+  background: #0b5bd8;
+}
+.av-lockup.is-light .av-lockup-tag {
+  color: #fff;
+}
+.av-lockup.is-light .av-lockup-tag span + span::before {
+  background: var(--av-foot-accent, #8fdcff);
+}
+.av-header-logo .av-lockup {
+  width: 100% !important;
 }
 .av-header-nav {
   justify-self: center;
@@ -466,6 +519,7 @@ body {
   position: fixed;
   inset: var(--av-header-h) 0 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--av-bg);
   padding: 16px var(--av-gutter) 40px;
   display: grid;
@@ -542,6 +596,24 @@ body {
   }
   .av-header-inner {
     gap: 12px;
+  }
+}
+@media (max-width: 340px) {
+  :root {
+    --av-gutter: 16px;
+  }
+  .av-header-inner {
+    gap: 8px;
+  }
+  .av-header-logo {
+    width: 104px;
+  }
+  .av-header-actions {
+    gap: 8px;
+  }
+  .av-header-actions .av-btn {
+    padding: 0 12px;
+    font-size: 0.8rem;
   }
 }
 
@@ -643,7 +715,7 @@ body {
 @media (max-width: 560px) {
   /* Keep the headline on two lines (line 2 = widest rotating word + "agency") and the label on one, on phones. */
   .av-hero .av-display {
-    font-size: clamp(1.75rem, 8.4vw, 2.6rem);
+    font-size: clamp(1.4rem, 8.4vw, 2.6rem);
   }
   .av-hero .av-eyebrow {
     font-size: 0.66rem;
@@ -1438,6 +1510,23 @@ html:has(.av-reel-dialog[open]) {
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
+}
+
+/* Phone held sideways: the title moves beside the video so the video can use the full height. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .av-reel-player {
+    --vw: min(calc((100svh - 40px) * 9 / 16), calc(100vw - 260px));
+    display: flex;
+    gap: 12px;
+    width: auto;
+  }
+  .av-reel-head {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    align-items: flex-start;
+    width: 150px;
+    padding: 0;
+  }
 }
 
 /* Three short notes under the strip, like the reference's feature captions. */
@@ -2987,6 +3076,96 @@ html:has(.av-reel-dialog[open]) {
   font-size: 0.85rem;
   color: var(--av-muted);
 }
+/* Split hero (service and product pages): message left, "What you get" card right, on a calm blue tint */
+.av-page-hero.split {
+  padding-block: 24px clamp(48px, 6vw, 80px);
+  text-align: left;
+  background: var(--av-mist);
+}
+.av-page-hero.split .av-crumbs ol {
+  justify-content: flex-start;
+  margin-bottom: clamp(24px, 3.5vw, 44px);
+}
+.av-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.av-hero-title {
+  margin: 14px 0 0;
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.av-page-hero.split .av-lead {
+  max-width: 34rem;
+  margin: 18px 0 0;
+}
+.av-page-hero.split .av-actions {
+  justify-content: flex-start;
+  margin-top: 30px;
+}
+.av-hero-card {
+  padding: clamp(22px, 2.6vw, 34px);
+  background: var(--av-surface);
+  border-radius: var(--av-radius);
+}
+.av-hero-card ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.av-hero-card li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 18px;
+}
+.av-hero-card li + li {
+  border-top: 1px solid var(--av-line);
+}
+.av-hero-card li:last-child {
+  padding-bottom: 0;
+}
+.av-hero-card svg {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--av-sky);
+  fill: none;
+  stroke: var(--av-royal);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.av-hero-card li:nth-child(2) svg {
+  background: var(--av-aqua);
+}
+.av-hero-card li:nth-child(3) svg {
+  background: var(--av-ice);
+}
+.av-hero-card strong {
+  display: block;
+  font-family: var(--av-font-head);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.av-hero-card span {
+  display: block;
+  margin-top: 3px;
+  line-height: 1.5;
+  color: var(--av-muted);
+}
+@media (max-width: 900px) {
+  .av-hero-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .av-crumbs li + li::before {
   content: "/";
   margin-right: 8px;
@@ -3157,6 +3336,8 @@ html:has(.av-reel-dialog[open]) {
 .av-legal-toc {
   position: sticky;
   top: calc(var(--av-header-h) + 24px);
+  max-height: calc(100svh - var(--av-header-h) - 48px); /* scrolls itself on short screens */
+  overflow-y: auto;
 }
 .av .av-legal-toc-title,
 .av .av-legal-more p {
@@ -3307,10 +3488,24 @@ html:has(.av-reel-dialog[open]) {
 }
 @media (max-width: 900px) {
   .av-legal {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .av-legal-toc {
     position: static;
+    max-height: none;
+  }
+}
+@media (max-width: 600px) {
+  .av-legal-table {
+    font-size: 0.82rem;
+  }
+  .av-legal-table th,
+  .av-legal-table td {
+    padding: 10px 7px;
+  }
+  .av-legal-table th,
+  .av-legal-table td:nth-child(-n + 2) {
+    white-space: normal;
   }
 }
 
@@ -3474,34 +3669,6 @@ html:has(.av-reel-dialog[open]) {
 .av-footer-wordmark {
   display: block;
   line-height: 0;
-}
-/* Full logo: image lockup + text tagline spread across its width. */
-.av-lockup {
-  display: grid;
-  gap: 9px;
-  max-width: 100%;
-}
-.av-lockup img {
-  width: 100%;
-  height: auto;
-}
-.av-lockup-tag {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-inline: 2px;
-  font-family: var(--av-font-body);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: #fff;
-}
-.av-lockup-tag i {
-  font-style: normal;
-  font-weight: 400;
-  color: var(--av-foot-accent, #8fdcff);
 }
 .av-footer-end {
   display: flex;
@@ -4526,6 +4693,7 @@ html:has(.av-reel-dialog[open]) {
 }
 .av-pf-copy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long domain on a button must not widen the page */
   gap: 14px;
   justify-items: start;
 }
@@ -4651,7 +4819,6 @@ html:has(.av-reel-dialog[open]) {
 }
 .av-pf-table table {
   width: 100%;
-  min-width: 760px;
   border-collapse: collapse;
   font-size: 0.93rem;
   text-align: left;
@@ -4675,6 +4842,71 @@ html:has(.av-reel-dialog[open]) {
 }
 .av .av-pf-table a {
   color: var(--av-blue-block);
+  overflow-wrap: break-word;
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .av-pf-table th,
+  .av-pf-table td {
+    padding-inline: 12px;
+  }
+}
+/* Tablets and phones: five columns do not fit, so each client becomes a small block, labelled from data-label. */
+@media (max-width: 900px) {
+  .av-pf-table table,
+  .av-pf-table tbody,
+  .av-pf-table tr,
+  .av-pf-table tbody th,
+  .av-pf-table td {
+    display: block;
+  }
+  .av-pf-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .av-pf-table tr {
+    padding: 16px;
+    border-bottom: 1px solid var(--av-line);
+  }
+  .av-pf-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .av-pf-table tbody th,
+  .av-pf-table td {
+    padding: 0;
+    border: 0;
+  }
+  .av-pf-table tbody th {
+    margin-bottom: 8px;
+    font-size: 0.98rem;
+  }
+  .av-pf-table td {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 3px;
+  }
+  .av-pf-table td::before {
+    content: attr(data-label);
+    color: var(--av-muted);
+  }
+  .av-pf-table td a {
+    justify-self: start;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere; /* only the longest domains on the narrowest phones need it */
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .av-pf-table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .av-pf-table tbody tr:last-child {
+    border-bottom: 1px solid var(--av-line);
+  }
 }
 .av-pf-links {
   display: flex;
@@ -4734,8 +4966,23 @@ html:has(.av-reel-dialog[open]) {
     font-size: 2rem;
   }
   .av-pf-stats li > span {
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
+    font-size: 0.69rem;
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 340px) {
+  .av .av-pf-stats {
+    gap: 6px;
+  }
+  .av-pf-stats li {
+    padding-inline: 7px;
+  }
+  .av-pf-stats strong {
+    font-size: 1.6rem;
+  }
+  .av-pf-stats li > span {
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -5048,4 +5295,54 @@ html:has(.av-reel-dialog[open]) {
 .av-found:has(#av-erp-money:checked) [data-view="money"] {
   opacity: 1;
   transform: none;
+}
+
+/* ---------- Product pages: the picker matches choices to previews by position (components/ProductPage.tsx) ---------- */
+.av-found-nth:has(.av-found-item:nth-of-type(1) :checked) .av-found-view:nth-child(1),
+.av-found-nth:has(.av-found-item:nth-of-type(2) :checked) .av-found-view:nth-child(2),
+.av-found-nth:has(.av-found-item:nth-of-type(3) :checked) .av-found-view:nth-child(3) {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Responsive safety net (see "Responsive rules" in CLAUDE.md) ---------- */
+/* The legacy theme forces a 300px minimum, which scrolls sideways on 280px foldables. */
+html body .page-wrapper {
+  min-width: 0;
+  overflow-x: clip;
+}
+/* Long button labels wrap on small phones instead of widening the page. */
+@media (max-width: 400px) {
+  .av .av-btn:not(.av-btn-sm) {
+    max-width: 100%;
+    padding-block: 10px;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+/* Touch screens: small text links get a taller hit area (at least 24px). Mouse layouts are unchanged. */
+@media (pointer: coarse) {
+  .av .av-link {
+    padding-block: 4px 3px;
+  }
+  .av .av-footer-col a,
+  .av .av-footer-office summary {
+    padding-block: 3px;
+  }
+  .av .av-footer-col li a {
+    display: inline-block;
+  }
+  .av .av-footer-col ul {
+    gap: 2px;
+  }
+  .av .av-legal-toc a {
+    padding-block: 3px;
+  }
+  .av .av-legal-address a,
+  .av .av-pf-table td a {
+    display: inline-block;
+    padding-block: 3px;
+  }
 }

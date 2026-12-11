@@ -1,7 +1,7 @@
 import { PRODUCTS, SERVICES } from "@/lib/catalog";
 import { footerCompany, footerLegal } from "@/lib/navigation";
 import { SITE } from "@/lib/site";
-import { BrandLockupLight } from "./BrandLogo";
+import BrandLogo from "./BrandLogo";
 import { SocialLinks } from "./SocialIcons";
 
 type Link = { label: string; href: string };
@@ -100,7 +100,7 @@ export default function Footer() {
         <div className="av-footer-bottom">
           <div className="av-footer-sign">
             <a href="/" aria-label={`${SITE.name} home`} className="av-footer-wordmark">
-              <BrandLockupLight />
+              <BrandLogo light lazy width={210} alt="" />
             </a>
             <p>
               © {YEAR} {SITE.name}. All rights reserved.

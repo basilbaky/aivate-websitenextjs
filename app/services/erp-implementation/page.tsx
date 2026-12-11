@@ -17,6 +17,12 @@ const CRUMBS = [
   { name: "ERP", path: "/services/erp-implementation" },
 ];
 
+const HIGHLIGHTS = [
+  { title: "One shared system", text: "Sales, stock and accounts in the same place." },
+  { title: "Your data moved across", text: "Customers, products and balances, checked." },
+  { title: "A trained team", text: "Learning on their own day-to-day tasks." },
+];
+
 const INCLUDED = [
   { title: "Choosing the system", text: "We compare Odoo and NetSuite against how you work and what you can spend." },
   { title: "Setup", text: "Finance, inventory, sales and operations configured around your processes." },
@@ -44,6 +50,7 @@ export default function ErpPage() {
   return (
     <PageShell schema={[SERVICE, breadcrumbSchema(CRUMBS), faqSchema(ERP_FAQS)]}>
       <PageHero
+        highlights={HIGHLIGHTS}
         eyebrow="ERP implementation · London, Ontario"
         title="Run your business in one system"
         intro="We set up Odoo or NetSuite so sales, stock and accounts share the same information, and your team stops typing it twice."

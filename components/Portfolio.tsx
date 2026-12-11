@@ -261,10 +261,10 @@ export function ClientTable() {
           {CLIENTS.map((c) => (
             <tr key={c.name}>
               <th scope="row">{c.name}</th>
-              <td>{c.industry}</td>
-              <td>{c.location ?? "–"}</td>
-              <td>{c.delivered}</td>
-              <td>
+              <td data-label="Industry">{c.industry}</td>
+              <td data-label="Location">{c.location ?? "–"}</td>
+              <td data-label="Delivered">{c.delivered}</td>
+              <td data-label="Website">
                 {c.url ? (
                   <a href={c.url} target="_blank" rel="noopener">
                     {host(c.url)}

@@ -253,22 +253,24 @@ async function logoMark() {
   }
 }
 
-// Footer lockup: white mark + "Aivate" without the tagline (rows 0-455 of logo.png; the tagline is rows 460-500 and
-// is too small to read as pixels, so the footer sets it as HTML text). Trimmed to the ink.
-async function lockupWhite() {
+// Logo lockup (header + footer): mark + "Aivate" without the tagline (rows 0-455 of logo.png; the tagline is rows
+// 460-500 and is too small to read as pixels, so BrandLogo sets it as HTML text). Colour and all-white, trimmed to the ink.
+async function lockups() {
   const src = path.join(SRC, "logo/logo.png");
   const top = await sharp(src).extract({ left: 0, top: 0, width: 1702, height: 456 }).png().toBuffer();
-  const trimmed = await sharp(top).trim().png().toBuffer();
-  const { width, height } = await sharp(trimmed).metadata();
-  const alpha = await sharp(trimmed).extractChannel("alpha").toBuffer();
+  const colour = await sharp(top).trim().png().toBuffer();
+  const { width, height } = await sharp(colour).metadata();
+  const alpha = await sharp(colour).extractChannel("alpha").toBuffer();
   const white = await sharp({ create: { width, height, channels: 3, background: "#ffffff" } })
     .joinChannel(alpha)
     .png()
     .toBuffer();
-  for (const w of [240, 480]) {
-    const out = path.join(SRC, `logo/lockup-white-${w}.webp`);
-    const info = await sharp(white).resize({ width: w }).webp({ quality: 92, alphaQuality: 100 }).toFile(out);
-    console.log(`assets/images/logo/lockup-white-${w}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`);
+  for (const [name, input] of [["lockup", colour], ["lockup-white", white]]) {
+    for (const w of [240, 480]) {
+      const out = path.join(SRC, `logo/${name}-${w}.webp`);
+      const info = await sharp(input).resize({ width: w }).webp({ quality: 92, alphaQuality: 100 }).toFile(out);
+      console.log(`assets/images/logo/${name}-${w}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`);
+    }
   }
 }
 
@@ -276,5 +278,5 @@ for (const job of [...JOBS, ...cropJobs()]) await optimize(job);
 for (const [name, c] of Object.entries(COLLAGES)) await logoSilhouette(name, c);
 await reversedLogo();
 await logoMark();
-await lockupWhite();
+await lockups();
 await shareImage();
