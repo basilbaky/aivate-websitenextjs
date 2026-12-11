@@ -38,7 +38,7 @@ copy written for Aivate's markets, never text copied from cloudnate.com (duplica
 
 | | Redesigned pages | Legacy pages |
 | --- | --- | --- |
-| Routes | `/`, `/about`, `/services`, `/products`, `/portfolio` (Our Work), `/services/seo`, `/services/web-development`, `/services/paid-ads-social-media`, `/services/ai-automation`, `/services/cloud-solutions`, `/services/erp-implementation`, product pages (`/products/<name>`), `/contact`, `/faq`, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/accessibility`, `/responsible-ai`) | `/blog` and template pages |
+| Routes | `/`, `/about`, `/services`, `/products`, `/portfolio` (Our Work), `/services/seo`, `/services/web-development`, `/services/paid-ads-social-media`, `/services/ai-automation`, `/services/cloud-solutions`, `/services/erp-implementation`, product pages (`/products/<name>`), `/contact`, `/faq`, `/blog` and its articles, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/accessibility`, `/responsible-ai`) | template pages (`/blog/sample-post` etc.) |
 | Shell | `components/PageShell.tsx` | `components/SiteShell.tsx` |
 | CSS | `app/aivate.css` only | Bootstrap + theme CSS from `public/assets/css` + `aivate.css` |
 | JS | Header drawer + contact form only | ~20 jQuery theme scripts (`components/ThemeScripts.tsx`) |
@@ -73,12 +73,13 @@ app/
   aivate.css            The design system (all classes prefixed av-)
   page.tsx              Home
   about/ services/ products/ portfolio/ contact/ faq/   Redesigned pages
-  services/<slug>/ products/<name>/ blog/               Legacy (converted theme) pages
+  services/<slug>/ products/<name>/                     Service and product pages
+  blog/                 Article list; one folder per article (blog/<slug>/page.tsx). sample-post is legacy
   sitemap.ts robots.ts  Generated from lib/catalog.ts
   llms.txt/route.ts     /llms.txt summary for AI assistants (GEO)
   manifest.ts, favicon.ico, icon.png, apple-icon.png, opengraph-image.jpg (+ .alt.txt)
 components/
-  Header.tsx            Client. Logo left, nav centred, solid + outline pills right; CSS dropdowns; mobile drawer
+  Header.tsx            Client. Logo left, nav centred, solid + outline pills right; CSS mega menus; mobile drawer
   Footer.tsx            After superside.com: two groups (Services, Navigation) under a hairline + bold heading, with
                         sentence-case sub-columns (Marketing ↗, AI & technology, AI products ↗ | Company, Get in
                         touch with an "Offices" label over "+" office <details>); pastel sky top; bottom row on a
@@ -97,6 +98,12 @@ components/
   ErpAreas.tsx          /services/erp-implementation picker: sales / stock / finance previews
   ProductPage.tsx       The one template for /products/<name> (content in lib/products.ts)
   ProcessSteps.tsx      Home "How we work": progress bar + 4-step grid (radios + :has); HoverSelect.tsx = client hover-to-select
+  Blog.tsx              /blog after superside.com/blog (client reference): 2 featured, dark "Trending" band (posts 3-5),
+                        then all posts with filters (BlogBrowser.tsx, client:
+                        Category = `CATEGORY_GROUPS` in posts.ts, Sub-category = post category, chip rows, search, sort; sizes
+                        copied from superside.com/blog, client asked for an exact match). BlogCard.tsx = one card; also BlogCta.
+  ArticlePage.tsx       The one layout for every article: headline with italic ending, side offer + contents, a
+                        cover photo, short answer, sections, FAQ, related posts. Also `articleMetadata()`.
   ui.tsx                Section primitives: Button, TextLink, SectionHead, SplitHead, PageHero,
                         SplitPanel, ClientLogos, SuccessStories, Marquee, FaqList, CtaBand,
                         ServiceCard, ProductRows, Features, Stat, Arrow
@@ -117,8 +124,10 @@ lib/
   site.ts               Company facts: URL, email, phone, offices, regions, social links, form endpoint
   catalog.ts            SERVICES, PRODUCTS, WORK (all 14 portfolio clients: scope, brand tone, logo/card crops), REELS
                         (client videos: name, industry, title, date, Instagram link), WEBSITES (live client sites), PLATFORMS
-  navigation.ts         mainNav (header bar + drawer), footer links and footerLegal (footer, legal pages, sitemap, llms.txt)
+  icons.ts              Line icons for the product cards and header menu rows
+  navigation.ts         mainNav (header bar, mega menus + drawer), footer links and footerLegal (footer, legal pages, sitemap, llms.txt)
   products.ts           Page copy for the seven product pages (titles, picker, steps, FAQs)
+  posts.ts              Published articles (title, summary, dates): blog page, sitemap and llms.txt read it
   faqs.ts               All FAQ copy (product FAQs are in products.ts) (rendered and emitted as FAQPage schema)
   platform-icons.ts     Monochrome platform marks for the Marquee (Simple Icons paths, CC0; AWS/Azure/OpenAI/Oracle from v9)
   seo.ts                pageMetadata() helper, SHARE_IMAGE, schema builders
@@ -150,7 +159,7 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
 
 - **Page:** light cool off-white `--av-bg #F4F6FA`, navy-ink text `--av-ink #0A1033`.
 - **Type:** Inter Tight (headings) + Inter (body) via `next/font`; Instrument Serif (`--font-serif`, not preloaded)
-  only for client names on the success-story cards. Display titles (`.av-display`)
+  for client names on the success-story cards and the Services menu tabs. Display titles (`.av-display`)
   are **uppercase, weight 300** and very large; section headings (`.av-h2`) are sentence case,
   weight 400. Eyebrows are small uppercase tracked labels. No trailing periods on headings.
 - **Buttons:** flat solid pills (`.av-btn`: ink fill, royal on hover), outlined `.av-btn-ghost`,
@@ -158,6 +167,15 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
   (A gradient with background-size caused a dark sliver on the old button. Do not reintroduce it.)
 - **Header:** logo LEFT, nav centred (`auto 1fr auto` grid), "Book a call" + "Contact" pills right.
   The client asked for the logo on the left; it was centred at first.
+- **Mega menus** (after superside.com, client reference): full-width panel under the header, page behind dimmed and
+  blurred, a dot and flipped chevron on the open item; CSS only (hover / focus-within). Content is `menu` in
+  `lib/navigation.ts`. Services: three columns under serif tabs (AI navy, Marketing sky, Web & cloud royal), rows with
+  a one-line note and icon. AI Products: one tab over a three-column grid of the products, nothing else. Our Work: three
+  client websites; Blog: the three most recent articles, both as picture cards (images load only when the menu opens, via `content-visibility`).
+  Keep them compact (980px content width, 0.86rem rows, small tabs and icons): the client found the larger,
+  full-width version "very very big".
+  Client: each menu holds only content about its own page (no blog cards under products, no "resources" list).
+  The mobile drawer lists `children`, not the menu rows.
 - **Colour blocks** (all tints of the logo blues): `.av-sky` #CFE3FF, `.av-aqua` #D3EEF9,
   `.av-ice` #E3E8FF for pastel split panels and the CTA (`.av-sky` also backs the home success stories);
   `.av-blue` #0B5BD8 for the Our Work grid and the closing `CtaBand`; `.av-dark` #061A5C for stats and locations;
@@ -422,12 +440,18 @@ device width). Then open the mobile menu and a reel popup.
   `WORK_FAQS` and llms.txt, all from the one list). Links are followed (no nofollow). Kloth is linked over `http`
   because its HTTPS certificate does not cover the domain: switch once fixed.
 - No testimonials or team section yet: add real ones (not invented) when the client supplies them.
-- Only the blog and template pages still use the jQuery theme.
+- Only the template pages (including `/blog/sample-post`) still use the jQuery theme.
 - Product page copy (`lib/products.ts`) was rewritten from the old pages: have Aivate / CloudNate confirm the features.
-- The blog (`/blog`, `/blog/sample-post`) still has theme placeholder posts, so `/blog` is `noindex` and left out of
-  the menu, footer, sitemap and llms.txt. Once real articles exist, remove the `noindex` in `app/blog/page.tsx` and add
-  it back to `lib/navigation.ts`, `app/sitemap.ts` and `app/llms.txt/route.ts`. The live site has one real post (`/2026/03/10/landing-page-vs-website-which-drives-more-leads-for-small-businesses/`);
-  republish it under `/blog/<slug>` and point its redirect there (it temporarily goes to `/blog`).
+- **Blog:** eight articles (listed in `lib/posts.ts`; one moved from WordPress, seven written 2026-12-11). **The client
+  has not yet approved the wording.** To add one: add it to `lib/posts.ts`, put a **real photograph** in git-ignored
+  `media-src/blog/<slug>.jpg`, record it in `scripts/blog-image-credits.md` and run `node scripts/optimize-blog-images.mjs` (WebP 16:9), add FAQs to `lib/faqs.ts`, then create
+  `app/blog/<slug>/page.tsx` using `ArticlePage` (copy any existing one). No invented statistics or prices. Change
+  `updated` only when the text changes. Covers are CC0 photographs: the client rejected AI-generated images as looking artificial, so never use them.
+  `/blog/sample-post` is still a theme placeholder (`noindex`, nothing links to it).
+- **Blog design:** superside.com/blog **layout**, in Aivate's own blue theme (client rejected the reference's green/lime).
+  Keep it compact (1120px container, 3.25rem title): the client found the larger version "too big". Blog pages end with
+  a **closing scene** (`PageShell scene={<BlogCta />}`): a real Lake Louise photo (`images/blog/lake-louise.webp`, CC0)
+  behind the call to action and a white-text footer, under a navy wash. Blog pages only; the footer elsewhere is unchanged.
 
 - **Entity wording:** the agency descriptor is "AI-driven" everywhere (H1, `SITE.description`, FAQ, About,
   default titles). The H1 says "marketing agency", `SITE.description` "growth agency": confirm one with the client.
@@ -448,6 +472,12 @@ device width). Then open the mobile menu and a reel popup.
 
 ## Changelog
 
+- 2026-12-11: Header dropdowns replaced by full-width mega menus after superside.com (client): Services in three
+  columns with serif colour tabs; AI Products as a product grid; Our Work and Blog as three picture cards.
+- 2026-12-11: Blog redone to match superside.com/blog colours and layout (client), with real CC0 photo covers (AI images rejected) and seven new articles, in the site's blue theme.
+- 2026-12-11: Blog index restyled after superside.com/blog (client): serif-italic title, featured cards, Trending band, grid.
+- 2026-12-11: Blog rebuilt in the new design with the one real WordPress article, and added back to the menu, footer,
+  sitemap and llms.txt.
 - 2026-12-11: 404 page moved to `PageShell`: its legacy shell was loading the old theme CSS on every page.
 - 2026-12-11: All seven product pages rebuilt on one template (`ProductPage` + `lib/products.ts`).
 - 2026-12-11: Cloud and ERP service pages rebuilt in the new design; all six service pages are migrated.

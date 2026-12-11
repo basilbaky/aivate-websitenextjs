@@ -323,3 +323,42 @@ export function reelVideosSchema(reels: { slug: string; client: string; industry
     })),
   };
 }
+
+/** The blog index and the articles it lists. */
+export function blogSchema(posts: { href: string; title: string; accent: string; published: string; updated: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${absoluteUrl("/blog")}#blog`,
+    url: absoluteUrl("/blog"),
+    name: `${SITE.name} blog`,
+    publisher: { "@id": ORG_ID },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: `${p.title} ${p.accent}`,
+      url: absoluteUrl(p.href),
+      datePublished: p.published,
+      dateModified: p.updated,
+    })),
+  };
+}
+
+/** One blog article, written and published by the business. */
+export function articleSchema(post: { href: string; title: string; summary: string; category: string; image: string; published: string; updated: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${absoluteUrl(post.href)}#article`,
+    headline: post.title,
+    description: post.summary,
+    url: absoluteUrl(post.href),
+    mainEntityOfPage: absoluteUrl(post.href),
+    image: absoluteUrl(post.image),
+    articleSection: post.category,
+    datePublished: post.published,
+    dateModified: post.updated,
+    inLanguage: "en",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+  };
+}

@@ -12,10 +12,11 @@ import "./aivate.css";
 // match the clean neo-grotesk typography of the superside.com reference.
 const headingFont = Inter_Tight({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const bodyFont = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-// Client names on the home success-story cards only (below the fold), so it is not preloaded.
+// Accent serif (client names on cards, the italic word in the blog title). Not preloaded.
 const serifFont = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
   preload: false,

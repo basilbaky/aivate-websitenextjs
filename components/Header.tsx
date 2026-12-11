@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { mainNav, type NavItem } from "@/lib/navigation";
+import { mainNav, type NavItem, type NavMenu } from "@/lib/navigation";
 import { SITE } from "@/lib/site";
 import BrandLogo from "./BrandLogo";
 import { SocialLinks } from "./SocialIcons";
 
 // Header modelled on the superside.com reference: logo on the left, menu centred,
 // a solid "Book a call" pill and an outlined secondary pill on the right.
-// Dropdowns open on hover and keyboard focus (CSS :focus-within), so they work
-// without JavaScript; JS is only used for the mobile drawer.
+// Mega menus (full-width panel: service columns, product grid, recent work or articles) open on hover and keyboard
+// focus (CSS :focus-within), so they work without JavaScript; JS is only used for the
+// mobile drawer.
 //
 // Links are plain <a>: legacy pages re-run the jQuery theme on every full load.
 
@@ -22,6 +24,84 @@ function Chevron() {
     <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
       <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
     </svg>
+  );
+}
+
+function Tab({ label, href, tone }: { label: string; href: string; tone: string }) {
+  return (
+    <a className={`av-mega-tab is-${tone}`} href={href}>
+      {label} <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
+function Rows({ items, path }: { items: NavItem[]; path: string }) {
+  return (
+    <ul className="av-mega-rows">
+      {items.map((row) => (
+        <li key={row.label}>
+          <a href={row.href} aria-current={row.href === path ? "page" : undefined}>
+            <strong>{row.label}</strong>
+            <span>{row.note}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={row.icon} />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function MegaMenu({ menu, path }: { menu: NavMenu; path: string }) {
+  if ("groups" in menu) {
+    return (
+      <div className="av-mega">
+        <div className="av-mega-inner is-groups">
+          {menu.groups.map((group) => (
+            <div key={group.heading}>
+              <Tab label={group.heading} href={group.href} tone={group.tone} />
+              <Rows items={group.items} path={path} />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if ("tab" in menu) {
+    return (
+      <div className="av-mega">
+        <div className="av-mega-inner is-grid">
+          <Tab {...menu.tab} tone="navy" />
+          <Rows items={menu.items} path={path} />
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="av-mega">
+      <div className="av-mega-inner is-cards">
+        <div className="av-mega-head">
+          <p className="av-mega-heading">{menu.heading}</p>
+          <a className="av-mega-all" href={menu.all.href}>
+            {menu.all.label} →
+          </a>
+        </div>
+        <ul className="av-mega-feature">
+          {menu.features.map((f) => (
+            <li key={f.href}>
+              <a href={f.href}>
+                <span className="av-mega-shot">
+                  {/* sizes is above the 312px slot on purpose: screenshot text needs the extra pixels to stay crisp. */}
+                  <Image src={f.image} alt={f.alt} fill quality={90} sizes="480px" />
+                </span>
+                <span className="av-mega-title">{f.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -60,28 +140,12 @@ export default function Header() {
         <nav className="av-header-nav" aria-label="Primary">
           <ul className="av-nav">
             {BAR_ITEMS.map((item) => (
-              <li key={item.label} className={item.children ? "has-menu" : undefined}>
+              <li key={item.label} className={item.menu ? "has-menu" : undefined}>
                 <a href={item.href} aria-current={isActive(item, path) ? "page" : undefined}>
                   {item.label}
-                  {item.children && <Chevron />}
+                  {item.menu && <Chevron />}
                 </a>
-                {item.children && (
-                  <div className="av-dropdown">
-                    <ul>
-                      {item.children.map((child) => (
-                        <li key={child.href}>
-                          <a href={child.href} aria-current={child.href === path ? "page" : undefined}>
-                            <strong>{child.label}</strong>
-                            {child.note && <span>{child.note}</span>}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                    <a className="av-dropdown-all" href={item.href}>
-                      View all {item.label.toLowerCase()} →
-                    </a>
-                  </div>
-                )}
+                {item.menu && <MegaMenu menu={item.menu} path={path} />}
               </li>
             ))}
           </ul>
