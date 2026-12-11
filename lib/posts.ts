@@ -36,6 +36,26 @@ export const CATEGORY_GROUPS: Record<string, string[]> = {
 
 export const POSTS: Post[] = [
   post({
+    slug: "what-is-an-ai-knowledge-assistant",
+    title: "What is an AI",
+    accent: "knowledge assistant?",
+    summary:
+      "It answers questions from your own documents and shows the source. How it works, how it differs from a chatbot and how to choose one.",
+    category: "AI automation",
+    alt: "Two people working through documents beside a laptop",
+    readMinutes: 4,
+  }),
+  post({
+    slug: "what-is-ai-video-analytics",
+    title: "What is AI",
+    accent: "video analytics?",
+    summary:
+      "Software that watches your CCTV and alerts you when something needs attention. How it works, what it cannot do and the privacy basics.",
+    category: "AI automation",
+    alt: "A security camera mounted on the outside wall of a building",
+    readMinutes: 4,
+  }),
+  post({
     slug: "get-recommended-by-chatgpt",
     title: "How to get your business",
     accent: "recommended by ChatGPT",
@@ -82,26 +102,6 @@ export const POSTS: Post[] = [
       "Enquiries, follow-ups, bookings and paperwork are good places to start. Seven practical tasks, and what to keep human.",
     category: "AI automation",
     alt: "Hands typing on a laptop with a phone beside it",
-    readMinutes: 4,
-  }),
-  post({
-    slug: "what-is-an-ai-knowledge-assistant",
-    title: "What is an AI",
-    accent: "knowledge assistant?",
-    summary:
-      "It answers questions from your own documents and shows the source. How it works, how it differs from a chatbot and how to choose one.",
-    category: "AI automation",
-    alt: "Two people working through documents beside a laptop",
-    readMinutes: 4,
-  }),
-  post({
-    slug: "what-is-ai-video-analytics",
-    title: "What is AI",
-    accent: "video analytics?",
-    summary:
-      "Software that watches your CCTV and alerts you when something needs attention. How it works, what it cannot do and the privacy basics.",
-    category: "AI automation",
-    alt: "A security camera mounted on the outside wall of a building",
     readMinutes: 4,
   }),
   post({

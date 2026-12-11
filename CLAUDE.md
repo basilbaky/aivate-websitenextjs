@@ -477,7 +477,7 @@ device width). Then open the mobile menu and a reel popup.
   `lib/products.ts` were rewritten from the old pages and Aivate said the features are not correct as they stand.
 - **Blog:** ten articles (listed in `lib/posts.ts`; one moved from WordPress, nine written 2026-12-11). The two product
   guides (`what-is-an-ai-knowledge-assistant`, `what-is-ai-video-analytics`) link to CURA and RIVA and are linked back
-  from those pages (`GUIDES` in ProductAnswer.tsx); **the client has not yet approved them.** To add one: add it to `lib/posts.ts`, put a **real photograph** in git-ignored
+  from those pages (`GUIDES` in ProductAnswer.tsx, plus a "From our blog" card, `ProductGuide`, after the FAQ); **the client has not yet approved them.** To add one: add it to `lib/posts.ts`, put a **real photograph** in git-ignored
   `media-src/blog/<slug>.jpg`, record it in `scripts/blog-image-credits.md` and run `node scripts/optimize-blog-images.mjs` (WebP 16:9), add FAQs to `lib/faqs.ts`, then create
   `app/blog/<slug>/page.tsx` using `ArticlePage` (copy any existing one). No invented statistics or prices. Change
   `updated` only when the text changes. Covers are CC0 photographs: the client rejected AI-generated images as looking artificial, so never use them.

@@ -4,6 +4,7 @@
 import Image from "next/image";
 import MoreProducts from "@/components/MoreProducts";
 import ProductAnswer from "@/components/ProductAnswer";
+import ProductGuide from "@/components/ProductGuide";
 import ProductIcon from "@/components/ProductIcon";
 import ProductTiles from "@/components/ProductTiles";
 import PageShell from "@/components/PageShell";
@@ -276,6 +277,8 @@ export default function RivaPage() {
           <FaqList faqs={RIVA_FAQS} />
         </div>
       </section>
+
+      <ProductGuide slug="what-is-ai-video-analytics" />
 
       <MoreProducts path={path} />
 
