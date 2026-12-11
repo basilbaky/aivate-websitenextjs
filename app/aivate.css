@@ -1372,10 +1372,16 @@ body {
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .av-reels {
-      animation: av-stories-in linear both;
+      animation: av-reels-in linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 35%;
     }
+  }
+}
+/* Slides up only: a fade would leave the name tags too faint to read part-way. */
+@keyframes av-reels-in {
+  from {
+    transform: translateY(48px);
   }
 }
 .av .av-reels-set {
@@ -2432,8 +2438,13 @@ html:has(.av-reel-dialog[open]) {
 }
 @keyframes av-vis-reply {
   0%,
-  42% {
+  46% {
     opacity: 0;
+    transform: translateY(6px);
+  }
+  /* Straight to full opacity, so the text is never half-faded (contrast). */
+  46.01% {
+    opacity: 1;
     transform: translateY(6px);
   }
   52%,
@@ -4041,6 +4052,7 @@ html:has(.av-reel-dialog[open]) {
 }
 .av-grid-3 > .av-service-card:nth-child(6n + 4) {
   --c-bg: var(--av-royal);
+  --c-index: var(--av-spark-2); /* plain spark is too faint on royal */
 }
 .av-grid-3 > .av-service-card:nth-child(6n + 2):has(a:focus-visible),
 .av-grid-3 > .av-service-card:nth-child(6n + 4):has(a:focus-visible),

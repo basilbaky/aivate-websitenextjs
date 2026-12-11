@@ -361,6 +361,8 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
   (they drift out of sync, e.g. after a hot reload or tab throttling, and overlap). Move one
   strip/track instead. If a second animation is needed (the sideways re-centring), put it on a
   nested element that always mounts with the first and shares its duration and easing.
+- **Never fade readable text part-way** (it fails the contrast audit mid-animation): slide it with `transform`, and
+  if it must appear, switch opacity 0 → 1 in one step.
 - **Compositor-only.** Animate only `transform` and `opacity`, with one smooth easing
   (`cubic-bezier(0.65, 0, 0.35, 1)`), even timing and an unhurried pace (2.5s or more per state).
 - **CSS first, no JS.** Prefer CSS keyframes in `aivate.css` and server components. No animation

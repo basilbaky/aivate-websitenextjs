@@ -22,6 +22,7 @@ export default function FaqPage() {
       />
       <section className="av-section">
         <div className="av-container" style={{ maxWidth: 960 }}>
+          <h2 className="av-sr-only">Questions and answers</h2>
           <FaqList faqs={GENERAL_FAQS} />
         </div>
       </section>
