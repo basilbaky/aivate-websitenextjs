@@ -1,7 +1,7 @@
-import ProductPage, { productMetadata } from "@/components/ProductPage";
+import CuraPage, { metadata } from "@/components/CuraPage";
 
-export const metadata = productMetadata("cura");
+export { metadata };
 
-export default function CuraPage() {
-  return <ProductPage slug="cura" />;
+export default function Page() {
+  return <CuraPage />;
 }

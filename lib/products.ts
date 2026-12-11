@@ -1,4 +1,5 @@
-// Page content for /products/<slug>, rendered by components/ProductPage.tsx. Name, category and summary come
+// Page content for /products/<slug>, rendered by components/ProductPage.tsx. CURA and RIVA are not here: they have
+// their own pages (components/CuraPage.tsx, RivaPage.tsx). Name, category and summary come
 // from PRODUCTS in lib/catalog.ts. Each `answer` is the supplied product
 // description (also `summary` in catalog.ts). Claim nothing the product has not been confirmed to do.
 
@@ -27,42 +28,6 @@ export type ProductContent = {
 };
 
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
-  cura: {
-    title: "CURA: AI Knowledge Assistant with Cited Answers",
-    description:
-      "CURA is an AI knowledge assistant that answers questions from your own documents and shows the source. Offered by Aivate in Canada.",
-    keywords: ["AI knowledge assistant", "enterprise AI search", "RAG chatbot", "document AI"],
-    headline: "Ask your documents anything",
-    intro: "CURA answers your team's questions from your own files, and shows where each answer came from.",
-    answer: [
-      "CURA transforms your organization’s scattered documents, tools, and knowledge into a single intelligent AI assistant that delivers accurate, cited, and contextual answers in seconds.",
-      "CURA is available through Aivate Technologies.",
-    ],
-    pickerTitle: "What would your team ask?",
-    picks: [
-      { kind: "Policies", name: "What's the rule?", text: "Find a policy without digging through folders.", rows: ["“What is our refund rule?”", "CURA searches your documents", "Answer given in plain language", "Source: policy handbook"] },
-      { kind: "Onboarding", name: "How do I do this?", text: "New people get answers without waiting for a colleague.", rows: ["“How do I request time off?”", "CURA finds the staff guide", "Steps listed in order", "Source: staff guide"] },
-      { kind: "Projects", name: "What did we decide?", text: "Pull decisions out of notes and project files.", rows: ["“Which supplier did we choose?”", "CURA reads the project notes", "Decision and reason shown", "Source: meeting notes"] },
-    ],
-    includedTitle: "Answers you can check",
-    includedIntro: "CURA does the searching. The decision stays with your team.",
-    included: [
-      { title: "Your own sources", text: "Answers come from the documents and tools you connect, not from guesswork." },
-      { title: "A citation every time", text: "Each reply points to the document it came from." },
-      { title: "Plain-language questions", text: "People ask the way they would ask a colleague." },
-    ],
-    steps: [
-      { title: "Connect", text: "Add the documents and knowledge your business already uses." },
-      { title: "Ask", text: "Type a question in everyday words." },
-      { title: "Check", text: "Read the answer with its source beside it." },
-      { title: "Keep current", text: "Update a document and later answers can follow it." },
-    ],
-    faqs: [
-      { q: "What can CURA read?", a: "CURA reads the documents, tools and knowledge sources you connect to it, and answers from those." },
-      { q: "Does CURA show where an answer came from?", a: "Yes. CURA shows the relevant source beside each answer so your team can check it." },
-      { q: "Will CURA make decisions for us?", a: "No. CURA helps you find and organise information. People remain responsible for decisions." },
-    ],
-  },
   voco: {
     title: "VOCO: AI Speech-to-Text & Translation",
     description:
@@ -241,42 +206,6 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       { q: "What problem does CHMP solve?", a: "It stops notes, screenshots and the report living in separate tools, which makes reporting slow." },
       { q: "Does CHMP replace the tester?", a: "No. It organises the work so the person testing spends less time retyping it." },
       { q: "Where is the evidence kept?", a: "With the finding it belongs to, so you do not have to hunt for files when writing the report." },
-    ],
-  },
-  riva: {
-    title: "RIVA: AI Video Monitoring for Existing Cameras",
-    description:
-      "RIVA uses AI to watch the cameras you already have and alerts the right people when something needs attention. Offered by Aivate.",
-    keywords: ["AI video monitoring", "AI CCTV analytics", "computer vision alerts"],
-    headline: "Cameras that tell you when it matters",
-    intro: "RIVA watches your existing camera feeds and alerts the people you choose when something needs them.",
-    answer: [
-      "RIVA turns the cameras you already own into a system that sees, understands, and acts — PPE, intrusion, queues, and vehicles — in real time.",
-      "RIVA is available through Aivate Technologies.",
-    ],
-    pickerTitle: "What should it watch for?",
-    picks: [
-      { kind: "Security", name: "After-hours movement", text: "Know when someone is there and shouldn't be.", rows: ["Movement after closing", "RIVA spots it", "Alert sent to your contact", "Clip saved to review"] },
-      { kind: "Safety", name: "Blocked walkways", text: "Catch obstructions before someone trips.", rows: ["Item left in an aisle", "RIVA spots it", "Floor manager alerted", "Walkway cleared"] },
-      { kind: "Access", name: "Doors left open", text: "Hear about a door or gate that should be shut.", rows: ["Door stays open", "RIVA spots it", "Alert sent with the clip", "Someone closes it"] },
-    ],
-    includedTitle: "Watching, so you don't have to",
-    includedIntro: "RIVA points to the moment. A person decides what to do.",
-    included: [
-      { title: "Your existing cameras", text: "No need to replace the cameras that are already recording." },
-      { title: "Your rules", text: "Choose the areas and events that matter for your site." },
-      { title: "Alerts with clips", text: "The right person gets told, with the footage kept for review." },
-    ],
-    steps: [
-      { title: "Connect", text: "Link the cameras you already run." },
-      { title: "Choose", text: "Mark the areas and events to watch." },
-      { title: "Get alerts", text: "The people you name are told when it happens." },
-      { title: "Review", text: "Look back at the saved clip whenever you need." },
-    ],
-    faqs: [
-      { q: "Do we need new cameras for RIVA?", a: "No. RIVA works with the cameras you already have." },
-      { q: "Who receives RIVA's alerts?", a: "The people you name for that site and that kind of event." },
-      { q: "Does RIVA take action by itself?", a: "No. RIVA alerts your team, and a person decides what to do." },
     ],
   },
 };

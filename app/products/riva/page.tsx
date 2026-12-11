@@ -1,7 +1,7 @@
-import ProductPage, { productMetadata } from "@/components/ProductPage";
+import RivaPage, { metadata } from "@/components/RivaPage";
 
-export const metadata = productMetadata("riva");
+export { metadata };
 
-export default function RivaPage() {
-  return <ProductPage slug="riva" />;
+export default function Page() {
+  return <RivaPage />;
 }

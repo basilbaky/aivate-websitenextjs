@@ -34,7 +34,8 @@ behind the seven AI products) because the arrangement is not confirmed with them
 anywhere on the site until Aivate says so. Do not claim Aivate built the products either: no "our own products",
 "built in-house" or `creator` in their schema. Aivate has permission to sell the products (confirmed
 2026-12-11). Their descriptions (`summary` in catalog.ts, `answer` in products.ts) are the wording from the product
-listing on cloudnate.com's home page, at Aivate's request: do not rewrite them.
+listing on cloudnate.com's home page, at Aivate's request: do not rewrite them. **Exception: CURA and RIVA** have our
+own wording (see their section).
 
 ## Two kinds of pages (important)
 
@@ -190,11 +191,11 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
   on light sections (too little contrast). Service cards rotate through mood tints in a checkerboard (spark / navy-2 /
   sky, then royal / ice / navy-2) via `--c-*` variables on `.av-service-card`. The footer palette is unchanged.
   `.av-deep` (#0A2A7A, Superside's "leaf" mid-dark) is used as `av-dark av-deep`, so all dark rules apply. The AI
-  product grid (home, About, /products) does **not** use it: `.av-product-section` blends Aivate navy/royal with a
-  coral and amber glow. `ProductRows` is a sideways slider after the product carousel on the client's reference (2026-12-11;
+  product grid (home, About, /products) does **not** use it: `.av-product-section` is navy to royal with a cyan
+  glow, logo blues only (client rejected the coral/orange: "keep the colour palette of our theme"). `ProductRows` is a sideways slider after the product carousel on the client's reference (2026-12-11;
   grids were rejected): tall white cards (icon, name, category, full `summary`, "Read more" with a round arrow, the one
   arrow-button exception), three per screen, two on tablets, one on phones, with clickable dots under them
-  (`components/Slider.tsx`; native scroll-snap, no autoplay). A card fills with coral on hover.
+  (`components/Slider.tsx`; native scroll-snap, no autoplay). A card fills with spark (navy text) on hover.
 - **Sections:** `SplitPanel` (full-bleed half text / half media, like the reference's
   "challenge" panels; media is a photo via `image` or a coded visual via `visual`; tones include
   `mist` (light theme: #EAF2FF text half, sky visual half) and `dark` (navy text half, `--av-navy-2`
@@ -226,7 +227,7 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
   scrolls on hover when a tall capture exists, brand image when we did the brand, delivered tags, live link; the order of
   `WEBSITES` and `FEATURED` is the client's: Red Rabbit, Neeraavi, La Pizza, Weave World, BK Auto Spa, Mattress Matters,
   Kloth, Etherlight, then the rest); a grid of the other live sites; the reels
-  strip (`#reels`); a logo grid (`LogoGrid`, `#logos`, only clients whose scope includes logo/identity/branding); a
+  strip (`#reels`); a logo grid (`LogoGrid`, `#logos`, every client in `WORK`, at the client's request); a
   graphic design grid (`#branding`); an "At a glance" table of every client (for AEO/AIO); FAQ; CTA. Counts come from `WEBSITES` / `WORK`.
   No invented results or quotes: add case studies only when the client supplies them. Every `Website` needs a `shot`:
   put the capture in git-ignored `media-src/mockups`, add it to `scripts/optimize-screenshots.mjs` and run it.
@@ -286,6 +287,23 @@ rejected both the tall centred hero and a compacted one). Text and CSS only: no 
 one simple interaction on `.av-cloud` (`SeoVisibility`) → "What's included" (`Features` 3-col on `av-dark av-deep`) →
 four steps (`Features`) → FAQ (`SEO_FAQS` in lib/faqs.ts) → `CtaBand`. Short copy. No case studies until a client
 project with that service and real results exists.
+
+## CURA and RIVA pages (their own layout, not `ProductPage`)
+
+`components/CuraPage.tsx` and `RivaPage.tsx` (client, 2026-12-11): the copy is **Aivate's own wording**, rewritten so
+the pages rank separately from the product owner's (**do not paste the owner's text back**; never name or link CloudNate).
+Claim only what the products are described as doing, and **no figures** (savings, ROI, accuracy) until the client proves
+them. Targets: "AI knowledge assistant", "AI agents for business" (CURA); "AI video analytics", "AI CCTV monitoring",
+"PPE detection" (RIVA); search volumes not checked (OpenSEO out of credits). Design is ours: dark navy hero, logo blues only,
+same type as the other product pages, icon cards (`ProductTiles`, `ProductIcon`), `ProductAnswer` ("What is …?"), FAQ
+with FAQPage schema (`CURA_FAQS`, `RIVA_FAQS` in lib/faqs.ts), no extra JS (the
+CURA agent filter is radios + `:has()`). Images live in `public/images/products/aivate/`: CURA art is drawn in our
+blues with the Aivate mark by `scripts/make-product-art.mjs`; RIVA photos have only their orange overlays recoloured by
+`scripts/optimize-product-images.mjs` (+ `tint.mjs`). Sources are in git-ignored `media-src/products`. Camera vendor
+logos are in `public/images/products/cameras/`.
+
+**To confirm with the client:** permission to reuse the product artwork, photos and portraits; and that setup "within
+days" and per-camera pricing (RIVA FAQ) are true.
 
 ## SEO / AEO / GEO
 
@@ -420,7 +438,9 @@ in step); "Contact" pill hidden under 1180px; split panels stack at 860px; legal
 - **Popups and drawers must fit a sideways phone:** size with `svh`, let them scroll, and check 667×375 (the reel popup
   puts its title beside the video there).
 - Full-height sections use `min-height` with `svh`, never a fixed `height`.
-- Grow small text-link hit areas inside `@media (pointer: coarse)`, so the compact mouse layout stays as designed.
+- On touch screens tap targets are about 48px (44px for footer rows) and phone text is at least 12px, because SEO audit
+  tools score both. Grow hit areas inside `@media (pointer: coarse)` (the "Mobile usability" block at the end of
+  `aivate.css`), so the compact mouse layout stays as designed.
 - Form fields stay 16px or larger (smaller makes iOS zoom in on focus).
 - Hover effects sit behind `@media (hover: hover)`; anything shown on hover also needs a touch equivalent.
 
@@ -453,10 +473,11 @@ device width). Then open the mobile menu and a reel popup.
   because its HTTPS certificate does not cover the domain: switch once fixed.
 - No testimonials or team section yet: add real ones (not invented) when the client supplies them.
 - Only the template pages (including `/blog/sample-post`) still use the jQuery theme.
-- Product pages: only the descriptions are confirmed. The headlines, examples, features, steps and FAQs in
+- Product pages other than CURA and RIVA: only the descriptions are confirmed. The headlines, examples, features, steps and FAQs in
   `lib/products.ts` were rewritten from the old pages and Aivate said the features are not correct as they stand.
-- **Blog:** eight articles (listed in `lib/posts.ts`; one moved from WordPress, seven written 2026-12-11). **The client
-  has not yet approved the wording.** To add one: add it to `lib/posts.ts`, put a **real photograph** in git-ignored
+- **Blog:** ten articles (listed in `lib/posts.ts`; one moved from WordPress, nine written 2026-12-11). The two product
+  guides (`what-is-an-ai-knowledge-assistant`, `what-is-ai-video-analytics`) link to CURA and RIVA and are linked back
+  from those pages (`GUIDES` in ProductAnswer.tsx); **the client has not yet approved them.** To add one: add it to `lib/posts.ts`, put a **real photograph** in git-ignored
   `media-src/blog/<slug>.jpg`, record it in `scripts/blog-image-credits.md` and run `node scripts/optimize-blog-images.mjs` (WebP 16:9), add FAQs to `lib/faqs.ts`, then create
   `app/blog/<slug>/page.tsx` using `ArticlePage` (copy any existing one). No invented statistics or prices. Change
   `updated` only when the text changes. Covers are CC0 photographs: the client rejected AI-generated images as looking artificial, so never use them.
@@ -485,6 +506,7 @@ device width). Then open the mobile menu and a reel popup.
 
 ## Changelog
 
+- 2026-12-11: AI products section recoloured to the Aivate blues only; coral and amber removed (client).
 - 2026-12-11: AI products changed from a 3×3 grid to a slider with clickable dots (client).
 - 2026-12-11: AI product cards are now a 3×3 grid showing the full description with a "Read more" button (client).
 - 2026-12-11: Sitemap audit: every URL now has a real `lastmod` (git, posts.ts, legal-dates.ts), with a build guard.
@@ -718,3 +740,6 @@ device width). Then open the mobile menu and a reel popup.
   social media, SEO and video reels. Blog wording approved, London, Ontario confirmed as the main city, client work
   cleared to show, and the old Branding, Email Marketing and Team pages are not wanted. The bridal-makeup name,
   Peppermoon site and Kloth certificate are to be left as they are.
+- 2026-12-11: CURA and RIVA rebuilt with the product owner's full text, artwork redrawn in Aivate blues, FAQs and schema (client).
+- 2026-12-11: CURA and RIVA copy rewritten in Aivate's own words for SEO; unverified figures removed (client).
+- 2026-12-11: Two blog guides added for CURA and RIVA, linked both ways (client).

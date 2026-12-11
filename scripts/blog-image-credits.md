@@ -12,4 +12,6 @@ Public-domain / CC0 photos found through Openverse (free for commercial use, no 
 | landing-page-vs-website | Unknown | CC0 | https://www.rawpixel.com/image/5966990/wireframe-web-design-notebook |
 | cloud-migration-checklist | Unknown | CC0 | https://www.rawpixel.com/image/6042704/photo-image-public-domain-free |
 | signs-you-need-an-erp | Unknown | CC0 | https://www.rawpixel.com/image/10995681/rolling-warehouse-ladder |
+| what-is-an-ai-knowledge-assistant | Unknown | CC0 | https://www.rawpixel.com/image/5927609/photo-image-background-public-domain-hands |
+| what-is-ai-video-analytics | Unknown | CC0 | https://www.rawpixel.com/image/3297000/free-photo-image-banister-camera-cc0 |
 | Closing scene (Lake Louise, Canada) | Matheus Bandoch | CC0 | https://commons.wikimedia.org/w/index.php?curid=61728766 |

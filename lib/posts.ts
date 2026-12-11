@@ -85,6 +85,26 @@ export const POSTS: Post[] = [
     readMinutes: 4,
   }),
   post({
+    slug: "what-is-an-ai-knowledge-assistant",
+    title: "What is an AI",
+    accent: "knowledge assistant?",
+    summary:
+      "It answers questions from your own documents and shows the source. How it works, how it differs from a chatbot and how to choose one.",
+    category: "AI automation",
+    alt: "Two people working through documents beside a laptop",
+    readMinutes: 4,
+  }),
+  post({
+    slug: "what-is-ai-video-analytics",
+    title: "What is AI",
+    accent: "video analytics?",
+    summary:
+      "Software that watches your CCTV and alerts you when something needs attention. How it works, what it cannot do and the privacy basics.",
+    category: "AI automation",
+    alt: "A security camera mounted on the outside wall of a building",
+    readMinutes: 4,
+  }),
+  post({
     slug: "landing-page-vs-website",
     title: "Landing page vs website:",
     accent: "which gets more leads?",

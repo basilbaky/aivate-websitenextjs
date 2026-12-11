@@ -226,14 +226,13 @@ export function BrandGrid({ work }: { work: Work[] }) {
   );
 }
 
-/** Logos on white tiles, only for clients whose scope says we did the logo or identity. */
+/** Every client logo on a white tile. The alt text claims the design only where the scope says we did it. */
 export function LogoGrid() {
-  const logos = WORK.filter((w) => /logo|identity|branding/i.test(w.scope));
   return (
     <ul className="av-pf-logos">
-      {logos.map((w) => (
+      {WORK.map((w) => (
         <li key={w.slug}>
-          <Image src={w.logo} alt={`${w.client} logo designed by Aivate Technologies`} width={400} height={140} sizes="180px" />
+          <Image src={w.logo} alt={/logo|identity|branding/i.test(w.scope) ? `${w.client} logo designed by Aivate Technologies` : `${w.client} logo`} width={400} height={140} sizes="180px" />
         </li>
       ))}
     </ul>
