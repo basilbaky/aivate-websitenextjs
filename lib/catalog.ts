@@ -78,14 +78,14 @@ export const PRODUCTS: Product[] = [
     tagline: "Instant answers from your own documents",
     href: "/products/cura",
     category: "AI knowledge assistant",
-    summary: "CURA transforms your organization’s scattered documents, tools, and knowledge into a single intelligent AI assistant that delivers accurate, cited, and contextual answers in seconds.",
+    summary: "CURA is an AI knowledge assistant that reads your company’s documents, answers staff and customer questions with the source shown, and runs AI agents for support, sales and HR.",
   },
   {
     name: "RIVA",
     tagline: "Smart alerts from your existing cameras",
     href: "/products/riva",
     category: "AI video monitoring",
-    summary: "RIVA turns the cameras you already own into a system that sees, understands, and acts — PPE, intrusion, queues, and vehicles — in real time.",
+    summary: "RIVA is AI video analytics for the cameras you already have. It spots missing safety gear, intrusions, long queues and vehicles, and alerts the right person with a clip.",
   },
   {
     name: "VOCO",

@@ -3,7 +3,8 @@
 
 import PageShell from "@/components/PageShell";
 import { HoverSelect } from "@/components/HoverSelect";
-import { Button, CtaBand, FaqList, Features, PageHero, SectionHead, SplitHead, TextLink } from "@/components/ui";
+import MoreProducts from "@/components/MoreProducts";
+import { Button, CtaBand, FaqList, Features, PageHero, SectionHead, SplitHead } from "@/components/ui";
 import { PRODUCTS } from "@/lib/catalog";
 import { PRODUCT_CONTENT } from "@/lib/products";
 import { breadcrumbSchema, faqSchema, pageMetadata, productSchema } from "@/lib/seo";
@@ -22,7 +23,6 @@ export default function ProductPage({ slug }: { slug: string }) {
     { name: "AI Products", path: "/products" },
     { name, path },
   ];
-  const others = PRODUCTS.filter((p) => p.href !== path);
 
   return (
     <PageShell
@@ -114,18 +114,7 @@ export default function ProductPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="av-section tight">
-        <div className="av-container">
-          <h2 className="av-eyebrow">More AI products</h2>
-          <div className="av-actions" style={{ gap: 28 }}>
-            {others.map((p) => (
-              <TextLink key={p.name} href={p.href}>
-                {p.name}: {p.category}
-              </TextLink>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MoreProducts path={path} />
 
       <CtaBand title={`See ${name} in action`} text="Tell us what you want it to do. We'll reply within one business day to set up a demo." />
     </PageShell>

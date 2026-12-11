@@ -396,3 +396,43 @@ export const ERP_SIGNS_FAQS: Faq[] = [
     a: "Some processes usually change, mostly removing duplicate steps. Involving the people who do the work early makes this much easier.",
   },
 ];
+
+/** Blog: /blog/what-is-an-ai-knowledge-assistant */
+export const KNOWLEDGE_ASSISTANT_FAQS: Faq[] = [
+  { q: "Is an AI knowledge assistant the same as ChatGPT?", a: "No. ChatGPT is a general assistant. An AI knowledge assistant is set up to answer from your own documents and systems, with permissions and sources." },
+  { q: "Can an AI knowledge assistant give wrong answers?", a: "Yes, it can, especially if documents are out of date or contradict each other. Showing the source with each answer lets people check it." },
+  { q: "What documents can it use?", a: "Typically PDFs, text documents, help articles and records from business systems such as a CRM or ERP. Ask the supplier which formats and systems they support." },
+  { q: "Is it suitable for a small business?", a: "It suits a small business that gets many repeat questions or keeps information in several places. If everything fits on one page, you probably do not need it." },
+];
+
+/** Blog: /blog/what-is-ai-video-analytics */
+export const VIDEO_ANALYTICS_FAQS: Faq[] = [
+  { q: "Does AI video analytics work with old CCTV cameras?", a: "Often, yes, if the camera gives a clear enough picture and its feed can be shared with the software. A supplier can confirm this by testing your feed." },
+  { q: "Is AI video analytics the same as facial recognition?", a: "No. Most uses, such as spotting a person, a vehicle or a missing helmet, do not need to know who someone is. Facial recognition identifies individuals and raises much stricter privacy questions." },
+  { q: "Does it replace security guards?", a: "No. It watches the feeds and points out events, so guards and managers can spend their time responding." },
+  { q: "How much does AI video analytics cost?", a: "It is usually priced by the number of cameras and by whether it runs in the cloud or on site. Ask for a quote based on your own setup." },
+];
+
+/** /products/cura. Aivate's own wording; claim only what the product is described as doing. */
+export const CURA_FAQS: Faq[] = [
+  { q: "What is an AI knowledge assistant?", a: "An AI knowledge assistant is software that answers questions using your organisation's own documents and systems, and shows where each answer came from. CURA is one, and it can also run AI agents that carry out routine tasks." },
+  { q: "How is CURA different from an ordinary chatbot?", a: "An ordinary chatbot mostly follows prepared replies. CURA answers from your own material, shows its sources, connects to your business systems and asks a person to approve sensitive actions." },
+  { q: "Can an AI agent answer customers on WhatsApp and by phone?", a: "Yes. CURA agents can work on WhatsApp, on phone calls, in website or app chat and in Microsoft Teams." },
+  { q: "Which AI agents come with CURA?", a: "CURA has agents for HR, sales, proposals, customer support, reception, video analytics and translation, plus a chief of staff agent. A custom agent can be built for other tasks." },
+  { q: "Do we need developers to set up CURA?", a: "No. You can start without writing code. Developers can add custom skills, tools and your own AI models later." },
+  { q: "Which business systems does CURA connect to?", a: "CURA connects to documents, CRM, ERP, HR software, helpdesks, calendars, CCTV recorders and REST APIs, and it can work with AI agents from other suppliers." },
+  { q: "Where is our data kept?", a: "You choose the cloud provider and region CURA runs in. You also set what each agent can see, and conversations and decisions are logged for review." },
+  { q: "Can I get a CURA demo in Canada?", a: "Yes. Aivate Technologies offers CURA demos from London, Ontario, to businesses across Canada, India and the Middle East." },
+];
+
+/** /products/riva. Aivate's own wording; no figures until the client can prove them. */
+export const RIVA_FAQS: Faq[] = [
+  { q: "What is AI video analytics?", a: "AI video analytics is software that watches camera footage for you and raises an alert when it sees something you care about, such as a person in a restricted area or a worker without a helmet." },
+  { q: "Do I need new cameras to use RIVA?", a: "No. RIVA works with the cameras and video management system you already run, and your recorder stays where it is." },
+  { q: "What can RIVA detect?", a: "RIVA can detect missing safety gear, intrusions, licence plates, crowding, long queues, fire and smoke, and slips and falls, among other events." },
+  { q: "Can one camera run more than one detection?", a: "Yes. A single camera can check for safety gear, intrusion and vehicles at the same time." },
+  { q: "How long does it take to set up?", a: "Most sites have a first camera feed running within days. The full timing depends on how many cameras and locations you have." },
+  { q: "Where is our video processed?", a: "RIVA can run in the cloud, on equipment at your site or both. Processing can stay on your own network, with the storage and access rules you set. Check your privacy obligations before filming staff or the public." },
+  { q: "How much does RIVA cost?", a: "RIVA is priced by the number of cameras and by whether it runs in the cloud, on site or both. Book a demo for a quote for your site." },
+  { q: "Can I get a RIVA demo in Canada?", a: "Yes. Aivate Technologies offers RIVA demos from London, Ontario, to businesses across Canada, India and the Middle East." },
+];

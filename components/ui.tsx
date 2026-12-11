@@ -437,9 +437,11 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
 export function CtaBand({
   title = "Let's build what's next",
   text = "Tell us where you want to grow. We'll reply within one business day with a clear plan, timeline and estimate.",
+  action = "Book a free strategy call",
 }: {
   title?: string;
   text?: string;
+  action?: string;
 }) {
   return (
     <section className="av-section av-blue av-cta-band">
@@ -447,7 +449,7 @@ export function CtaBand({
         <h2 className="av-display sm">{title}</h2>
         <p>{text}</p>
         <div className="av-actions">
-          <Button href="/contact">Book a free strategy call</Button>
+          <Button href="/contact">{action}</Button>
           <Button href="/portfolio" variant="ghost">
             See our work
           </Button>

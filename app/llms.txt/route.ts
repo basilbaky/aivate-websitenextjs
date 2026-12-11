@@ -1,5 +1,5 @@
 import { PRODUCTS, SERVICES, WEBSITES } from "@/lib/catalog";
-import { GENERAL_FAQS } from "@/lib/faqs";
+import { CURA_FAQS, GENERAL_FAQS, RIVA_FAQS } from "@/lib/faqs";
 import { footerLegal } from "@/lib/navigation";
 import { POSTS } from "@/lib/posts";
 import { SITE, absoluteUrl } from "@/lib/site";
@@ -29,6 +29,7 @@ export function GET() {
     "",
     ...PRODUCTS.map((p) => `- [${p.name}](${absoluteUrl(p.href)}) (${p.category}): ${p.summary}`),
     "",
+    ...[["CURA", CURA_FAQS] as const, ["RIVA", RIVA_FAQS] as const].flatMap(([name, faqs]) => [`## ${name} questions`, "", ...faqs.flatMap((f) => [`### ${f.q}`, "", f.a, ""])]),
     "## Websites built",
     "",
     ...WEBSITES.map((w) => `- [${w.name}](${w.url}) (${[w.industry, w.location].filter(Boolean).join(", ")}): ${w.summary}`),
