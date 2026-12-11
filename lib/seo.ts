@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE, absoluteUrl } from "./site";
 
 type PageSeo = {
-  /** Page title; the root layout appends " | Aivate Technologies". */
+  /** Page title; the root layout appends " | Aivate". Keep it to 51 characters so Google shows it whole. */
   title: string;
   /** 140-160 characters: what the page answers, with the main keyword early. */
   description: string;
@@ -65,11 +65,11 @@ const AREAS_SERVED = [
 
 // The offer catalog in the business schema; each links to the page that describes it.
 const CORE_SERVICES = [
-  { name: "Search Engine Optimization (SEO)", path: "/seo" },
-  { name: "Answer Engine Optimization (AEO)", path: "/seo" },
-  { name: "Web Design & Development", path: "/webdevelopment" },
-  { name: "Paid Advertising", path: "/social" },
-  { name: "AI Workflow Automation", path: "/digital" },
+  { name: "Search Engine Optimization (SEO)", path: "/services/seo" },
+  { name: "Answer Engine Optimization (AEO)", path: "/services/seo" },
+  { name: "Web Design & Development", path: "/services/web-development" },
+  { name: "Paid Advertising", path: "/services/paid-ads-social-media" },
+  { name: "AI Workflow Automation", path: "/services/ai-automation" },
 ];
 
 export function organizationSchema() {
@@ -171,6 +171,26 @@ export function faqSchema(faqs: Faq[]) {
   };
 }
 
+/** One service, for its own page: who provides it, where, and what it includes. */
+export function serviceSchema({ name, path, description, includes }: { name: string; path: string; description: string; includes: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absoluteUrl(path)}#service`,
+    name,
+    serviceType: name,
+    description,
+    url: absoluteUrl(path),
+    provider: { "@id": ORG_ID },
+    areaServed: AREAS_SERVED,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name,
+      itemListElement: includes.map((i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: i } })),
+    },
+  };
+}
+
 export function serviceListSchema(services: { name: string; summary: string; href: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -184,6 +204,52 @@ export function serviceListSchema(services: { name: string; summary: string; hre
         description: s.summary,
         url: absoluteUrl(s.href),
         provider: { "@id": ORG_ID },
+      },
+    })),
+  };
+}
+
+/** The client websites on /portfolio, each credited to the business entity as creator. */
+export function websiteListSchema(sites: { name: string; url: string; summary: string; shot: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${absoluteUrl("/portfolio")}#websites`,
+    name: `Websites by ${SITE.name}`,
+    numberOfItems: sites.length,
+    itemListElement: sites.map((w, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "WebSite",
+        name: w.name,
+        url: w.url,
+        description: w.summary,
+        image: absoluteUrl(w.shot),
+        creator: { "@id": ORG_ID },
+      },
+    })),
+  };
+}
+
+/** The brand and marketing projects on /portfolio. */
+export function workListSchema(work: { slug: string; client: string; industry: string; scope: string; image: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${absoluteUrl("/portfolio")}#projects`,
+    name: `Client projects by ${SITE.name}`,
+    numberOfItems: work.length,
+    itemListElement: work.map((w, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: `${w.client}: ${w.scope}`,
+        url: `${absoluteUrl("/portfolio")}#${w.slug}`,
+        image: absoluteUrl(w.image),
+        about: w.industry,
+        creator: { "@id": ORG_ID },
       },
     })),
   };
@@ -212,5 +278,32 @@ export function legalPageSchema({ name, path, updated }: { name: string; path: s
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: { "@id": ORG_ID },
     about: { "@id": ORG_ID },
+  };
+}
+
+/**
+ * One VideoObject per client reel (home strip), so search engines and AI assistants can index the
+ * videos: name, description, poster, file URL and date. The publisher is the business entity.
+ */
+export function reelVideosSchema(reels: { slug: string; client: string; industry: string; title: string; uploaded: string; seconds: number }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `Client reels by ${SITE.name}`,
+    itemListElement: reels.map((r, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "VideoObject",
+        name: `${r.client}: ${r.title}`,
+        description: `${r.title} for ${r.client} (${r.industry.toLowerCase()}), made by ${SITE.name}.`,
+        thumbnailUrl: absoluteUrl(`/videos/reels/${r.slug}.webp`),
+        contentUrl: absoluteUrl(`/videos/reels/${r.slug}-full.mp4`),
+        uploadDate: r.uploaded,
+        duration: `PT${r.seconds}S`,
+        publisher: { "@id": ORG_ID },
+        creator: { "@id": ORG_ID },
+      },
+    })),
   };
 }

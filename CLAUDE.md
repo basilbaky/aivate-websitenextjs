@@ -16,7 +16,8 @@ products (CURA, VOCO, VOLT, NOHO, SNIP, CHMP, RIVA).
 **Positioning (client direction):** lead with **AI** everywhere, but always as an **agency that uses AI** ("AI-powered growth
 agency"), never wording that makes Aivate sound like an AI product. The client corrected this. Give **paid ads** (Google Ads/PPC,
 Meta, LinkedIn, TikTok; cost per lead and ROAS) equal weight with social media. The AI service lives
-at `/digital` and the paid-ads + social service at `/social`; their slugs/names are in `lib/catalog.ts`.
+at `/services/ai-automation` and the paid-ads + social service at `/services/paid-ads-social-media`; their
+slugs/names are in `lib/catalog.ts`.
 
 - **Stack:** Next.js 16.5 (App Router, Turbopack, `cacheComponents: true`), React 19, TypeScript.
   No Tailwind. Every route is prerendered static HTML.
@@ -28,11 +29,16 @@ at `/digital` and the paid-ads + social service at `/social`; their slugs/names 
   `images.qualities` is required, and route segment `export const dynamic` conflicts with
   `cacheComponents`.
 
+**CloudNate partnership (client, 2026-12-11):** the seven AI products are CloudNate's (https://cloudnate.com/);
+Aivate offers them as a partner. Never write "our own products" or "built in-house". The name and URL are in
+`PRODUCT_PARTNER` (`lib/catalog.ts`), and `ProductRows` prints the credit line. Product pages should use original
+copy written for Aivate's markets, never text copied from cloudnate.com (duplicate content).
+
 ## Two kinds of pages (important)
 
 | | Redesigned pages | Legacy pages |
 | --- | --- | --- |
-| Routes | `/`, `/about`, `/services`, `/products`, `/project` (Our Work), `/contact`, `/faq`, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/accessibility`, `/responsible-ai`) | service pages (`/webdevelopment`, `/seo`, `/social`, `/cloud`, `/digital`, `/erp`), product pages (`/cura`, `/voco`, `/volt`, `/noho`, `/snip`, `/chmp`, `/riva`), `/blog-grid`, and template pages |
+| Routes | `/`, `/about`, `/services`, `/products`, `/portfolio` (Our Work), `/services/seo`, `/services/web-development`, `/services/paid-ads-social-media`, `/services/ai-automation`, `/services/cloud-solutions`, `/services/erp-implementation`, `/contact`, `/faq`, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/accessibility`, `/responsible-ai`) | product pages (`/products/{cura, voco, volt, noho, snip, chmp, riva}`), `/blog`, and template pages |
 | Shell | `components/PageShell.tsx` | `components/SiteShell.tsx` |
 | CSS | `app/aivate.css` only | Bootstrap + theme CSS from `public/assets/css` + `aivate.css` |
 | JS | Header drawer + contact form only | ~20 jQuery theme scripts (`components/ThemeScripts.tsx`) |
@@ -41,7 +47,16 @@ Both use the same new `Header` and `Footer`. Legacy pages were machine-converted
 static HTML (`scripts/convert-html.mjs`; **never re-run it**, since it overwrites hand edits).
 
 Template/demo pages with placeholder content are `noindex` and left out of the sitemap:
-`/blog-details`, `/gallery`, `/product-detail`, `/project-details`, `/service-details`.
+`/blog/sample-post`, `/product-detail`, `/project-details`, `/service-details` (`app/gallery` still exists but
+`/gallery` now redirects to `/portfolio`).
+
+## URL rules
+
+- Lowercase, hyphenated, descriptive, nested under the section: `/services/<service>`, `/products/<name>`,
+  `/blog/<post-slug>`. Never theme names like `blog-grid`. The menu label for the blog is **Blog** (not "Insights").
+- `/blog`, `/portfolio`, `/services/seo` and `/services/web-development` match the live WordPress site: keep them.
+- Never rename or remove a URL without adding a permanent redirect in `next.config.ts` (`moved` / `wordpress`
+  lists). Redirects point straight at the final URL, never at another redirect.
 
 ### Migrating a legacy page to the new design
 1. Rewrite `app/<route>/page.tsx` with `<PageShell schema={[...]}>` and components from
@@ -57,8 +72,8 @@ app/
   layout.tsx            Root <html>, fonts (next/font), global metadata, Organization + WebSite JSON-LD
   aivate.css            The design system (all classes prefixed av-)
   page.tsx              Home
-  about/ services/ products/ project/ contact/ faq/   Redesigned pages
-  <legacy routes>/      Converted theme pages
+  about/ services/ products/ portfolio/ contact/ faq/   Redesigned pages
+  services/<slug>/ products/<name>/ blog/               Legacy (converted theme) pages
   sitemap.ts robots.ts  Generated from lib/catalog.ts
   llms.txt/route.ts     /llms.txt summary for AI assistants (GEO)
   manifest.ts, favicon.ico, icon.png, apple-icon.png, opengraph-image.jpg (+ .alt.txt)
@@ -74,11 +89,20 @@ components/
                         sections with ids, "Other policies" pills. WebPage schema with dateModified.
   PageShell.tsx         Shell for redesigned pages
   SiteShell.tsx         Shell for legacy pages (loads theme CSS + jQuery)
+  SeoVisibility.tsx     /services/seo "Where you get found": Google / Maps / AI answers picker (radios + :has)
+  WebExamples.tsx       /services/web-development picker: three website types with live client examples
+  AdChannels.tsx        /services/paid-ads-social-media picker: Google / Meta / LinkedIn & TikTok ad previews
+  AiTasks.tsx           /services/ai-automation picker: chatbot / lead follow-up / document search previews
+  CloudNeeds.tsx        /services/cloud-solutions picker: migrate / cost / managed previews
+  ErpAreas.tsx          /services/erp-implementation picker: sales / stock / finance previews
   ProcessSteps.tsx      Home "How we work": progress bar + 4-step grid (radios + :has); HoverSelect.tsx = client hover-to-select
   ui.tsx                Section primitives: Button, TextLink, SectionHead, SplitHead, PageHero,
                         SplitPanel, ClientLogos, SuccessStories, Marquee, FaqList, CtaBand,
-                        ServiceCard, WorkCard, ProductRows, Features, Stat, Arrow
+                        ServiceCard, ProductRows, Features, Stat, Arrow
   PanelVisuals.tsx      Coded illustrations for the home split panels (ChallengeVisual, OneTeamVisual)
+  ReelPlayer.tsx        Client. Reels strip behaviour: loops autoplay muted while on screen (loaded when first seen:
+                        data-src only, no video bytes at page load; posters only for reduced motion / data saver);
+                        click/tap opens a centred <dialog> playing the full clip with sound (<slug>-full.*)
   StoryCursor.tsx       Client. The "Expand +" bubble that follows the pointer over success-story cards
                         (the one JS exception to Motion rules: a cursor follower cannot be CSS; transform only)
   RotatingWord.tsx      Server, pure CSS. Cycling word in the home H1 (only the first word is real text)
@@ -90,20 +114,27 @@ components/
   JsonLd.tsx            Escaped <script type="application/ld+json">
 lib/
   site.ts               Company facts: URL, email, phone, offices, regions, social links, form endpoint
-  catalog.ts            SERVICES, PRODUCTS, WORK (all 14 portfolio clients: scope, brand tone, logo/card crops), PLATFORMS
+  catalog.ts            SERVICES, PRODUCTS, WORK (all 14 portfolio clients: scope, brand tone, logo/card crops), REELS
+                        (client videos: name, industry, title, date, Instagram link), WEBSITES (live client sites), PLATFORMS
   navigation.ts         mainNav (header bar + drawer), footer links and footerLegal (footer, legal pages, sitemap, llms.txt)
   faqs.ts               All FAQ copy (rendered and emitted as FAQPage schema)
   platform-icons.ts     Monochrome platform marks for the Marquee (Simple Icons paths, CC0; AWS/Azure/OpenAI/Oracle from v9)
   seo.ts                pageMetadata() helper, SHARE_IMAGE, schema builders
 scripts/
   optimize-images.mjs   Builds public/images/* (photos, collage crops, logo silhouettes) + OG image
+  optimize-videos.mjs   From media-src/videos (FFMPEG=... node ...): reel loops <slug>.{webm,mp4,webp}, full clips with
+                        sound <slug>-full.{webm,mp4}, and STILLS (logo/story/work images for clients known only from a
+                        video). ONLY=stills|loops|full runs one step
   convert-html.mjs      One-off legacy converter. Do not run.
 public/
   images/               Generated by optimize-images.mjs (commit them):
     photos/             Crisp photos for split panels
     work/               Brand-on-material crops (case-study cards)
     logos/              Client logos as navy silhouettes on transparent PNG
+  videos/reels/         Generated by optimize-videos.mjs (commit them): 12s muted 540x960 loops (VP9 + H.264) + WebP
+                        poster, and the full clip with sound for the popup (<=720 wide, VP9/Opus + H.264/AAC)
   assets/               Legacy theme CSS/JS/fonts/images (heavy originals live here)
+media-src/videos/       Raw client videos (git-ignored, never served). Sources for optimize-videos.mjs
 ```
 
 **Single sources of truth:** edit contact details in `lib/site.ts`; services, products and portfolio
@@ -136,9 +167,11 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
   on light sections (too little contrast). Service cards rotate through mood tints in a checkerboard (spark / navy-2 /
   sky, then royal / ice / navy-2) via `--c-*` variables on `.av-service-card`. The footer palette is unchanged.
   `.av-deep` (#0A2A7A, Superside's "leaf" mid-dark) is used as `av-dark av-deep`, so all dark rules apply. The AI
-  product lists (home, About, /products) sit on it, after Superside's comparison table: white rows on faint
-  hairlines, a letter tile per product (`.av-row-mark`), and the hovered/focused row fills spark with navy text
-  and a navy tile.
+  product grid (home, About, /products) does **not** use it: `.av-product-section` blends Aivate navy/royal with a
+  coral and amber glow from CloudNate's brand, to mark the partnership. `ProductRows` is a 4×2 grid of white cards (`.av-products`, 2 columns on tablets and phones)
+  so all seven are visible in one screen. Cards have alternating blue and warm accents and a line icon each, the name, category and a
+  short `tagline`; hover/focus lifts the card and swaps the tagline for the full `summary`. The eighth cell is a
+  amber card linking to /contact. Phones show icon, name and category only. Keep text on the cards minimal: showing full summaries was judged crowded.
 - **Sections:** `SplitPanel` (full-bleed half text / half media, like the reference's
   "challenge" panels; media is a photo via `image` or a coded visual via `visual`; tones include
   `mist` (light theme: #EAF2FF text half, sky visual half) and `dark` (navy text half, `--av-navy-2`
@@ -155,12 +188,38 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
   1-3; crossfade + slow zoom, one 7.5s clock), service pills slide in, and an "Expand +" glass bubble follows the
   cursor (`components/StoryCursor.tsx`, rendered outside the row because the row's scroll-in transform would anchor
   a fixed element); frames 2-3 are CSS backgrounds set only on hover, so they load on demand (zero bytes at page
-  load); frame 1 goes through next/image at quality 90; the name links to `/project#<slug>`; touch screens show
-  frame 1 and the pills; a plain snap scroller for reduced motion), `ProductRows` (hairline list), `Features`
+  load); frame 1 goes through next/image at quality 90; the name links to `/portfolio#<slug>`; touch screens show
+  frame 1 and the pills; a plain snap scroller for reduced motion), `ProductRows` (product card grid), `Features`
   (label/title/text columns separated by hairlines), `ProcessSteps` (home "How we work", see below), `Stat` (big thin numbers), hairline FAQ, `Marquee` (platform strip: monochrome mark in currentColor + the name as
   text, from `PLATFORM_ICONS`; AWS and Odoo are wordmark logos shown alone with an sr-only name; on the home page it
   sits in its own `.av-dark .av-platforms` band under a SplitHead, after the reference's "Our partners" block. Say
   "platforms", never "partners": no partnership is confirmed).
+- **Our Work (`/portfolio`, `components/Portfolio.tsx`)**, rebuilt after the client said a plain thumbnail grid
+  "shows no value": navy hero where the numbers come first (three icon cards, gradient digits that roll with a filling bar every 7s,
+  `HeroStats`), then a short H1 and one line
+  (client: few words), beside three stacked websites (`HeroStack`; client likes the three-up stack, not a one-at-a-time carousel): each window links to the live site; hovering
+  a window or its icon pill rolls that site to the front (radios + `:has()` + `HoverSelect`, no autoplay); four `FEATURED` projects (brand + website,
+  tall screenshot scrolls on hover, brand image, delivered tags, live link); a grid of the other live sites; a brand &
+  social grid; an "At a glance" table of every client (for AEO/AIO); FAQ; CTA. Counts come from `WEBSITES` / `WORK`.
+  No invented results or quotes: add case studies only when the client supplies them. Every `Website` needs a `shot`:
+  put the capture in git-ignored `media-src/mockups`, add it to `scripts/optimize-screenshots.mjs` and run it.
+  Peppermoon's site showed "under maintenance" on 2026-12-11, so it has no website card.
+- **Reels strip (`ReelStrip` in ui.tsx) = the home success stories** ("Success stories / How growing brands stand out
+  with Aivate", light page background, "View all work" under it). It replaced the `SuccessStories` photo cards (client);
+  that component, `StoryCursor` and their CSS are now unused on the site. After superside.com's creative strip. Tilted 9:16 cards (212px, 156px on phones; static
+  `rotate`/`translate` per `nth-child(3n…)`) in one gliding track (40s loop, pause on hover); each card is a lazy
+  next/image poster with a muted `<video>` over it that **plays on its own, silently,** while on screen (client; **sound only after a click**; `ReelPlayer`); the client name is a
+  pastel collaborator-cursor tag (sky / aqua / ice, never spark on this light section) whose arrow always points into
+  its own card (tags on the right edge point up-left, tags on the left edge are mirrored to point up-right); hover straightens the card and shows
+  a selection frame with corner handles and a round play badge (always visible on touch). Cards are **buttons, not
+  links** (client: the reels are Aivate's own work; do not link to Instagram): a click opens a centred popup
+  (native `<dialog>`, dimmed + blurred backdrop, page scroll locked, Esc / close button / backdrop click to close): a navy
+  panel exactly as wide as the 9:16 video, with the client's industry (spark caps) and name (Instrument Serif) and the
+  close button in a header row above it. It plays the full clip with sound, fetched only then; the strip loops pause while it is open. Three short notes under
+  the strip (`.av-reel-notes`). Each reel is also a VideoObject in `reelVideosSchema()` (seo.ts) on the home page.
+  Add a reel: put the raw file in media-src/videos, add it to `CLIPS` in optimize-videos.mjs (pick `start` and `poster`
+  seconds), run it, add the entry to `REELS` (with `seconds`, the full clip's length; the VideoObject points at the
+  full clip).
 - **Home hero:** text only, short and spacious: eyebrow ("SEO · AEO · Web design · Paid ads · AI automation | London,
   Ontario"; two spans, the location drops to its own line under 760px), 2-line H1 "Your AI-driven / marketing agency"
   ("AI-driven" in royal, `.av-accent`; the client chose "AI-driven" over "AI-powered";
@@ -187,10 +246,22 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
 - Grid gotchas: use `minmax(0, 1fr)` tracks for image columns, and do not combine
   `min-height` with `aspect-ratio` on mobile (it forced a 427px-wide image on a 390px screen).
 
+## Service pages (new design)
+
+`/services/seo` (the sample), `/services/web-development` (`WebExamples`, `WEB_FAQS`; WooCommerce, care after launch and
+redirects on redesign are confirmed by Aivate) and `/services/paid-ads-social-media` (`AdChannels`, `ReelStrip`,
+`ADS_FAQS`) and `/services/ai-automation` (`AiTasks`, `AI_FAQS`, must match /responsible-ai) are done, as are `/services/cloud-solutions` (`CloudNeeds`, `CLOUD_FAQS`) and
+`/services/erp-implementation` (`ErpAreas`, `ERP_FAQS`): all six service pages use the new design. Each needs the city in its
+title/description, `serviceSchema()` and links to related services. Order: `PageHero` → a "What is …?" answer paragraph
+(`.av-answer`) →
+one simple interaction on `.av-cloud` (`SeoVisibility`) → "What's included" (`Features` 3-col on `av-dark av-deep`) →
+four steps (`Features`) → FAQ (`SEO_FAQS` in lib/faqs.ts) → `CtaBand`. Short copy. No case studies until a client
+project with that service and real results exists.
+
 ## SEO / AEO / GEO
 
 - `pageMetadata()` sets title, description, keywords, canonical, Open Graph and Twitter on every
-  page. Root title template: `%s | Aivate Technologies`. `metadataBase` = `SITE.url`.
+  page. Root title template: `%s | Aivate` (keep page titles to 51 characters). `metadataBase` = `SITE.url`.
 - **Share image:** `app/opengraph-image.jpg` (1200×630), referenced explicitly through
   `SHARE_IMAGE`, because a page-level `openGraph` object otherwise drops the inherited image.
   Regenerate it with `node scripts/optimize-images.mjs`.
@@ -225,7 +296,10 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
   run it, then use `next/image` with an honest `sizes`. Crops are `[left, top, width, height]`
   in source pixels of the 1536×1024 collages; preview them before using. Use `preload` + `fetchPriority="high"` only for the
   LCP image. `next.config.ts` serves AVIF, then WebP.
-- `/images`, `/assets` and the image optimiser (`minimumCacheTTL`) cache for 30 days because
+- Videos: never put raw footage in `public/` (it is deployed). Encode through `scripts/optimize-videos.mjs`
+  (540x960, no audio, ~12s, VP9 first then H.264 with faststart; bitrate-capped to ~1-2 MB a clip), ship `<source data-src>`
+  and let `ReelPlayer` load each loop when it scrolls into view; full clips with sound load only when the popup opens. Check a mid-clip frame for quality after any encoder change.
+- `/images`, `/assets`, `/videos` and the image optimiser (`minimumCacheTTL`) cache for 30 days because
   file names are not hashed. If an image changes visibly, give it a new file name, or browsers
   may keep showing the old one.
 
@@ -276,23 +350,34 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
 
 ## Open items / assumptions to confirm with the client
 
-- **Production domain** assumed to be `https://www.aivatetech.com` (from the social handles).
-  Set `NEXT_PUBLIC_SITE_URL` in production if it differs.
+- **Production domain** is `https://aivatetech.com` (the live site redirects `www` to it).
+  Set `NEXT_PUBLIC_SITE_URL` to override.
+- The live site also has Branding & Design, Email Marketing and Team pages that the new site lacks; they
+  redirect to `/services` and `/about`. Confirm with the client whether to build them.
 - **Email** standardised to `info@aivatetech.com`; the old site had three different addresses.
   **Phone** standardised to `+1 (226) 980-7754` (the old mobile menu said 2669807754).
-- The Instagram handle URL is spelled `aivate_technologeis` as supplied. Confirm it's correct.
-- Stats used: "2,000+ projects delivered" and "100+ cloud certifications" come from the old
+- Stats used: "500+ projects delivered" (confirmed by Aivate; replaces the old site's 2,000+) and "100+ cloud certifications" from the old
   About page. Timelines in the FAQ (3–6 weeks for websites, 4–6 months for SEO), "reply within one
-  business day" and "free strategy call" are standard agency claims that need confirming.
-- Portfolio entries (`WORK`) are the 14 clients on aivatetech.com/portfolio (Dec 2026). Their collages are in
+  business day" and "free strategy call" are confirmed by Aivate (2026-12-11).
+- Portfolio entries (`WORK`) are the 14 clients on aivatetech.com/portfolio (Dec 2026) plus Atlantic Shades and Capital Enterprises (clients, from their reels). Their collages are in
   `public/assets/images/project` (1-6) and `project/mockup` (the rest; Weave World was downloaded from the live
   site; the 01_16_57 file is Aivate's own branding, not a client). Scopes come from the portfolio titles, the
   Peppermoon case study and the collages. **No case study publishes a measurable result**, so the site shows
   no numbers: ask the client for real figures (traffic, leads, ROAS) and add them only when supplied.
   Real project photography would look even better than the AI mock-ups.
+- **Reels:** the `bridal-makeup` clip's client name is unknown (shown as "Makeup studio"), and its source is a 464x832
+  WhatsApp copy: ask for the original. Atlantic Shades (Halifax, Nova Scotia) and Capital Enterprises (construction) are
+  in `WORK` with images built from their reels (STILLS step in optimize-videos.mjs); their scope "Social media, video
+  reels" is inferred from the reels: confirm.
+- **Client websites (`WEBSITES`)**: 13 live links on `/portfolio#websites` (plus `websiteListSchema`,
+  `WORK_FAQS` and llms.txt, all from the one list). Links are followed (no nofollow). Kloth is linked over `http`
+  because its HTTPS certificate does not cover the domain: switch once fixed.
 - No testimonials or team section yet: add real ones (not invented) when the client supplies them.
-- Legacy service/product pages still use the jQuery theme. Migrate them to `PageShell` over time.
-- The blog (`/blog-grid`, `/blog-details`) still has theme placeholder posts.
+- Legacy product pages still use the jQuery theme. Migrate them to `PageShell` over time.
+- The blog (`/blog`, `/blog/sample-post`) still has theme placeholder posts, so `/blog` is `noindex` and left out of
+  the menu, footer, sitemap and llms.txt. Once real articles exist, remove the `noindex` in `app/blog/page.tsx` and add
+  it back to `lib/navigation.ts`, `app/sitemap.ts` and `app/llms.txt/route.ts`. The live site has one real post (`/2026/03/10/landing-page-vs-website-which-drives-more-leads-for-small-businesses/`);
+  republish it under `/blog/<slug>` and point its redirect there (it temporarily goes to `/blog`).
 
 - **Entity wording:** the agency descriptor is "AI-driven" everywhere (H1, `SITE.description`, FAQ, About,
   default titles). The H1 says "marketing agency", `SITE.description` "growth agency": confirm one with the client.
@@ -313,6 +398,13 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
 
 ## Changelog
 
+- 2026-12-11: Cloud and ERP service pages rebuilt in the new design; all six service pages are migrated.
+- 2026-12-11: `/services/ai-automation` rebuilt in the new design.
+- 2026-12-11: `/services/paid-ads-social-media` rebuilt in the new design, with ad previews and the client reels.
+- 2026-12-11: `/services/web-development` rebuilt in the new design, with three live client examples.
+- 2026-12-11: `/services/seo` rebuilt in the new design as the sample service page.
+- 2026-12-11: Audit fixes: advertising / Google Ads and web design agency page titles, title suffix shortened to
+  "| Aivate", placeholder blog hidden from search and menus.
 - 2026-12-10: Redesign. New design system, centre-logo header, footer with social profiles,
   rebuilt Home/About/Services/Products/Work/Contact/FAQ pages, SEO/AEO/GEO metadata and JSON-LD,
   sitemap/robots/llms.txt, optimised image pipeline, OG share image. Theme CSS moved from the
@@ -485,3 +577,31 @@ speed or SEO/AEO/GEO/AIO (AI-overview) visibility. Every animation must follow t
   white mark + "Aivate" image without the tagline (`lockup-white-{240,480}.webp`, `lockupWhite()` in
   optimize-images.mjs) at 210px with "Creative | Digital | AI | Cloud" as crisp text spread across its width. Social
   icons 40px with 14px gaps. Legal links and icons are vertically centred on the logo block (client), not bottom-aligned.
+- 2026-12-11: Home: the AI products block moved up to sit directly under the hero, before the logo wall (client).
+- 2026-12-11: Home: the logo wall ("The agency behind growing brands") moved down to sit just before the FAQ (client).
+- 2026-12-11: Home: the Services grid moved up to sit directly under the AI products (client).
+- 2026-12-11: AI products changed from a long row list to a compact 4×2 grid so every product is seen at once (client).
+- 2026-12-11: AI product cards redesigned after "looks crowded": white cards, one accent colour and icon each, short taglines (`tagline` in PRODUCTS), full summary on hover; the home block has a centred heading and no intro paragraph.
+- 2026-12-11: AI products block recoloured to the client's warm reference palette (cream, amber, orange, coral, charcoal).
+- 2026-12-11: AI products attributed to CloudNate across copy, metadata, schema, llms.txt and terms; section colours now blend Aivate blues with CloudNate coral/amber.
+- 2026-12-11: Home reels strip ("Made to stop the scroll") after the success stories: six client videos as tilted gliding
+  cards with name tags and a hover selection frame (`ReelStrip`, `ReelAutoplay`, `REELS`, `reelVideosSchema`). Videos
+  encoded by the new `scripts/optimize-videos.mjs` (243 MB of raw footage -> ~1-1.6 MB WebM per clip); raw files moved
+  from public/assets/videos to git-ignored media-src/videos; `/videos` cached 30 days.
+- 2026-12-11: Reels moved into the success-stories slot (client): the `SuccessStories` photo cards were removed from the
+  home page and the reel strip now sits under "How growing brands stand out with Aivate". Reel cards no longer link to
+  Instagram (client). Atlantic Shades added to `WORK` (logo, story frames and work card cut from its reel).
+- 2026-12-11: Reel cards are now play buttons: a click opens a popup (`ReelPlayer`, native `<dialog>`) with the full clip
+  and sound, encoded on demand-only files (`<slug>-full.*`, 2-6 MB WebM). Capital Enterprises added to `WORK` (logo cut
+  from the dark logo on overcast sky in its reel). VideoObject schema now points at the full clips with real durations.
+- 2026-12-11: Reels no longer autoplay (client): previews play only on hover, a click opens the popup with sound. Popup
+  restyled as a centred navy panel sized to the video with the client's industry and name above it. Name-tag arrows on
+  left-side tags mirrored so each points into its own video.
+- 2026-12-11: Reels autoplay again, muted (client clarified: videos should play, but no audio until clicked).
+- 2026-12-11: Our Work lists 12 live client websites with schema, a short FAQ and llms.txt entries (client supplied the links).
+- 2026-12-11: Our Work shows screenshot cards for six client websites (Clean Monkey added to `WEBSITES`).
+- 2026-12-11: SEO URL clean-up: `/blog-grid` -> `/blog` (menu "Insights" -> "Blog"), `/project` -> `/portfolio`, services
+  nested under `/services/`, products under `/products/`; permanent redirects for the old paths and the live WordPress
+  URLs; canonical domain changed to non-www.
+- 2026-12-11: Our Work redesigned around proof (hero, featured projects, screenshot grid for all 13 sites, brand grid,
+  client table, `workListSchema`). `WorkCard` and `WebsiteList` removed.

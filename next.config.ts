@@ -21,12 +21,44 @@ const nextConfig: NextConfig = {
     return [
       { source: "/images/:path*", headers: month },
       { source: "/assets/:path*", headers: month },
+      { source: "/videos/:path*", headers: month },
     ];
   },
 
-  // Keep links to the old static site (e.g. /about.html) working.
   async redirects() {
+    // Old addresses -> current ones, so existing rankings and links carry over.
+    const moved: [string, string][] = [
+      // Earlier builds of this site (each also had a .html version).
+      ["/blog-grid", "/blog"],
+      ["/blog-details", "/blog"],
+      ["/project", "/portfolio"],
+      ["/digital", "/services/ai-automation"],
+      ["/webdevelopment", "/services/web-development"],
+      ["/seo", "/services/seo"],
+      ["/social", "/services/paid-ads-social-media"],
+      ["/cloud", "/services/cloud-solutions"],
+      ["/erp", "/services/erp-implementation"],
+      ...["cura", "voco", "volt", "noho", "snip", "chmp", "riva"].map((p): [string, string] => [`/${p}`, `/products/${p}`]),
+    ];
+    // The WordPress site at aivatetech.com (URLs taken from its sitemap, Dec 2026).
+    const wordpress: [string, string][] = [
+      ["/about-us", "/about"],
+      ["/team", "/about"],
+      ["/gallery", "/portfolio"],
+      ["/projects/:slug", "/portfolio"],
+      ["/services/paid-advertising", "/services/paid-ads-social-media"],
+      ["/services/social-media-marketing", "/services/paid-ads-social-media"],
+      ["/services/branding-and-design", "/services"],
+      ["/services/email-marketing", "/services"],
+      ["/category/:slug", "/blog"],
+      ["/wp-sitemap.xml", "/sitemap.xml"],
+    ];
     return [
+      ...[...moved, ...wordpress].map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...moved.map(([source, destination]) => ({ source: `${source}.html`, destination, permanent: true })),
+      // Dated WordPress posts. Temporary until the article is republished under /blog/<slug>.
+      { source: "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug", destination: "/blog", permanent: false },
+      // Other links to the old static site (e.g. /about.html).
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/404.html", destination: "/", permanent: false },
       { source: "/:slug.html", destination: "/:slug", permanent: true },

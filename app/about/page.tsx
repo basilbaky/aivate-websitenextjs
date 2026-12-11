@@ -81,7 +81,7 @@ export default function AboutPage() {
       >
         <div className="av-actions">
           <Button href="/contact">Work with us</Button>
-          <Button href="/project" variant="ghost">
+          <Button href="/portfolio" variant="ghost">
             See our work
           </Button>
         </div>
@@ -102,8 +102,8 @@ export default function AboutPage() {
             nobody owned the result.
           </p>
           <p>
-            So we built one team that does it all, properly: AI automation, websites, SEO, paid ads and social media, cloud and ERP, and our own
-            AI products, all under one strategy and one point of contact. Our headquarters is in London, Ontario, and
+            So we built one team that does it all, properly: AI automation, websites, SEO, paid ads and social media, cloud and ERP, and AI products
+            from our partner CloudNate, all under one strategy and one point of contact. Our headquarters is in London, Ontario, and
             our delivery centre is in Kochi, Kerala.
           </p>
         </div>
@@ -113,10 +113,10 @@ export default function AboutPage() {
       <section className="av-section">
         <div className="av-container">
           <div className="av-stats">
-            <Stat value="2,000+" label="Projects delivered" />
+            <Stat value="500+" label="Projects delivered" />
             <Stat value="100+" label="Cloud certifications" />
             <Stat value="2" label="Offices: Canada and India" />
-            <Stat value="7" label="AI products built in-house" />
+            <Stat value="7" label="AI products with our partner CloudNate" />
           </div>
         </div>
       </section>
@@ -185,12 +185,12 @@ export default function AboutPage() {
       </section>
 
       {/* Products */}
-      <section className="av-section av-dark av-deep">
+      <section className="av-section av-product-section">
         <div className="av-container">
           <SplitHead
-            eyebrow="What we build"
-            title="Seven AI products, made in-house"
-            intro="We build and run our own AI products, which is why our AI advice is practical rather than theoretical."
+            eyebrow="Our partnership"
+            title="Seven AI products, with CloudNate"
+            intro="We partner with CloudNate to bring their AI products to our clients, alongside our own strategy and delivery team."
           />
           <ProductRows products={PRODUCTS} />
         </div>

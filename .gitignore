@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw client videos (sources for scripts/optimize-videos.mjs; too big for git and never served)
+/media-src/

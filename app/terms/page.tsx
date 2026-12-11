@@ -2,7 +2,7 @@ import LegalPage, { type LegalSection } from "@/components/LegalPage";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-const UPDATED = "2026-12-10";
+const UPDATED = "2026-12-11";
 
 export const metadata = pageMetadata({
   title: "Terms of Use",
@@ -53,8 +53,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The website and its content, including text, design, graphics, logos, code and the names of our products (CURA, VOCO,
-          VOLT, NOHO, SNIP, CHMP and RIVA), belong to Aivate or its licensors and are protected by copyright and trademark law.
+          The website and its content, including text, design, graphics, logos and code, belong to Aivate or its licensors and are protected by copyright and trademark law.
+          The AI products CURA, VOCO, VOLT, NOHO, SNIP, CHMP and RIVA and their names belong to our partner CloudNate.
           Client names and logos shown in our work belong to their owners.
         </p>
         <p>

@@ -13,13 +13,13 @@ import {
   ServiceCard,
   SplitHead,
   SplitPanel,
+  ReelStrip,
   Stat,
-  SuccessStories,
   TextLink,
 } from "@/components/ui";
-import { PLATFORMS, PRODUCTS, SERVICES } from "@/lib/catalog";
+import { PLATFORMS, PRODUCTS, REELS, SERVICES } from "@/lib/catalog";
 import { HOME_FAQS } from "@/lib/faqs";
-import { faqSchema, pageMetadata, serviceListSchema } from "@/lib/seo";
+import { faqSchema, pageMetadata, reelVideosSchema, serviceListSchema } from "@/lib/seo";
 
 export const metadata = {
   ...pageMetadata({
@@ -57,7 +57,7 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <PageShell schema={[serviceListSchema(SERVICES), faqSchema(HOME_FAQS)]}>
+    <PageShell schema={[serviceListSchema(SERVICES), reelVideosSchema(REELS), faqSchema(HOME_FAQS)]}>
       {/* Hero: says we are an agency that uses AI (not an AI product), then the outcome and services */}
       <section className="av-hero">
         <div className="av-container">
@@ -103,20 +103,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trust: client logos + platforms */}
+      {/* AI products */}
+      <section className="av-section av-product-section">
+        <div className="av-container">
+          <SectionHead eyebrow="AI products" title="AI products from CloudNate, delivered by Aivate" align="center" />
+          <ProductRows products={PRODUCTS} />
+        </div>
+      </section>
+
+      {/* Services */}
       <section className="av-section">
         <div className="av-container">
-          <h2
-            className="av-display sm av-center"
-            style={{ maxWidth: "20ch", marginInline: "auto", marginBottom: "clamp(40px,5vw,64px)" }}
-          >
-            The agency behind growing brands
-          </h2>
-        </div>
-        <ClientLogos />
-        <div className="av-container">
-          <div className="av-actions av-justify-center av-mt">
-            <Button href="/contact">Book a call</Button>
+          <SplitHead
+            eyebrow="Services"
+            title="Everything you need to launch, grow and scale"
+            intro="Pick a single service or combine them into one growth programme: the same team, strategy and reporting across all of it."
+          />
+          <div className="av-grid-3">
+            {SERVICES.map((s, i) => (
+              <ServiceCard key={s.slug} service={s} index={i} />
+            ))}
           </div>
         </div>
       </section>
@@ -164,35 +170,34 @@ export default function HomePage() {
         </div>
       </SplitPanel>
 
-      {/* Services */}
-      <section className="av-section">
-        <div className="av-container">
-          <SplitHead
-            eyebrow="Services"
-            title="Everything you need to launch, grow and scale"
-            intro="Pick a single service or combine them into one growth programme: the same team, strategy and reporting across all of it."
-          />
-          <div className="av-grid-3">
-            {SERVICES.map((s, i) => (
-              <ServiceCard key={s.slug} service={s} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Success stories: pastel block, centred head, a gliding track of every client */}
-      <section className="av-section av-sky">
+      {/* Success stories: client reels as tilted video cards gliding in one row, three short notes under them */}
+      <section className="av-section av-reels-section">
         <div className="av-container">
           <SectionHead
             eyebrow="Success stories"
             title="How growing brands stand out with Aivate"
+            intro="Short-form video for our clients' Instagram, Facebook and paid social campaigns."
             align="center"
           />
         </div>
-        <SuccessStories />
+        <ReelStrip />
         <div className="av-container">
+          <ul className="av-reel-notes">
+            <li>
+              <span className="av-eyebrow">Social media</span>
+              <h3>Reels built for the first two seconds</h3>
+            </li>
+            <li>
+              <span className="av-eyebrow">Paid ads</span>
+              <h3>Creative ready for Meta and Google Ads</h3>
+            </li>
+            <li>
+              <span className="av-eyebrow">Every industry</span>
+              <h3>Restaurants, retail, trades and education</h3>
+            </li>
+          </ul>
           <div className="av-actions av-justify-center av-mt">
-            <Button href="/project">View all work</Button>
+            <Button href="/portfolio">View all work</Button>
           </div>
         </div>
       </section>
@@ -205,18 +210,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* AI products */}
-      <section className="av-section av-dark av-deep">
-        <div className="av-container">
-          <SplitHead
-            eyebrow="AI products"
-            title="Our own AI products, ready to deploy"
-            intro="We don't only consult on AI, we ship it. Seven products built by our team solve real operational problems and adapt to your data."
-          />
-          <ProductRows products={PRODUCTS} />
-        </div>
-      </section>
-
       {/* Numbers */}
       <section className="av-section av-dark">
         <div className="av-container">
@@ -226,10 +219,28 @@ export default function HomePage() {
             intro="Strategy led from Canada, engineering from our Kochi delivery centre: senior thinking at a sensible cost, across time zones."
           />
           <div className="av-stats">
-            <Stat value="2,000+" label="Projects delivered" />
+            <Stat value="500+" label="Projects delivered" />
             <Stat value="100+" label="Cloud certifications" />
             <Stat value="6" label="Cities served across 3 regions" />
-            <Stat value="7" label="AI products built in-house" />
+            <Stat value="7" label="AI products with our partner CloudNate" />
+          </div>
+        </div>
+      </section>
+
+      {/* Trust: client logos */}
+      <section className="av-section">
+        <div className="av-container">
+          <h2
+            className="av-display sm av-center"
+            style={{ maxWidth: "20ch", marginInline: "auto", marginBottom: "clamp(40px,5vw,64px)" }}
+          >
+            The agency behind growing brands
+          </h2>
+        </div>
+        <ClientLogos />
+        <div className="av-container">
+          <div className="av-actions av-justify-center av-mt">
+            <Button href="/contact">Book a call</Button>
           </div>
         </div>
       </section>

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: "Aivate Technologies | AI-Driven Growth Agency",
-    template: "%s | Aivate Technologies",
+    template: "%s | Aivate",
   },
   description: SITE.description,
   applicationName: SITE.name,

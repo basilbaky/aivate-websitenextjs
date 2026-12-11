@@ -1,4 +1,4 @@
-import { PRODUCTS, SERVICES } from "@/lib/catalog";
+import { PRODUCT_PARTNER, PRODUCTS, SERVICES, WEBSITES } from "@/lib/catalog";
 import { GENERAL_FAQS } from "@/lib/faqs";
 import { footerLegal } from "@/lib/navigation";
 import { SITE, absoluteUrl } from "@/lib/site";
@@ -26,13 +26,19 @@ export function GET() {
     "",
     "## AI products",
     "",
+    `These products are built by ${PRODUCT_PARTNER.name} (${PRODUCT_PARTNER.url}) and offered by ${SITE.name} as a partner.`,
+    "",
     ...PRODUCTS.map((p) => `- [${p.name}](${absoluteUrl(p.href)}) (${p.category}): ${p.summary}`),
+    "",
+    "## Websites built",
+    "",
+    ...WEBSITES.map((w) => `- [${w.name}](${w.url}) (${[w.industry, w.location].filter(Boolean).join(", ")}): ${w.summary}`),
     "",
     "## Key pages",
     "",
     `- [About](${absoluteUrl("/about")})`,
     `- [Services](${absoluteUrl("/services")})`,
-    `- [Our work](${absoluteUrl("/project")})`,
+    `- [Our work](${absoluteUrl("/portfolio")})`,
     `- [FAQ](${absoluteUrl("/faq")})`,
     `- [Contact](${absoluteUrl("/contact")})`,
     "",

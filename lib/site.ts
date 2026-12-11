@@ -8,7 +8,7 @@ export const SITE = {
   legalName: "Aivate Technologies",
   tagline: "Creative | Digital | AI | Cloud",
   // Production origin. Override per environment with NEXT_PUBLIC_SITE_URL.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aivatetech.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://aivatetech.com").replace(/\/$/, ""),
   description:
     "Aivate Technologies is an AI-driven growth agency. It uses AI to build websites and e-commerce stores, run SEO, AEO and GEO, manage Google Ads and Meta paid ads, automate business workflows with AI agents and chatbots, and deliver cloud and ERP solutions for businesses in Canada, India and the Middle East.",
   email: "info@aivatetech.com",
@@ -41,7 +41,7 @@ export const SITE = {
   regions: ["London, Ontario", "Toronto", "Dubai", "Doha", "Kochi", "Bengaluru"],
   social: [
     { network: "facebook", label: "Facebook", href: "https://www.facebook.com/aivatetech" },
-    { network: "instagram", label: "Instagram", href: "https://www.instagram.com/aivate_technologeis/" },
+    { network: "instagram", label: "Instagram", href: "https://www.instagram.com/aivate_technologies/" },
     { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/aivatetech" },
   ],
   formEndpoint: "https://formspree.io/f/mzbnjrnb",

@@ -5,7 +5,7 @@ import { GENERAL_FAQS } from "@/lib/faqs";
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceListSchema } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Services: Web Development, SEO, Social Media, Cloud & ERP",
+  title: "AI, SEO, Web Design & Advertising Services",
   description:
     "Explore Aivate Technologies services: AI solutions and automation, website design and development, SEO, AEO and GEO, paid ads and social media marketing, cloud solutions and ERP implementation.",
   path: "/services",
