@@ -1,8 +1,9 @@
+import { LEGAL_UPDATED } from "@/lib/legal-dates";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-const UPDATED = "2026-12-10";
+const UPDATED = LEGAL_UPDATED["/responsible-ai"];
 
 export const metadata = pageMetadata({
   title: "Responsible AI Policy",

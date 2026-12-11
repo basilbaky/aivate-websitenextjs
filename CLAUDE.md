@@ -308,7 +308,11 @@ project with that service and real results exists.
   spa 201K / 2.24M; hair salon 301K / 450K; dentist 246K / 450K; plumber 49.5K / 135K;
   accountant 9.9K / 4.4K. (UAE not fetched: out of OpenSEO credits.)
   People say "advertising" / "Google Ads", not "paid ads", when searching for an agency.
-- `sitemap.xml` lists only indexable routes. Add new routes to `app/sitemap.ts`.
+- `sitemap.xml` lists only indexable routes. Add new routes to `app/sitemap.ts` **and** to `SOURCES` in
+  `scripts/sitemap-dates.mjs`.
+- **Sitemap lastmod = real content change date; never new Date()/now(); no date → omit tag.** Page dates come from git
+  (`lib/page-dates.json`, rebuilt by `prebuild`; commit it), blog dates from `lib/posts.ts`, legal dates from
+  `lib/legal-dates.ts`. `npm test` (also run by `prebuild`) fails if the sitemap code reads the clock.
 
 ## Performance rules
 
@@ -463,7 +467,7 @@ device width). Then open the mobile menu and a reel popup.
   (India), UAE PDPL and Qatar's PDPPL. Retention periods (enquiries 2 years, client records up to 7), the 30-day reply,
   the privacy officer (uses info@), the AI-tool rules in /responsible-ai and the WCAG 2.1 AA claim are assumptions to
   confirm. **If analytics, a pixel, a chat widget or an embed is ever added, update /cookie-policy and the privacy
-  policy first and add a consent banner.** Change each page's `UPDATED` date whenever its text changes.
+  policy first and add a consent banner.** Change the page's date in `lib/legal-dates.ts` whenever its text changes.
 
 - **Footer location line** is deliberately short ("Based in London, Ontario · Serving Canada, India & the
   Middle East", from `SITE.serviceArea`). Do not put the city list back: a site-wide city list adds no
@@ -472,6 +476,7 @@ device width). Then open the mobile menu and a reel popup.
 
 ## Changelog
 
+- 2026-12-11: Sitemap audit: every URL now has a real `lastmod` (git, posts.ts, legal-dates.ts), with a build guard.
 - 2026-12-11: Header dropdowns replaced by full-width mega menus after superside.com (client): Services in three
   columns with serif colour tabs; AI Products as a product grid; Our Work and Blog as three picture cards.
 - 2026-12-11: Blog redone to match superside.com/blog colours and layout (client), with real CC0 photo covers (AI images rejected) and seven new articles, in the site's blue theme.
