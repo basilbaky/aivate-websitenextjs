@@ -171,8 +171,8 @@ export function faqSchema(faqs: Faq[]) {
   };
 }
 
-/** One AI product page. The partner is credited as its creator; Aivate offers it. No price or rating is claimed. */
-export function productSchema({ name, path, category, description, partner }: { name: string; path: string; category: string; description: string; partner: { name: string; url: string } }) {
+/** One AI product page. Aivate is the provider; no creator, price or rating is claimed. */
+export function productSchema({ name, path, category, description }: { name: string; path: string; category: string; description: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -182,7 +182,6 @@ export function productSchema({ name, path, category, description, partner }: { 
     url: absoluteUrl(path),
     applicationCategory: "BusinessApplication",
     applicationSubCategory: category,
-    creator: { "@type": "Organization", name: partner.name, url: partner.url },
     provider: { "@id": ORG_ID },
   };
 }

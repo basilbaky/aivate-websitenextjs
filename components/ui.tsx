@@ -1,6 +1,7 @@
 // Building blocks for redesigned pages. All server components, no client JS.
 // Styling lives in app/aivate.css under the `av-` prefix.
 
+import Slider from "./Slider";
 import { PRODUCT_ICONS } from "@/lib/icons";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
@@ -8,7 +9,7 @@ import { ReelPlayer } from "@/components/ReelPlayer";
 import { StoryCursor } from "@/components/StoryCursor";
 import type { Faq } from "@/lib/seo";
 import type { Product, Reel, Service, Work } from "@/lib/catalog";
-import { REELS, WORK, PRODUCT_PARTNER } from "@/lib/catalog";
+import { REELS, WORK } from "@/lib/catalog";
 import { PLATFORM_ICONS, PLATFORM_WORDMARKS } from "@/lib/platform-icons";
 
 export function Arrow() {
@@ -488,40 +489,28 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
  *  short tagline; hover or focus swaps in the full summary (both stay in the HTML). */
 export function ProductRows({ products }: { products: Product[] }) {
   return (
-    <>
-      <ul className="av-products">
-        {products.map((p) => (
-          <li key={p.name}>
-            <a href={p.href}>
-              <span className="av-product-mark">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d={PRODUCT_ICONS[p.name]} />
-                </svg>
-              </span>
-              <strong>{p.name}</strong>
-              <span className="av-index">{p.category}</span>
-              <span className="av-product-text">
-                <span className="av-product-tagline">{p.tagline}</span>
-                <span className="av-product-summary">{p.summary}</span>
+    <Slider label="AI products">
+      {products.map((p) => (
+        <li key={p.name}>
+          <div className="av-product-card">
+            <span className="av-product-mark">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={PRODUCT_ICONS[p.name]} />
+              </svg>
+            </span>
+            <h3>{p.name}</h3>
+            <span className="av-index">{p.category}</span>
+            <p>{p.summary}</p>
+            <a className="av-product-more" href={p.href}>
+              Read more<span className="av-sr-only"> about {p.name}</span>
+              <span className="av-product-go">
+                <Arrow />
               </span>
             </a>
-          </li>
-        ))}
-        <li className="av-product-demo">
-          <a href="/contact">
-            <strong>See them in action</strong>
-            <Arrow />
-          </a>
+          </div>
         </li>
-      </ul>
-      <p className="av-product-partner">
-        In partnership with{" "}
-        <a href={PRODUCT_PARTNER.url} target="_blank" rel="noopener">
-          {PRODUCT_PARTNER.name}
-        </a>
-        , the team behind these products
-      </p>
-    </>
+      ))}
+    </Slider>
   );
 }
 

@@ -4,7 +4,7 @@
 import PageShell from "@/components/PageShell";
 import { HoverSelect } from "@/components/HoverSelect";
 import { Button, CtaBand, FaqList, Features, PageHero, SectionHead, SplitHead, TextLink } from "@/components/ui";
-import { PRODUCTS, PRODUCT_PARTNER } from "@/lib/catalog";
+import { PRODUCTS } from "@/lib/catalog";
 import { PRODUCT_CONTENT } from "@/lib/products";
 import { breadcrumbSchema, faqSchema, pageMetadata, productSchema } from "@/lib/seo";
 
@@ -27,7 +27,7 @@ export default function ProductPage({ slug }: { slug: string }) {
   return (
     <PageShell
       schema={[
-        productSchema({ name, path, category, description: c.description, partner: PRODUCT_PARTNER }),
+        productSchema({ name, path, category, description: c.description }),
         breadcrumbSchema(crumbs),
         faqSchema(c.faqs),
       ]}
@@ -104,13 +104,6 @@ export default function ProductPage({ slug }: { slug: string }) {
           <div style={{ marginTop: 48 }}>
             <Features items={c.steps} />
           </div>
-          <p className="av-lead" style={{ marginTop: 40 }}>
-            {name} is offered by Aivate in partnership with{" "}
-            <a href={PRODUCT_PARTNER.url} target="_blank" rel="noopener" className="av-link">
-              {PRODUCT_PARTNER.name}
-            </a>
-            , the team behind it.
-          </p>
         </div>
       </section>
 

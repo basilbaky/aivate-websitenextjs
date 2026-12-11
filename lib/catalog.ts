@@ -70,9 +70,6 @@ export const SERVICES: Service[] = [
   },
 ];
 
-/** The AI products are CloudNate's; Aivate offers them as a partner. Never call them "ours" or "built in-house". */
-export const PRODUCT_PARTNER = { name: "CloudNate", url: "https://cloudnate.com/" };
-
 export type Product = { name: string; href: string; category: string; tagline: string; summary: string };
 
 export const PRODUCTS: Product[] = [
@@ -81,49 +78,49 @@ export const PRODUCTS: Product[] = [
     tagline: "Instant answers from your own documents",
     href: "/products/cura",
     category: "AI knowledge assistant",
-    summary: "Turns scattered documents and tools into one AI assistant that gives accurate, cited answers in seconds.",
-  },
-  {
-    name: "VOCO",
-    tagline: "Speech into clean, translated text",
-    href: "/products/voco",
-    category: "Speech intelligence",
-    summary: "Transcribes, structures and translates speech in real time or from any audio file.",
-  },
-  {
-    name: "VOLT",
-    tagline: "One reliable number for every load",
-    href: "/products/volt",
-    category: "AI load measurement",
-    summary: "Measures every load in real time with AI-powered precision, so operations share one reliable number.",
-  },
-  {
-    name: "NOHO",
-    tagline: "Screen recordings become user guides",
-    href: "/products/noho",
-    category: "Documentation automation",
-    summary: "Turns a screen recording into polished user guides, onboarding manuals and knowledge-base articles.",
-  },
-  {
-    name: "SNIP",
-    tagline: "Finds the savings in your cloud bill",
-    href: "/products/snip",
-    category: "Cloud cost optimisation",
-    summary: "Scans AWS, Azure or Google Cloud and shows what to cut, resize or remove, and how much you will save.",
-  },
-  {
-    name: "CHMP",
-    tagline: "Pentest notes to final report, in one place",
-    href: "/products/chmp",
-    category: "Security testing workspace",
-    summary: "Keeps penetration-testing notes, evidence and the final report together in one tool.",
+    summary: "CURA transforms your organization’s scattered documents, tools, and knowledge into a single intelligent AI assistant that delivers accurate, cited, and contextual answers in seconds.",
   },
   {
     name: "RIVA",
     tagline: "Smart alerts from your existing cameras",
     href: "/products/riva",
     category: "AI video monitoring",
-    summary: "Watches the cameras you already have and alerts the right people when a moment needs them.",
+    summary: "RIVA turns the cameras you already own into a system that sees, understands, and acts — PPE, intrusion, queues, and vehicles — in real time.",
+  },
+  {
+    name: "VOCO",
+    tagline: "Speech into clean, translated text",
+    href: "/products/voco",
+    category: "Speech intelligence",
+    summary: "VOCO transforms spoken words into structured, searchable, and translatable intelligence — in real time or from any audio file. Built for teams where accuracy, speed, and clarity are non-negotiable.",
+  },
+  {
+    name: "NOHO",
+    tagline: "Screen recordings become user guides",
+    href: "/products/noho",
+    category: "Documentation automation",
+    summary: "Turn a simple screen recording into polished user guides, searchable knowledge bases, onboarding manuals, and enterprise-ready documentation automatically.",
+  },
+  {
+    name: "CHMP",
+    tagline: "Pentest notes to final report, in one place",
+    href: "/products/chmp",
+    category: "Security testing workspace",
+    summary: "CHMP brings scanning, notes, screenshots, and report writing into one security workbench, instead of separate tools and endless copy-paste.",
+  },
+  {
+    name: "VOLT",
+    tagline: "One reliable number for every load",
+    href: "/products/volt",
+    category: "AI load measurement",
+    summary: "Manual measurement slows you down. Inconsistent data costs you money. VOLT replaces both with real-time, AI-powered precision — giving you complete control over every load that moves through your operations.",
+  },
+  {
+    name: "SNIP",
+    tagline: "Finds the savings in your cloud bill",
+    href: "/products/snip",
+    category: "Cloud cost optimisation",
+    summary: "Scans your AWS, Azure, or GCP account and tells you what you can cut, resize, or remove — and how much money you’ll save.",
   },
 ];
 
@@ -165,7 +162,7 @@ export const WORK: Work[] = [
   work("pnj-automobiles", "PNJ Automobiles", "Automotive", "Brand identity, website, uniforms, signage", "#1B2F5E"),
   work("la-pizza-pasta", "La Pizza & Pasta", "Food & beverage", "Brand identity, website, packaging, storefront", "#A3231B"),
   work("wealth-pulse", "Wealth Pulse", "Financial services", "Brand identity, website, print, signage", "#1C2A4A"),
-  work("clean-monkey", "Clean Monkey Auto Spa", "Automotive services", "Brand identity, fleet graphics, website", "#2E5A2A"),
+  work("clean-monkey", "Clean Monkey Auto Spa", "Automotive services", "Brand identity, fleet graphics", "#2E5A2A"),
   work("nimitique", "Nimitique", "Fashion & jewellery", "Brand identity, packaging, website, storefront", "#16130F"),
   work("weave-world", "Weave World", "Medical apparel", "Brand identity, packaging, e-commerce", "#1C5F8C"),
   work("sj-edusolutions", "SJ EduSolutions", "Education", "Corporate identity, print, signage", "#1D3557"),
@@ -175,8 +172,8 @@ export const WORK: Work[] = [
   work("miracle-cnc", "Miracle CNC Shop", "Manufacturing", "Brand identity, website, signage", "#6E4A0E"),
   work("mattress-hut", "Mattress Hut", "Mattress wholesale", "Branding, packaging, vehicle livery", "#A11B1B"),
   // From its reel (no brand collage): images built by the STILLS step in scripts/optimize-videos.mjs.
-  work("atlantic-shades", "Atlantic Shades", "Window blinds & shades", "Social media, video reels", "#3A3128"),
-  work("capital-enterprises", "Capital Enterprises", "Construction", "Social media, video reels", "#1F2A3A"),
+  work("atlantic-shades", "Atlantic Shades", "Window blinds & shades", "Website, social media, SEO, video reels", "#3A3128"),
+  work("capital-enterprises", "Capital Enterprises", "Construction", "Website, social media, SEO, video reels", "#1F2A3A"),
 ];
 
 export type Website = {
@@ -193,7 +190,8 @@ export type Website = {
   work?: string;
 };
 
-/** Live client websites by Aivate, listed on /portfolio#websites. Check a link works before adding it. */
+/** Live client websites by Aivate, in the order the client wants them shown on /portfolio.
+ * Check a link works before adding it. */
 export const WEBSITES: Website[] = [
   {
     name: "Red Rabbit Learning Services",
@@ -204,6 +202,32 @@ export const WEBSITES: Website[] = [
     summary: "A website for leadership programs, talent assessment and executive coaching.",
   },
   {
+    name: "Neeraavi",
+    shot: "/images/sites/neeraavi.webp",
+    url: "https://neeraavi.com/",
+    industry: "Craft spirits e-commerce",
+    location: "Canada",
+    summary: "An age-gated brand website and online shop for a Kerala-inspired Canadian spirit.",
+  },
+  {
+    name: "La Pizza & Pasta",
+    shot: "/images/sites/la-pizza-pasta.webp",
+    work: "la-pizza-pasta",
+    url: "https://lapizzaandpasta.ca/",
+    industry: "Restaurant",
+    location: "Oshawa, Ontario",
+    summary: "A restaurant website with the menu, catering and online ordering.",
+  },
+  {
+    name: "Weave World",
+    shot: "/images/sites/weave-world.webp",
+    work: "weave-world",
+    url: "https://weaveworld.ca/",
+    industry: "Medical scrubs e-commerce",
+    location: "Canada",
+    summary: "An online store selling medical scrubs to nurses and healthcare workers across Canada.",
+  },
+  {
     name: "BK Auto Spa",
     shot: "/images/sites/bk-auto-spa.webp",
     url: "https://bkautospa.ca/",
@@ -212,13 +236,29 @@ export const WEBSITES: Website[] = [
     summary: "A car detailing website with service pages, pricing and booking for London and Stratford drivers.",
   },
   {
-    name: "Clean Monkey Auto Spa",
-    shot: "/images/sites/clean-monkey.webp",
-    work: "clean-monkey",
-    url: "https://www.cleanmonkeyautospa.ca/",
-    industry: "Car detailing",
+    name: "Mattress Matters",
+    shot: "/images/sites/mattress-matters.webp",
+    work: "mattress-matters",
+    url: "https://mattressmattersoshawa.com/",
+    industry: "Mattress & furniture store",
     location: "Oshawa, Ontario",
-    summary: "A car detailing website with service pages, a work gallery and online appointment booking.",
+    summary: "An online catalogue of mattresses, beds, sofas and dining furniture.",
+  },
+  {
+    name: "Kloth Fashion Store",
+    shot: "/images/sites/kloth.webp",
+    work: "kloth",
+    // http on purpose: the site's HTTPS certificate does not cover this domain (checked 2026-12-11).
+    url: "http://klothfashionstore.com/",
+    industry: "Fashion retail",
+    summary: "An online home for a fashion store built around personal style.",
+  },
+  {
+    name: "Etherlight Visuals",
+    shot: "/images/sites/etherlight.webp",
+    url: "https://etherlightvisuals.com/",
+    industry: "Real estate photography",
+    summary: "A portfolio website for property photography, video tours, drone media and 3D scans.",
   },
   {
     name: "Bethel Cleaning",
@@ -237,33 +277,6 @@ export const WEBSITES: Website[] = [
     summary: "A website for flooring installation, home renovation and exterior upgrade services.",
   },
   {
-    name: "Weave World",
-    shot: "/images/sites/weave-world.webp",
-    work: "weave-world",
-    url: "https://weaveworld.ca/",
-    industry: "Medical scrubs e-commerce",
-    location: "Canada",
-    summary: "An online store selling medical scrubs to nurses and healthcare workers across Canada.",
-  },
-  {
-    name: "La Pizza & Pasta",
-    shot: "/images/sites/la-pizza-pasta.webp",
-    work: "la-pizza-pasta",
-    url: "https://lapizzaandpasta.ca/",
-    industry: "Restaurant",
-    location: "Oshawa, Ontario",
-    summary: "A restaurant website with the menu, catering and online ordering.",
-  },
-  {
-    name: "Mattress Matters",
-    shot: "/images/sites/mattress-matters.webp",
-    work: "mattress-matters",
-    url: "https://mattressmattersoshawa.com/",
-    industry: "Mattress & furniture store",
-    location: "Oshawa, Ontario",
-    summary: "An online catalogue of mattresses, beds, sofas and dining furniture.",
-  },
-  {
     name: "Dreams Driving School",
     shot: "/images/sites/dreams-driving.webp",
     url: "https://dreamsdrivingschool.ca/",
@@ -272,45 +285,21 @@ export const WEBSITES: Website[] = [
     summary: "A driving school website with courses, road test preparation and enrolment.",
   },
   {
-    name: "Neeraavi",
-    shot: "/images/sites/neeraavi.webp",
-    url: "https://neeraavi.com/",
-    industry: "Craft spirits e-commerce",
-    location: "Canada",
-    summary: "An age-gated brand website and online shop for a Kerala-inspired Canadian spirit.",
-  },
-  {
     name: "ADMA Property Management",
     shot: "/images/sites/adma.webp",
     url: "https://admapm.com/",
     industry: "Property management",
     summary: "A website for long-term and short-term rental management services for property owners.",
   },
-  {
-    name: "Etherlight Visuals",
-    shot: "/images/sites/etherlight.webp",
-    url: "https://etherlightvisuals.com/",
-    industry: "Real estate photography",
-    summary: "A portfolio website for property photography, video tours, drone media and 3D scans.",
-  },
-  {
-    name: "Kloth Fashion Store",
-    shot: "/images/sites/kloth.webp",
-    work: "kloth",
-    // http on purpose: the site's HTTPS certificate does not cover this domain (checked 2026-12-11).
-    url: "http://klothfashionstore.com/",
-    industry: "Fashion retail",
-    summary: "An online home for a fashion store built around personal style.",
-  },
 ];
 
-/** The large projects at the top of /portfolio: clients where we did both the brand work and the website.
- *  `tall` is the height of public/images/sites/<slug>-tall.webp. */
-export const FEATURED: { slug: string; tall: number }[] = [
-  { slug: "weave-world", tall: 1603 },
+/** The large projects at the top of /portfolio, by screenshot slug (public/images/sites/<slug>.webp).
+ *  `tall` is the height of <slug>-tall.webp; without it the row shows the first screen only. */
+export const FEATURED: { slug: string; tall?: number }[] = [
+  { slug: "red-rabbit" },
+  { slug: "neeraavi" },
   { slug: "la-pizza-pasta", tall: 1800 },
-  { slug: "clean-monkey", tall: 1790 },
-  { slug: "mattress-matters", tall: 1745 },
+  { slug: "weave-world", tall: 1603 },
 ];
 
 export type Reel = {

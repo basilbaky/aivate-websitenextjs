@@ -4066,10 +4066,9 @@ html:has(.av-reel-dialog[open]) {
   background: var(--av-navy-2);
 }
 
-/* AI products: all seven in one view (4 x 2; the eighth cell is the demo link). The block marks
-   the CloudNate partnership by blending both brands: Aivate navy and royal, lit by CloudNate's
-   coral and amber from the top right. White cards alternate blue and warm icon tiles.
-   Hover/focus lifts the card and swaps the tagline for the full summary in the same box. */
+/* AI products: a sideways slider of tall cards with clickable dots (components/Slider.tsx):
+   three per screen, two on tablets, one on phones. Aivate navy and royal, lit by coral and amber
+   from the top right. White cards fill with coral on hover; "Read more" covers the whole card. */
 .av-product-section {
   padding-block: clamp(32px, 5vh, 88px);
   color: #fff;
@@ -4083,18 +4082,6 @@ html:has(.av-reel-dialog[open]) {
 }
 .av-product-section .av-lead {
   color: rgba(255, 255, 255, 0.85);
-}
-.av .av-product-partner {
-  margin-top: clamp(16px, 2.5vh, 28px);
-  text-align: center;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.9);
-}
-.av .av-product-partner a {
-  color: #ffc58a;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .av-product-section .av-head,
 .av-product-section .av-head-split {
@@ -4110,12 +4097,21 @@ html:has(.av-reel-dialog[open]) {
   font-size: clamp(1.8rem, 3vw, 2.7rem);
 }
 .av-products {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 24px);
+  --gap: clamp(14px, 1.8vw, 24px);
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.av-products::-webkit-scrollbar {
+  display: none;
 }
 .av-products > li {
   display: grid;
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  scroll-snap-align: start;
   --accent: #0b5bd8;
 }
 .av-products > li:nth-child(2) {
@@ -4136,146 +4132,165 @@ html:has(.av-reel-dialog[open]) {
 .av-products > li:nth-child(7) {
   --accent: #d23a2a;
 }
-.av .av-products a {
+.av-product-card {
+  position: relative;
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
-  column-gap: 14px;
-  align-content: start;
-  padding: clamp(18px, 1.8vw, 26px);
-  border-radius: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  min-height: clamp(340px, 52svh, 440px);
+  padding: clamp(24px, 2.6vw, 36px);
+  border-radius: 24px;
   background: #fff;
   color: var(--av-ink);
-  transition: translate 0.25s;
 }
 .av-product-mark {
-  grid-row: 1 / span 2;
-  align-self: center;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 22px;
+  border-radius: 16px;
   background: var(--accent);
   color: #fff;
 }
 .av-product-mark svg {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.av-products strong {
-  align-self: end;
+.av-product-card h3 {
   font-family: var(--av-font-head);
-  font-weight: 500;
-  font-size: 1.5rem;
+  font-weight: 600;
+  font-size: 1.9rem;
   line-height: 1.15;
 }
 .av-products .av-index {
-  align-self: start;
-  font-size: 0.66rem;
-  line-height: 1.35;
+  margin-top: 6px;
+  font-size: 0.7rem;
   text-transform: uppercase;
   color: var(--accent);
 }
-.av-product-text {
-  grid-column: 1 / -1;
-  display: grid;
-  margin-top: 18px;
-}
-.av-product-text > span {
-  grid-area: 1 / 1;
-  transition: opacity 0.25s;
-}
-.av-product-tagline {
-  font-size: 1.1rem;
-  line-height: 1.4;
-}
-.av-product-summary {
-  font-size: 0.86rem;
-  line-height: 1.5;
+.av-product-card p {
+  align-self: end;
+  margin: 28px 0 24px;
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--av-ink-2);
-  opacity: 0;
+}
+.av .av-product-more {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+}
+.av-product-go {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #c2500f;
+  color: #fff;
+}
+/* The link's hit area covers the whole card. */
+.av-product-more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
 }
 @media (hover: hover) {
-  .av .av-products a:hover {
-    translate: 0 -6px;
+  .av-product-card:hover {
+    background: linear-gradient(165deg, #c4501c, #a92a1c);
+    color: #fff;
   }
-  .av-products a:hover .av-product-tagline {
-    opacity: 0;
+  .av-product-card:hover :is(p, .av-index) {
+    color: #fff;
   }
-  .av-products a:hover .av-product-summary {
-    opacity: 1;
-  }
-}
-.av-products a:focus-visible .av-product-tagline {
-  opacity: 0;
-}
-.av-products a:focus-visible .av-product-summary {
-  opacity: 1;
-}
-.av .av-products a:focus-visible {
-  outline-color: #fff;
-}
-.av .av-products .av-product-demo a {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  background: linear-gradient(135deg, #ffc58a, #f08a4b);
-  color: var(--av-ink);
-}
-.av-products .av-product-demo strong {
-  align-self: start;
-  max-width: 8em;
-}
-.av-product-demo .av-arrow {
-  justify-self: end;
-}
-@media (max-width: 960px) {
-  .av-products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .av-product-card:hover .av-product-mark,
+  .av-product-card:hover .av-product-go {
+    background: #fff;
+    color: #a92a1c;
   }
 }
-/* Phones: icon, name and category only, so the whole set still fits one screen. */
-@media (max-width: 600px) {
-  .av-products {
-    gap: 10px;
+.av .av-product-more:focus-visible {
+  outline: 0;
+}
+.av-product-more:focus-visible::after {
+  outline: 2px solid var(--av-royal);
+  outline-offset: -6px;
+}
+.av-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 28px;
+  margin-top: 18px;
+}
+.av-dots button {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.av-dots button::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.av-dots button[aria-current="true"] {
+  min-width: 44px;
+}
+.av-dots button[aria-current="true"]::before {
+  width: 32px;
+  background: #fff;
+}
+.av-dots button:focus-visible {
+  outline: 2px solid #fff;
+}
+/* Short laptop screens: tighter, so heading, cards and dots fit in one view. */
+@media (min-width: 961px) and (max-height: 760px) {
+  .av-product-section {
+    padding-block: 18px;
   }
-  .av .av-products a {
-    grid-template-columns: 36px minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    column-gap: 10px;
-    align-content: center;
-    padding: 12px;
-    border-radius: 14px;
+  .av-product-section .av-head {
+    margin-bottom: 20px;
+  }
+  .av-product-card {
+    min-height: 0;
+    padding: 22px 28px;
   }
   .av-product-mark {
-    grid-row: 1;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 12px;
   }
-  .av-product-mark svg {
-    width: 20px;
-    height: 20px;
+  .av-product-card p {
+    margin: 18px 0 16px;
   }
-  .av-products strong {
-    align-self: center;
-    font-size: 1.15rem;
+  .av-dots {
+    margin-top: 10px;
   }
-  .av-products .av-index {
-    grid-column: 1 / -1;
-    margin-top: 8px;
+}
+@media (max-width: 960px) {
+  .av-products > li {
+    flex-basis: calc((100% - var(--gap)) / 2);
   }
-  .av-product-text,
-  .av-product-section .av-lead {
-    display: none;
-  }
-  .av .av-products .av-product-demo a {
-    grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 600px) {
+  .av-products > li {
+    flex-basis: 100%;
   }
 }
 
@@ -4800,6 +4815,72 @@ html:has(.av-reel-dialog[open]) {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+/* Laptops: the whole hero, jump menu and button included, fits in one screen. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .av-pf-hero {
+    padding-block: 20px 24px;
+  }
+  .av-pf-hero-grid {
+    align-items: center;
+  }
+  .av-pf-hero .av-crumbs ol {
+    margin-bottom: 10px;
+  }
+  .av .av-pf-stats {
+    margin-bottom: 18px;
+  }
+  .av-pf-stats li {
+    gap: 4px;
+    padding: 10px 14px 14px;
+    border-radius: 14px;
+  }
+  .av-pf-stats svg {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+  }
+  .av-pf-stats strong {
+    font-size: 2.2rem;
+  }
+  .av-pf-stats li > span {
+    font-size: 0.69rem;
+  }
+  .av-pf-hero .av-display {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+  }
+  .av-pf-hero .av-lead {
+    margin-top: 10px;
+    font-size: 0.98rem;
+  }
+  .av .av-pf-jumps ul {
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .av .av-pf-jumps a {
+    padding: 5px 12px;
+    font-size: 0.82rem;
+  }
+  .av-pf-hero .av-actions {
+    margin-top: 16px;
+  }
+  .av-pf-show {
+    padding-top: 0;
+  }
+  /* Sized to the text column beside it, so neither side leaves a gap. */
+  .av-pf-stack {
+    width: 100%;
+    max-width: min(480px, calc((100svh - var(--av-header-h, 80px) - 120px) / 0.9));
+    margin-inline: auto;
+  }
+  .av .av-pf-picks {
+    gap: 8px;
+    margin-top: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .av-roll i::before,
   .av-pf-stats li::after {
@@ -4912,6 +4993,58 @@ html:has(.av-reel-dialog[open]) {
 }
 .av-pf-brand img {
   object-fit: cover;
+}
+
+.av .av-pf-jumps ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.av .av-pf-jumps a {
+  display: inline-flex;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.9rem;
+}
+.av .av-pf-jumps a:hover,
+.av .av-pf-jumps a:focus-visible {
+  border-color: var(--av-spark);
+  background: var(--av-spark);
+  color: var(--av-ink);
+}
+#featured,
+#reels,
+#logos,
+#branding,
+#clients {
+  scroll-margin-top: var(--av-header-h, 80px);
+}
+
+.av .av-pf-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.av-pf-logos li {
+  display: grid;
+  place-items: center;
+  padding: 20px 18px;
+  border-radius: var(--av-radius-tile);
+  background: #fff;
+}
+.av-pf-logos img {
+  width: 100%;
+  height: auto;
 }
 
 .av .av-pf-grid,

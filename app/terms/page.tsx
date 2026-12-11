@@ -55,7 +55,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           The website and its content, including text, design, graphics, logos and code, belong to Aivate or its licensors and are protected by copyright and trademark law.
-          The AI products CURA, VOCO, VOLT, NOHO, SNIP, CHMP and RIVA and their names belong to our partner CloudNate.
+          The AI products CURA, RIVA, VOCO, NOHO, CHMP, VOLT and SNIP and their names belong to their respective owners.
           Client names and logos shown in our work belong to their owners.
         </p>
         <p>

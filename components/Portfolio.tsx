@@ -9,7 +9,9 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 const siteFor = (slug: string) => WEBSITES.find((w) => w.work === slug);
 const place = (s: { industry: string; location?: string }) => [s.industry, s.location].filter(Boolean).join(" · ");
 
-export const featuredSlugs = FEATURED.map((f) => f.slug);
+const shotFor = (slug: string) => WEBSITES.find((w) => w.shot === `/images/sites/${slug}.webp`)!;
+
+export const featuredSites = FEATURED.map((f) => shotFor(f.slug));
 
 /** A browser window around a screenshot. With `link`, the whole window opens the live site. */
 function Browser({ url, link, children }: { url: string; link?: { label: string; pick: string }; children: React.ReactNode }) {
@@ -71,9 +73,9 @@ export function HeroStats({ items }: { items: { value: string; label: string; ic
 
 /** One line icon per hero site (24px grid, stroked in currentColor). */
 const HERO_SITES = [
-  { name: "BK Auto Spa", icon: "M5 17H3v-5l2-5h14l2 5v5h-2M7 17h10M3 12h18M7 17a2 2 0 1 1-4 0M21 17a2 2 0 1 1-4 0" },
-  { name: "Neeraavi", icon: "M10 3h4M10.500 3v5L8 11.500V21h8v-9.500L13.500 8V3M8 15h8" },
   { name: "Red Rabbit Learning Services", label: "Red Rabbit", icon: "M2 9l10-5 10 5-10 5ZM6 11.500V17c3 3 9 3 12 0v-5.500M22 9v6" },
+  { name: "Neeraavi", icon: "M10 3h4M10.500 3v5L8 11.500V21h8v-9.500L13.500 8V3M8 15h8" },
+  { name: "BK Auto Spa", icon: "M5 17H3v-5l2-5h14l2 5v5h-2M7 17h10M3 12h18M7 17a2 2 0 1 1-4 0M21 17a2 2 0 1 1-4 0" },
 ];
 
 /** Hero websites: three stacked browser windows, each a link to the live site. Hovering a window, or
@@ -122,18 +124,19 @@ export function FeaturedProjects() {
   return (
     <div className="av-pf-features">
       {FEATURED.map(({ slug, tall }) => {
-        const work = WORK.find((w) => w.slug === slug)!;
-        const site = siteFor(slug)!;
+        const site = shotFor(slug);
+        const work = WORK.find((w) => w.slug === site.work);
+        const name = work?.client ?? site.name;
         return (
           <article className="av-pf-feature" id={slug} key={slug}>
-            <div className="av-pf-stage" style={{ background: work.tone }}>
+            <div className="av-pf-stage" style={{ background: work?.tone ?? "var(--av-navy-2)" }}>
               <Browser url={site.url}>
-                <div className="av-pf-scroll">
+                <div className={tall ? "av-pf-scroll" : "av-pf-thumb"}>
                   <Image
-                    src={site.shot.replace(".webp", "-tall.webp")}
-                    alt={`${work.client} website designed and built by Aivate Technologies`}
+                    src={tall ? site.shot.replace(".webp", "-tall.webp") : site.shot}
+                    alt={`${name} website designed and built by Aivate Technologies`}
                     width={800}
-                    height={tall}
+                    height={tall ?? 500}
                     sizes="(max-width: 900px) 90vw, 600px"
                   />
                 </div>
@@ -141,22 +144,24 @@ export function FeaturedProjects() {
             </div>
             <div className="av-pf-copy">
               <p className="av-pf-meta">{place(site)}</p>
-              <h3>{work.client}</h3>
+              <h3>{name}</h3>
               <p className="av-lead">{site.summary}</p>
               <h4>What we delivered</h4>
               <ul className="av-pf-tags">
-                {work.scope.split(", ").map((t) => (
+                {(work?.scope ?? "Website design & development").split(", ").map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-              <div className="av-pf-brand">
-                <Image
-                  src={work.image}
-                  alt={`${work.client} brand identity designed by Aivate Technologies`}
-                  fill
-                  sizes="(max-width: 900px) 90vw, 440px"
-                />
-              </div>
+              {work && (
+                <div className="av-pf-brand">
+                  <Image
+                    src={work.image}
+                    alt={`${work.client} brand identity designed by Aivate Technologies`}
+                    fill
+                    sizes="(max-width: 900px) 90vw, 440px"
+                  />
+                </div>
+              )}
               <a className="av-btn" href={site.url} target="_blank" rel="noopener">
                 Visit {host(site.url)} ↗
               </a>
@@ -215,6 +220,20 @@ export function BrandGrid({ work }: { work: Work[] }) {
           <p className="av-pf-meta">{w.industry}</p>
           <h3>{w.client}</h3>
           <p>{w.scope}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Logos on white tiles, only for clients whose scope says we did the logo or identity. */
+export function LogoGrid() {
+  const logos = WORK.filter((w) => /logo|identity|branding/i.test(w.scope));
+  return (
+    <ul className="av-pf-logos">
+      {logos.map((w) => (
+        <li key={w.slug}>
+          <Image src={w.logo} alt={`${w.client} logo designed by Aivate Technologies`} width={400} height={140} sizes="180px" />
         </li>
       ))}
     </ul>

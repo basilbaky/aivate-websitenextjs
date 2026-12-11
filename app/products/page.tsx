@@ -1,13 +1,13 @@
 import PageShell from "@/components/PageShell";
 import { Button, CtaBand, Features, PageHero, ProductRows, SplitHead } from "@/components/ui";
-import { PRODUCT_PARTNER, PRODUCTS } from "@/lib/catalog";
+import { PRODUCTS } from "@/lib/catalog";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "AI Products: CURA, VOCO, VOLT, SNIP & More",
   description:
-    "CloudNate AI products from Aivate Technologies: knowledge assistant, speech intelligence, documentation, cloud cost, security testing and video monitoring.",
+    "AI products from Aivate Technologies: knowledge assistant, speech intelligence, documentation, cloud cost, security testing and video monitoring.",
   path: "/products",
   keywords: ["AI products", "AI knowledge assistant", "speech to text AI", "cloud cost optimisation tool", "AI video monitoring"],
 });
@@ -24,7 +24,6 @@ const productSchema = {
       applicationCategory: "BusinessApplication",
       description: p.summary,
       url: absoluteUrl(p.href),
-      creator: { "@type": "Organization", name: PRODUCT_PARTNER.name, url: PRODUCT_PARTNER.url },
     },
   })),
 };
@@ -35,7 +34,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="AI products"
         title="AI that solves real problems"
-        intro="Seven AI products for knowledge, speech, documentation, cloud cost, security and video, built by our partner CloudNate. Use them as they are or ask us about tailoring them to your data and systems."
+        intro="Seven AI products for knowledge, speech, documentation, cloud cost, security and video. Use them as they are or ask us about tailoring them to your data and systems."
         crumbs={[{ name: "AI Products", path: "/products" }]}
       >
         <div className="av-actions">
@@ -54,7 +53,7 @@ export default function ProductsPage() {
           <SplitHead
             eyebrow="Custom AI"
             title="Need something specific?"
-            intro="Working with CloudNate, we can adapt these products to your documents, systems and security rules, which is faster than starting from scratch."
+            intro="We can adapt these products to your documents, systems and security rules, which is faster than starting from scratch."
           />
           <Features
             cols={3}

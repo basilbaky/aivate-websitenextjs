@@ -105,7 +105,7 @@ export const navLeft: NavItem[] = [
     menu: {
       heading: "Recent work",
       all: { label: "View all work", href: "/portfolio" },
-      features: ["weave-world", "la-pizza-pasta", "clean-monkey"].map(workFeature),
+      features: ["weave-world", "la-pizza-pasta", "mattress-matters"].map(workFeature),
     },
   },
 ];
