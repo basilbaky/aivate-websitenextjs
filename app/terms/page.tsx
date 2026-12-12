@@ -8,7 +8,7 @@ const UPDATED = LEGAL_UPDATED["/terms"];
 export const metadata = pageMetadata({
   title: "Terms of Use",
   description:
-    "The terms for using the Aivate Technologies website: content and intellectual property, acceptable use, AI product information, liability and governing law (Ontario, Canada).",
+    "Terms for using the Aivate Technologies website: intellectual property, acceptable use, AI product information, liability and Ontario governing law.",
   path: "/terms",
 });
 

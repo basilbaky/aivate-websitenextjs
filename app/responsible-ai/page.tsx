@@ -8,7 +8,7 @@ const UPDATED = LEGAL_UPDATED["/responsible-ai"];
 export const metadata = pageMetadata({
   title: "Responsible AI Policy",
   description:
-    "How Aivate Technologies, an AI-driven marketing agency, uses AI: human review of all work, client data protection, transparency about AI content, and fair, lawful advertising.",
+    "How Aivate Technologies uses AI: human review of all work, client data protection, transparency about AI content, and fair, lawful advertising.",
   path: "/responsible-ai",
 });
 

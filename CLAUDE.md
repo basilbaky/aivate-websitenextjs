@@ -169,6 +169,7 @@ explicitly: a first pass with dark gradients and image collages was rejected as 
 - **Buttons:** flat solid pills (`.av-btn`: ink fill, royal on hover), outlined `.av-btn-ghost`,
   white `.av-btn-light` on coloured blocks. **No gradients, no shadows, no arrows in buttons.**
   (A gradient with background-size caused a dark sliver on the old button. Do not reintroduce it.)
+- **Mobile drawer** is rendered only while open (keeps ~30 duplicate links and ~60 elements out of every page).
 - **Header:** logo LEFT, nav centred (`auto 1fr auto` grid), "Book a call" + "Contact" pills right.
   The client asked for the logo on the left; it was centred at first.
 - **Mega menus** (after superside.com, client reference): full-width panel under the header, page behind dimmed and
@@ -333,6 +334,13 @@ days" and per-camera pricing (RIVA FAQ) are true.
   spa 201K / 2.24M; hair salon 301K / 450K; dentist 246K / 450K; plumber 49.5K / 135K;
   accountant 9.9K / 4.4K. (UAE not fetched: out of OpenSEO credits.)
   People say "advertising" / "Google Ads", not "paid ads", when searching for an agency.
+- Meta descriptions: about 140-155 characters (audit tools fail anything wider than ~920px).
+- **Security headers** are set for every route in `next.config.ts`. The CSP does not restrict scripts or styles (static Next
+  pages need inline ones) but does limit `form-action`: a new form endpoint must be added there.
+- **Home audit (SEOmator, 2026-12-11)**, findings deliberately left: inline JS / page weight / text-to-HTML ratio (Next's
+  page data; the page is ~40KB compressed), compression and snippet blocking (false positives on the live site), image
+  dimensions and lazy loading (`fill` images and closed menu images), video captions, E-E-A-T items (need real people,
+  reviews and certifications from the client).
 - `sitemap.xml` lists only indexable routes. Add new routes to `app/sitemap.ts` **and** to `SOURCES` in
   `scripts/sitemap-dates.mjs`.
 - **Sitemap lastmod = real content change date; never new Date()/now(); no date → omit tag.** Page dates come from git
@@ -743,4 +751,6 @@ device width). Then open the mobile menu and a reel popup.
 - 2026-12-11: CURA and RIVA rebuilt with the product owner's full text, artwork redrawn in Aivate blues, FAQs and schema (client).
 - 2026-12-11: CURA and RIVA copy rewritten in Aivate's own words for SEO; unverified figures removed (client).
 - 2026-12-11: Two blog guides added for CURA and RIVA, linked both ways (client).
+- 2026-12-12: SEO audit fixes: security headers, shorter meta descriptions, drawer rendered only when open, no empty
+  reel-popup heading, social links carry text.
 - 2026-12-11: Mobile header: Book a call and the menu button now sit at the right edge (grid-column 3) instead of next to the logo.

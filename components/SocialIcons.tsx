@@ -34,8 +34,9 @@ export function SocialLinks({ className = "av-social" }: { className?: string })
     <ul className={className}>
       {SITE.social.map((s) => (
         <li key={s.network}>
-          <a href={s.href} target="_blank" rel="noopener noreferrer me" aria-label={`Aivate Technologies on ${s.label}`}>
+          <a href={s.href} target="_blank" rel="noopener noreferrer me">
             <SocialIcon network={s.network} />
+            <span className="av-sr-only">Aivate Technologies on {s.label}</span>
           </a>
         </li>
       ))}

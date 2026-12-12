@@ -8,7 +8,7 @@ import { SITE, absoluteUrl } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Contact Us: Book a Free Strategy Call",
   description:
-    "Contact Aivate Technologies in London, Ontario or Kochi, India. Email info@aivatetech.com or call +1 (226) 980-7754 to book a free strategy call about your website, marketing, cloud or AI project.",
+    "Contact Aivate Technologies in London, Ontario or Kochi, India. Email info@aivatetech.com or call +1 (226) 980-7754 to book a free strategy call.",
   path: "/contact",
   keywords: ["contact Aivate Technologies", "web development quote", "digital marketing agency contact", "London Ontario IT company"],
 });

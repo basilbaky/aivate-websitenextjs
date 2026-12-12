@@ -21,7 +21,7 @@ import { SITE } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "About Us: Technology & Digital Growth Company",
   description:
-    "Meet Aivate Technologies: an AI-driven growth agency in London, Ontario and Kochi, India. We use AI to deliver websites, SEO, paid ads, automation, cloud and ERP solutions that help businesses grow.",
+    "Meet Aivate Technologies, an AI-driven growth agency in London, Ontario and Kochi, India, building websites, SEO, paid ads, automation, cloud and ERP.",
   path: "/about",
   keywords: ["about Aivate Technologies", "technology company London Ontario", "IT company Kochi", "digital agency Canada India"],
 });

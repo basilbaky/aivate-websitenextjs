@@ -18,7 +18,17 @@ const nextConfig: NextConfig = {
   async headers() {
     // 30 days: file names are not content-hashed, so a re-optimised image keeps its URL.
     const month = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
+    // Security headers for every response (HSTS is added by the host). The CSP deliberately does not
+    // restrict scripts or styles: prerendered Next pages need inline ones.
+    const security = [
+      { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formspree.io" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+    ];
     return [
+      { source: "/:path*", headers: security },
       { source: "/images/:path*", headers: month },
       { source: "/assets/:path*", headers: month },
       { source: "/videos/:path*", headers: month },
