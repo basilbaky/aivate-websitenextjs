@@ -754,3 +754,4 @@ device width). Then open the mobile menu and a reel popup.
 - 2026-12-12: SEO audit fixes: security headers, shorter meta descriptions, drawer rendered only when open, no empty
   reel-popup heading, social links carry text.
 - 2026-12-11: Mobile header: Book a call and the menu button now sit at the right edge (grid-column 3) instead of next to the logo.
+- 2026-12-12: YouTube channel added to `SITE.social` (footer, mobile menu, contact page, `sameAs` schema, llms.txt).
