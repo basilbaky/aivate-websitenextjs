@@ -173,33 +173,39 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Filled only when open: its links repeat the header bar and footer, and would add ~60 elements
+          and ~30 duplicate links to every page. */}
       <div id="av-drawer" className="av-drawer" hidden={!open}>
-        <ul>
-          {mainNav.map((item) => (
-            <li key={item.label}>
-              <a href={item.href} aria-current={isActive(item, path) ? "page" : undefined}>
-                {item.label}
-              </a>
-              {item.children && (
-                <ul>
-                  {item.children.map((c) => (
-                    <li key={c.href}>
-                      <a href={c.href}>{c.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-        <a href="/contact" className="av-btn">
-          Book a free strategy call
-        </a>
-        <p className="av-drawer-meta">
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          <a href={SITE.phone.href}>{SITE.phone.display}</a>
-        </p>
-        <SocialLinks />
+        {open && (
+          <>
+            <ul>
+              {mainNav.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} aria-current={isActive(item, path) ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                  {item.children && (
+                    <ul>
+                      {item.children.map((c) => (
+                        <li key={c.href}>
+                          <a href={c.href}>{c.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <a href="/contact" className="av-btn">
+              Book a free strategy call
+            </a>
+            <p className="av-drawer-meta">
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <a href={SITE.phone.href}>{SITE.phone.display}</a>
+            </p>
+            <SocialLinks />
+          </>
+        )}
       </div>
     </header>
   );

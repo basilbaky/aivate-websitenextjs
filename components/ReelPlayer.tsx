@@ -98,9 +98,12 @@ export function ReelPlayer() {
           <div className="av-reel-head">
             <div>
               <span className="av-reel-head-industry">{open?.industry}</span>
-              <h2 id="av-reel-dialog-name" className="av-reel-head-name">
-                {open?.client}
-              </h2>
+              {/* Only while open: an always-present, empty heading is flagged by SEO and accessibility tools. */}
+              {open && (
+                <h2 id="av-reel-dialog-name" className="av-reel-head-name">
+                  {open.client}
+                </h2>
+              )}
             </div>
             <button type="button" className="av-reel-close" onClick={close} aria-label="Close video">
               <svg viewBox="0 0 16 16" aria-hidden="true">

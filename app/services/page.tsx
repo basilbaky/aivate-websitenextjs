@@ -7,7 +7,7 @@ import { breadcrumbSchema, faqSchema, pageMetadata, serviceListSchema } from "@/
 export const metadata = pageMetadata({
   title: "AI, SEO, Web Design & Advertising Services",
   description:
-    "Explore Aivate Technologies services: AI solutions and automation, website design and development, SEO, AEO and GEO, paid ads and social media marketing, cloud solutions and ERP implementation.",
+    "Aivate Technologies services: AI automation, web design and development, SEO, AEO and GEO, paid ads and social media, cloud and ERP implementation.",
   path: "/services",
   keywords: ["AI automation services", "AI chatbot development", "web development services", "SEO services", "PPC management", "Google Ads management", "Meta ads agency", "social media marketing", "cloud migration", "ERP implementation"],
 });

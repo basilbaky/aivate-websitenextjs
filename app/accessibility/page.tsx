@@ -8,7 +8,7 @@ const UPDATED = LEGAL_UPDATED["/accessibility"];
 export const metadata = pageMetadata({
   title: "Accessibility Statement",
   description:
-    "Aivate Technologies' commitment to an accessible website: our WCAG 2.1 AA target, AODA (Ontario) approach, known limitations and how to ask for information in another format.",
+    "How Aivate Technologies makes its website accessible: our WCAG 2.1 AA target, AODA approach, known limitations and how to request another format.",
   path: "/accessibility",
 });
 

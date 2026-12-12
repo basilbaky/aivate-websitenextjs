@@ -25,7 +25,7 @@ export const metadata = {
   ...pageMetadata({
     title: "SEO & Digital Marketing Agency in London, Ontario",
     description:
-      "SEO & digital marketing agency in London, Ontario. Aivate combines web design, SEO, AI search optimization (AEO), paid ads and AI automation. Book a free call.",
+      "SEO & digital marketing agency in London, Ontario: web design, SEO, AI search optimization, paid ads and AI automation. Book a free call.",
     path: "/",
     keywords: [
       "SEO agency London Ontario",
