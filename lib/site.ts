@@ -43,6 +43,7 @@ export const SITE = {
     { network: "facebook", label: "Facebook", href: "https://www.facebook.com/aivatetech" },
     { network: "instagram", label: "Instagram", href: "https://www.instagram.com/aivate_technologies/" },
     { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/aivatetech" },
+    { network: "youtube", label: "YouTube", href: "https://www.youtube.com/@AivateTechnologies" },
   ],
   formEndpoint: "https://formspree.io/f/mzbnjrnb",
 } as const;
