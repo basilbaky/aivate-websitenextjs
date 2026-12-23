@@ -483,7 +483,8 @@ device width). Then open the mobile menu and a reel popup.
 - Only the template pages (including `/blog/sample-post`) still use the jQuery theme.
 - Product pages other than CURA and RIVA: only the descriptions are confirmed. The headlines, examples, features, steps and FAQs in
   `lib/products.ts` were rewritten from the old pages and Aivate said the features are not correct as they stand.
-- **Blog:** ten articles (listed in `lib/posts.ts`; one moved from WordPress, nine written 2026-12-11). The two product
+- **Blog:** thirteen articles (listed in `lib/posts.ts`; one moved from WordPress, nine written 2026-12-11, three on
+  2026-12-23: AEO vs SEO vs GEO, AI chatbots, cost per lead and ROAS; **the client has not yet reviewed the three**). The two product
   guides (`what-is-an-ai-knowledge-assistant`, `what-is-ai-video-analytics`) link to CURA and RIVA and are linked back
   from those pages (`GUIDES` in ProductAnswer.tsx, plus a "From our blog" card, `ProductGuide`, after the FAQ); **the client has not yet approved them.** To add one: add it to `lib/posts.ts`, put a **real photograph** in git-ignored
   `media-src/blog/<slug>.jpg`, record it in `scripts/blog-image-credits.md` and run `node scripts/optimize-blog-images.mjs` (WebP 16:9), add FAQs to `lib/faqs.ts`, then create
@@ -755,3 +756,4 @@ device width). Then open the mobile menu and a reel popup.
   reel-popup heading, social links carry text.
 - 2026-12-11: Mobile header: Book a call and the menu button now sit at the right edge (grid-column 3) instead of next to the logo.
 - 2026-12-12: YouTube channel added to `SITE.social` (footer, mobile menu, contact page, `sameAs` schema, llms.txt).
+- 2026-12-23: Three new blog articles (AEO vs SEO vs GEO, AI chatbot for small business, cost per lead and ROAS).

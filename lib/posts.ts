@@ -36,6 +36,42 @@ export const CATEGORY_GROUPS: Record<string, string[]> = {
 
 export const POSTS: Post[] = [
   post({
+    slug: "aeo-vs-seo-vs-geo",
+    title: "AEO vs SEO vs GEO:",
+    accent: "what is the difference?",
+    summary:
+      "SEO gets you ranked, AEO gets you quoted as the answer and GEO gets you mentioned by AI assistants. What to do first.",
+    category: "AI search",
+    alt: "A tablet showing the Google search page",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    readMinutes: 3,
+  }),
+  post({
+    slug: "ai-chatbot-for-small-business",
+    title: "Does your small business",
+    accent: "need an AI chatbot?",
+    summary:
+      "It helps if people keep asking the same questions, often after hours. What a chatbot can handle, what to keep human and how to start.",
+    category: "AI automation",
+    alt: "Four people standing together using their phones",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    readMinutes: 3,
+  }),
+  post({
+    slug: "cost-per-lead-and-roas",
+    title: "Cost per lead and ROAS:",
+    accent: "are your ads working?",
+    summary:
+      "Two simple sums show whether your ads pay for themselves. How to work out each one, with examples.",
+    category: "Paid ads",
+    alt: "A calculator and pen on a printed financial worksheet",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    readMinutes: 3,
+  }),
+  post({
     slug: "what-is-an-ai-knowledge-assistant",
     title: "What is an AI",
     accent: "knowledge assistant?",

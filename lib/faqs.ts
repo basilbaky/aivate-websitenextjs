@@ -413,6 +413,66 @@ export const VIDEO_ANALYTICS_FAQS: Faq[] = [
   { q: "How much does AI video analytics cost?", a: "It is usually priced by the number of cameras and by whether it runs in the cloud or on site. Ask for a quote based on your own setup." },
 ];
 
+/** Blog: /blog/aeo-vs-seo-vs-geo */
+export const AEO_FAQS: Faq[] = [
+  {
+    q: "Does AEO replace SEO?",
+    a: "No. Answer engines and AI assistants still rely on pages they can find and read, so SEO remains the base. AEO and GEO add to it.",
+  },
+  {
+    q: "Do I need separate pages for AEO and GEO?",
+    a: "Usually not. One clear page that answers a question directly can rank, be quoted and be cited by an AI tool.",
+  },
+  {
+    q: "How do I measure AEO and GEO?",
+    a: "Ask the questions your customers would ask in Google and in AI assistants, note whether you appear, and check your analytics for visits from those tools. Answers vary between people and over time, so look at the trend.",
+  },
+  {
+    q: "Does schema markup get me into AI answers?",
+    a: "Not by itself. Schema helps search engines understand a page, but Google says no special markup is needed to appear in its AI features.",
+  },
+];
+
+/** Blog: /blog/ai-chatbot-for-small-business */
+export const CHATBOT_FAQS: Faq[] = [
+  {
+    q: "What is the difference between a chatbot and live chat?",
+    a: "Live chat connects a visitor to a person on your team. A chatbot replies automatically, and a good one passes the conversation to a person when it cannot help.",
+  },
+  {
+    q: "Can a chatbot give wrong answers?",
+    a: "Yes, it can. Limit it to information you have checked, test it with real questions and review its conversations.",
+  },
+  {
+    q: "Do I have to tell people it is a chatbot?",
+    a: "We recommend it always. Rules differ between countries, and people trust a tool more when it is honest about what it is.",
+  },
+  {
+    q: "Will a chatbot replace my staff?",
+    a: "No. It takes the repeat questions so your team has more time for quotes, complaints and customers who need judgment.",
+  },
+];
+
+/** Blog: /blog/cost-per-lead-and-roas */
+export const AD_NUMBERS_FAQS: Faq[] = [
+  {
+    q: "What is a good cost per lead?",
+    a: "One that leaves a profit after you count how many leads become customers and what a customer is worth. It differs widely between industries and areas.",
+  },
+  {
+    q: "What is a good ROAS?",
+    a: "Anything above your break-even point, which depends on your profit margin. A business with slim margins needs a much higher ROAS than one with wide margins.",
+  },
+  {
+    q: "Is ROAS the same as ROI?",
+    a: "No. ROAS compares sales with ad spend only. ROI compares profit with all the costs, including products, fees and time.",
+  },
+  {
+    q: "How long before the numbers mean something?",
+    a: "Wait until you have a reasonable number of enquiries or sales, not just a few days of clicks. With a small budget that can take several weeks.",
+  },
+];
+
 /** /products/cura. Aivate's own wording; claim only what the product is described as doing. */
 export const CURA_FAQS: Faq[] = [
   { q: "What is an AI knowledge assistant?", a: "An AI knowledge assistant is software that answers questions using your organisation's own documents and systems, and shows where each answer came from. CURA is one, and it can also run AI agents that carry out routine tasks." },
