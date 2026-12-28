@@ -30,11 +30,60 @@ const post = ({ published = "2026-12-11", updated = "2026-12-11", ...p }: Entry)
 /** The blog's "Category" filter; the values are each post's `category` (the "Sub-category" filter). */
 export const CATEGORY_GROUPS: Record<string, string[]> = {
   Marketing: ["AI search", "Local SEO", "SEO", "Paid ads"],
+  "Running a business": ["Customers", "Hiring help"],
   Websites: ["Web design"],
   "AI & technology": ["AI automation", "Cloud", "ERP"],
 };
 
 export const POSTS: Post[] = [
+  post({
+    slug: "why-do-customers-ghost-you",
+    title: "Why do customers ghost you",
+    accent: "after asking the price?",
+    summary:
+      "It is rarely personal. The usual reasons people go quiet, three messages you can copy and when to let it go.",
+    category: "Customers",
+    alt: "Hands holding a phone beside a takeaway coffee",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    readMinutes: 4,
+  }),
+  post({
+    slug: "why-is-my-business-not-showing-up-on-google",
+    title: "Why is my business",
+    accent: "not showing up on Google?",
+    summary:
+      "New, verified but invisible, or suddenly gone? How to find out which it is, and what to do about each one.",
+    category: "Local SEO",
+    alt: "A small shopfront on a quiet street with nobody outside",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    readMinutes: 4,
+  }),
+  post({
+    slug: "website-traffic-but-no-leads",
+    title: "Why your website gets traffic",
+    accent: "but no leads",
+    summary:
+      "People visit, but nobody calls. Simple checks you can do in one evening to find where they give up.",
+    category: "Web design",
+    alt: "An empty café with tables set and nobody sitting at them",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    readMinutes: 4,
+  }),
+  post({
+    slug: "how-to-know-if-a-marketing-agency-is-legit",
+    title: "How to know if",
+    accent: "a marketing agency is legit",
+    summary:
+      "For anyone who has paid for marketing and got nothing. The red flags, the questions to ask and what you must own.",
+    category: "Hiring help",
+    alt: "Two people shaking hands across a coffee shop table",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    readMinutes: 4,
+  }),
   post({
     slug: "aeo-vs-seo-vs-geo",
     title: "AEO vs SEO vs GEO:",

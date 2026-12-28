@@ -496,3 +496,83 @@ export const RIVA_FAQS: Faq[] = [
   { q: "How much does RIVA cost?", a: "RIVA is priced by the number of cameras and by whether it runs in the cloud, on site or both. Book a demo for a quote for your site." },
   { q: "Can I get a RIVA demo in Canada?", a: "Yes. Aivate Technologies offers RIVA demos from London, Ontario, to businesses across Canada, India and the Middle East." },
 ];
+
+/** Blog: /blog/why-do-customers-ghost-you */
+export const GHOSTING_FAQS: Faq[] = [
+  {
+    q: "How long should I wait before following up on a quote?",
+    a: "Two or three days is reasonable for most small jobs. For a large or complicated quote, agree a date when you send it, so your follow-up is expected.",
+  },
+  {
+    q: "How many times should I follow up with a client who is not responding?",
+    a: "About three times, spaced further apart each time. After that, close it politely and leave the door open.",
+  },
+  {
+    q: "Should I lower my price if a customer goes quiet?",
+    a: "Not straight away. You do not know that price is the reason, and an unasked discount can make the first price look unfair. Offer a smaller first step instead.",
+  },
+  {
+    q: "What do I say when a customer says it is too expensive?",
+    a: "Thank them for being honest and ask what they had in mind. Then change what is included to fit the budget, instead of charging less for the same work.",
+  },
+];
+
+/** Blog: /blog/website-traffic-but-no-leads */
+export const NO_LEADS_FAQS: Faq[] = [
+  {
+    q: "How much traffic do I need before I should expect leads?",
+    a: "There is no fixed number. A few dozen visits from local people ready to buy can beat thousands from people who only want information. Look at who visits before you judge the total.",
+  },
+  {
+    q: "Why am I getting traffic but no sales?",
+    a: "In an online shop, look at where people stop. If they leave product pages, check the photos, price and details. If they leave at checkout, look for surprise delivery costs, forced sign-ups or missing payment options.",
+  },
+  {
+    q: "Do I need a whole new website?",
+    a: "Often not. A clearer first line, a working form and one obvious button can be changed on the site you have. Consider a rebuild if it is slow, hard to use on a phone or impossible to edit.",
+  },
+  {
+    q: "Should I put prices on my website?",
+    a: "A starting price or a range helps people decide whether to contact you. If every job is different, explain what changes the cost.",
+  },
+];
+
+/** Blog: /blog/why-is-my-business-not-showing-up-on-google */
+export const NOT_ON_GOOGLE_FAQS: Faq[] = [
+  {
+    q: "How long does it take for my business to show up on Google?",
+    a: "Google says new businesses can take up to a month to appear in search results, and edits to a profile can take up to three days. Ranking well for your service usually takes longer.",
+  },
+  {
+    q: "Why can I see my business on Google but other people cannot?",
+    a: "You may be signed in to the account that manages it, or searching from close by. Check in a private window and ask someone in another part of town to search. Also check that the profile is verified.",
+  },
+  {
+    q: "Do I have to pay to show up on Google?",
+    a: "No. A Business Profile is free, and Google says you cannot pay for a better local ranking. Ads are separate and are labelled as ads.",
+  },
+  {
+    q: "Why does my competitor show up and I do not?",
+    a: "They may be closer to the person searching, match the search better or be better known, for example through more reviews. Compare your category, details and reviews with theirs.",
+  },
+];
+
+/** Blog: /blog/how-to-know-if-a-marketing-agency-is-legit */
+export const AGENCY_FAQS: Faq[] = [
+  {
+    q: "Is a marketing agency worth it for a small business?",
+    a: "It can be, if a new customer is worth clearly more than it costs to win one and you have time to answer the enquiries. If money is very tight, start with free basics such as your Google Business Profile and reviews.",
+  },
+  {
+    q: "Is SEO a scam?",
+    a: "No, but it is easy to sell badly, because results take time and the work is hard to see. Real SEO can be explained page by page. Be careful with anyone who guarantees rankings.",
+  },
+  {
+    q: "Should I sign a long contract with a marketing agency?",
+    a: "Be careful until you have worked together. Some work, such as SEO, does need several months, but you should still have a clear way to leave and keep everything that is yours.",
+  },
+  {
+    q: "How do I check that an agency's clients are real?",
+    a: "Open the client websites, look for the businesses on Google and ask to speak to one of them. A real client can tell you what working together is like.",
+  },
+];

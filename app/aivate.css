@@ -6206,6 +6206,12 @@ body:has(.av-blog) {
   margin-top: 32px;
   font-size: 0.98rem;
 }
+.av .av-art-opening {
+  margin-bottom: 28px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1.4;
+}
 .av .av-art-answer {
   font-size: 1.13rem;
 }
