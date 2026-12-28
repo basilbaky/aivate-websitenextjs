@@ -17,4 +17,8 @@ Public-domain / CC0 photos found through Openverse and Wikimedia Commons (free f
 | aeo-vs-seo-vs-geo | Unknown | CC0 | https://www.rawpixel.com/image/6111713/photo-image-public-domain-logo-technology |
 | ai-chatbot-for-small-business | Rawpixel Ltd. | CC0 | https://commons.wikimedia.org/wiki/File:Digital_media_use.jpg |
 | cost-per-lead-and-roas | Unknown | CC0 | https://www.rawpixel.com/image/5912338/image-background-public-domain-note |
+| why-do-customers-ghost-you | Kristin Hardwick | CC0 | https://commons.wikimedia.org/wiki/File:Woman_using_an_iPhone.jpg |
+| website-traffic-but-no-leads | Michael Dam michaeldam | CC0 | https://commons.wikimedia.org/wiki/File:Empty_cozy_caf%C3%A9_(Unsplash).jpg |
+| why-is-my-business-not-showing-up-on-google | Samuel Zeller samuelzeller | CC0 | https://commons.wikimedia.org/wiki/File:43_Essex_Street,_London_WC2.jpg |
+| how-to-know-if-a-marketing-agency-is-legit | rawpixel.com | CC0 | https://commons.wikimedia.org/wiki/File:Business_agreement_handshake_at_coffee_shop.jpg |
 | Closing scene (Lake Louise, Canada) | Matheus Bandoch | CC0 | https://commons.wikimedia.org/w/index.php?curid=61728766 |

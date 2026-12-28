@@ -483,14 +483,19 @@ device width). Then open the mobile menu and a reel popup.
 - Only the template pages (including `/blog/sample-post`) still use the jQuery theme.
 - Product pages other than CURA and RIVA: only the descriptions are confirmed. The headlines, examples, features, steps and FAQs in
   `lib/products.ts` were rewritten from the old pages and Aivate said the features are not correct as they stand.
-- **Blog:** thirteen articles (listed in `lib/posts.ts`; one moved from WordPress, nine written 2026-12-11, three on
-  2026-12-23: AEO vs SEO vs GEO, AI chatbots, cost per lead and ROAS; **the client has not yet reviewed the three**). The two product
+- **Blog:** seventeen articles (listed in `lib/posts.ts`; one moved from WordPress, nine written 2026-12-11, three on
+  2026-12-23, four on 2026-12-28; **the client has not yet reviewed the last seven**). The two product
   guides (`what-is-an-ai-knowledge-assistant`, `what-is-ai-video-analytics`) link to CURA and RIVA and are linked back
   from those pages (`GUIDES` in ProductAnswer.tsx, plus a "From our blog" card, `ProductGuide`, after the FAQ); **the client has not yet approved them.** To add one: add it to `lib/posts.ts`, put a **real photograph** in git-ignored
   `media-src/blog/<slug>.jpg`, record it in `scripts/blog-image-credits.md` and run `node scripts/optimize-blog-images.mjs` (WebP 16:9), add FAQs to `lib/faqs.ts`, then create
   `app/blog/<slug>/page.tsx` using `ArticlePage` (copy any existing one). No invented statistics or prices. Change
   `updated` only when the text changes. Covers are CC0 photographs: the client rejected AI-generated images as looking artificial, so never use them.
   `/blog/sample-post` is still a theme placeholder (`noindex`, nothing links to it).
+- **Blog direction (client, 2026-12-28): "feel it first, sell it last".** New articles answer the worried question an owner
+  really types (checked in Google autocomplete), not a service pitch. Pattern: `opening` prop on `ArticlePage` (one short
+  serif paragraph naming the feeling), direct short answer, question headings, help they can use for free, a soft side card
+  and no product names in the text. Next ideas: wasting money on ads, tired of running your business, marketing without
+  social media, "will AI take my job". Never promise a top spot in Google, ChatGPT or Gemini.
 - **Blog design:** superside.com/blog **layout**, in Aivate's own blue theme (client rejected the reference's green/lime).
   Keep it compact (1120px container, 3.25rem title): the client found the larger version "too big". Blog pages end with
   a **closing scene** (`PageShell scene={<BlogCta />}`): a real Lake Louise photo (`images/blog/lake-louise.webp`, CC0)
@@ -757,3 +762,5 @@ device width). Then open the mobile menu and a reel popup.
 - 2026-12-11: Mobile header: Book a call and the menu button now sit at the right edge (grid-column 3) instead of next to the logo.
 - 2026-12-12: YouTube channel added to `SITE.social` (footer, mobile menu, contact page, `sameAs` schema, llms.txt).
 - 2026-12-23: Three new blog articles (AEO vs SEO vs GEO, AI chatbot for small business, cost per lead and ROAS).
+- 2026-12-28: Four emotion-led articles (customers ghosting, traffic but no leads, not showing up on Google, is an agency
+  legit), the `opening` paragraph and a "Running a business" blog category.

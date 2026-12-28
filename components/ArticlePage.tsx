@@ -27,12 +27,15 @@ export type ArticleSection = { id: string; title: string; body: ReactNode };
 
 export default function ArticlePage({
   post,
+  opening,
   answer,
   sections,
   faqs,
   service,
 }: {
   post: Post;
+  /** Optional: one short paragraph that names what the reader is feeling, before the answer. */
+  opening?: string;
   /** The direct answer to the headline, in two or three sentences. Search and AI tools quote this. */
   answer: string;
   sections: ArticleSection[];
@@ -120,6 +123,7 @@ export default function ArticlePage({
           </aside>
 
           <article className="av-art-body">
+            {opening && <p className="av-art-opening">{opening}</p>}
             <p className="av-art-label">The short answer</p>
             <p className="av-art-answer">{answer}</p>
             {sections.map((s) => (
