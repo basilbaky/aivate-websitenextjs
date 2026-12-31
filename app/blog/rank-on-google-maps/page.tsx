@@ -92,6 +92,10 @@ const SECTIONS: ArticleSection[] = [
           <li>Leaving old hours or an old phone number online.</li>
           <li>Setting the profile up once and never updating it.</li>
         </ul>
+        <p>
+          Not on the map at all? Start with{" "}
+          <a href="/blog/why-is-my-business-not-showing-up-on-google">why your business is not showing up on Google</a>.
+        </p>
       </>
     ),
   },

@@ -59,6 +59,10 @@ const SECTIONS: ArticleSection[] = [
           <li>Automate it, and check the results for a few weeks.</li>
           <li>Only then move to the next one.</li>
         </ol>
+        <p>
+          Following up on quotes is often a good first choice. See{" "}
+          <a href="/blog/why-do-customers-ghost-you">why customers ghost you, and what to write</a>.
+        </p>
       </>
     ),
   },

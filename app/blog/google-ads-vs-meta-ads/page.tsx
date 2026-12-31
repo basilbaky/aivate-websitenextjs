@@ -5,7 +5,7 @@ import { getPost } from "@/lib/posts";
 const POST = getPost("google-ads-vs-meta-ads");
 
 export const metadata = articleMetadata(POST, {
-  title: "Google Ads vs Meta Ads: Which Should You Start With?",
+  title: "Google Ads vs Meta Ads: Which to Start With?",
   description:
     "Google Ads or Meta ads for a small business? Compare how each finds customers, when to use which, and how to judge them by cost per lead.",
   keywords: ["Google Ads vs Meta Ads", "Google Ads or Facebook Ads", "PPC for small business", "cost per lead"],
