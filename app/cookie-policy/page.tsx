@@ -8,7 +8,7 @@ const UPDATED = LEGAL_UPDATED["/cookie-policy"];
 export const metadata = pageMetadata({
   title: "Cookie Policy",
   description:
-    "Aivate Technologies' website uses no advertising or analytics cookies. Learn what cookies are, what this site stores, and how to control cookies in your browser.",
+    "Aivate Technologies' website uses no advertising or analytics cookies. Learn what cookies are, what this site stores and how to control them.",
   path: "/cookie-policy",
 });
 

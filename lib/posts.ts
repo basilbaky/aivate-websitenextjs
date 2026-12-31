@@ -158,6 +158,7 @@ export const POSTS: Post[] = [
       "Google ranks local businesses on relevance, distance and prominence. These are the steps that improve the ones you can control.",
     category: "Local SEO",
     alt: "A busy city street lined with shops and offices",
+    updated: "2026-12-28",
     readMinutes: 4,
   }),
   post({
@@ -177,6 +178,7 @@ export const POSTS: Post[] = [
     summary: "Expect meaningful results in about 4 to 6 months. Here is what happens in each stage, and what slows it down.",
     category: "SEO",
     alt: "A laptop screen showing website analytics charts",
+    updated: "2026-12-28",
     readMinutes: 3,
   }),
   post({
@@ -187,6 +189,7 @@ export const POSTS: Post[] = [
       "Enquiries, follow-ups, bookings and paperwork are good places to start. Seven practical tasks, and what to keep human.",
     category: "AI automation",
     alt: "Hands typing on a laptop with a phone beside it",
+    updated: "2026-12-28",
     readMinutes: 4,
   }),
   post({
@@ -198,6 +201,7 @@ export const POSTS: Post[] = [
     category: "Web design",
     alt: "A hand-drawn website wireframe in a notebook",
     published: "2026-03-10",
+    updated: "2026-12-28",
     readMinutes: 4,
   }),
   post({

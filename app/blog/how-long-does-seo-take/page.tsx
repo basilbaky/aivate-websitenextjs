@@ -78,6 +78,10 @@ const SECTIONS: ArticleSection[] = [
           nothing has moved after three months, ask what was changed and why. If you need leads sooner, run{" "}
           <a href="/blog/google-ads-vs-meta-ads">paid ads</a> while SEO builds.
         </p>
+        <p>
+          Not sure the people doing your SEO are being straight with you? Here is{" "}
+          <a href="/blog/how-to-know-if-a-marketing-agency-is-legit">how to know if a marketing agency is legit</a>.
+        </p>
       </>
     ),
   },
